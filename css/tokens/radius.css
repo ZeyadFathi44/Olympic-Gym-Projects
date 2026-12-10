@@ -1,0 +1,31 @@
+/* ============================================================
+   BORDER RADIUS TOKENS
+   ============================================================ */
+:root {
+  --radius-none: 0;
+  --radius-xs: 2px;    /* Small elements, badges */
+  --radius-sm: 4px;    /* Buttons, inputs */
+  --radius-md: 6px;    /* Cards small */
+  --radius-lg: 8px;    /* Cards default */
+  --radius-xl: 12px;   /* Cards large, modals */
+  --radius-2xl: 16px;  /* Large modals, sheets */
+  --radius-3xl: 20px;  /* Extra large */
+  --radius-full: 9999px; /* Pills, circles */
+  
+  /* Semantic Radius */
+  --radius-button: var(--radius-sm);
+  --radius-button-lg: var(--radius-md);
+  --radius-input: var(--radius-sm);
+  --radius-card: var(--radius-lg);
+  --radius-card-lg: var(--radius-xl);
+  --radius-modal: var(--radius-2xl);
+  --radius-sheet: var(--radius-2xl);
+  --radius-badge: var(--radius-full);
+  --radius-avatar: var(--radius-full);
+  --radius-toast: var(--radius-sm);
+  
+  /* Glass Morphism Specific */
+  --radius-glass: var(--radius-xl);
+  --radius-glass-sm: var(--radius-lg);
+  --radius-glass-lg: var(--radius-2xl);
+}
