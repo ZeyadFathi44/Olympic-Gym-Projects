@@ -498,13 +498,14 @@ var clientPage = document.getElementById('page-client');
 if (clientPage) {
   clientPage.insertAdjacentHTML('beforeend',
     '<div class="card">' +
-      '<div class="ct">\uD83D\uDCBE Save &amp; Backup</div>' +
-      '<div style="font-size:11px;color:var(--muted);margin-bottom:12px;line-height:1.6">' +
-        '<span style="color:var(--y);font-weight:700">\u2713 AUTO-SAVE V2:</span> This program is now saved automatically in your browser as you type \u2014 closing or refreshing the page will not lose your work anymore. Use the buttons below for extra backups or to move the program between devices.</div>' +
+      '<div class="ct" style="display:flex;align-items:center;gap:8px"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="width:14px;height:14px;flex-shrink:0"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/></svg>Save &amp; Backup</div>' +
+      '<div style="font-size:11px;color:var(--muted);margin-bottom:12px;line-height:1.7">' +
+        '<span style="display:inline-flex;align-items:center;gap:5px;color:var(--green);font-weight:700;vertical-align:-2px"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" style="width:13px;height:13px"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>Auto-save on</span>' +
+        ' — this program saves in your browser as you type. Download a backup to move it between devices.</div>' +
       '<div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center">' +
-        '<button class="btn btn-y btn-sm" onclick="v2ExportJSON()">\u2B07 Backup JSON</button>' +
-        '<button class="btn btn-o btn-sm" onclick="document.getElementById(\'v2-import-file\').click()">\uD83D\uDCE5 Import Backup</button>' +
-        '<button class="btn btn-red btn-sm" onclick="v2ResetAll()">\u26D4 Reset All</button>' +
+        '<button class="btn btn-y btn-sm" onclick="v2ExportJSON()">Backup JSON</button>' +
+        '<button class="btn btn-o btn-sm" onclick="document.getElementById(\'v2-import-file\').click()">Import Backup</button>' +
+        '<button class="btn btn-red btn-sm" onclick="v2ResetAll()">Reset All</button>' +
         '<span id="save-indicator" style="font-size:10px;color:var(--green);letter-spacing:1px;font-weight:700;opacity:.45;transition:opacity .3s"></span>' +
       '</div>' +
       '<input type="file" id="v2-import-file" accept=".json,application/json" style="display:none" onchange="v2ImportJSON(this)">' +
@@ -660,7 +661,7 @@ if (toolsPage) {
   toolsPage.insertAdjacentHTML('beforeend',
 
     /* Plate Loader */
-    '<div class="card"><div class="ct">\u2696 Plate Loader Calculator</div>' +
+    '<div class="card"><div class="ct">Plate Loader Calculator</div>' +
     '<div class="grid2" style="display:grid;gap:12px">' +
       '<div class="fg"><label class="fl">Target Weight (kg)</label><input class="fi" id="pl-target" type="number" step="2.5" placeholder="100" oninput="calcPlates()"></div>' +
       '<div class="fg"><label class="fl">Barbell</label><select class="fi" id="pl-bar" onchange="calcPlates()">' +
@@ -675,7 +676,7 @@ if (toolsPage) {
     '<div style="font-size:11px;color:#444;margin-top:10px" id="pl-note"></div></div>' +
 
     /* BMI & TDEE */
-    '<div class="card"><div class="ct">\uD83D\uDD25 BMI &amp; Daily Calories (TDEE)</div>' +
+    '<div class="card"><div class="ct">BMI &amp; Daily Calories (TDEE)</div>' +
     '<div class="grid2" style="display:grid;gap:12px">' +
       '<div class="fg"><label class="fl">Sex</label><select class="fi" id="ca-sex" onchange="calcTDEE()"><option value="m" selected>Male</option><option value="f">Female</option></select></div>' +
       '<div class="fg"><label class="fl">Age</label><input class="fi" id="ca-age" type="number" placeholder="25" oninput="calcTDEE()"></div>' +
@@ -693,7 +694,7 @@ if (toolsPage) {
     '<button class="btn btn-o btn-sm" style="margin-top:12px" onclick="v2PullAthleteStats()">\u21BB Use Athlete Profile Data</button></div>' +
 
     /* Warm-Up Generator */
-    '<div class="card"><div class="ct">\uD83D\uDE80 Warm-Up Generator</div>' +
+    '<div class="card"><div class="ct">Warm-Up Generator</div>' +
     '<div class="grid2" style="display:grid;gap:12px">' +
       '<div class="fg"><label class="fl">First Working Weight (kg)</label><input class="fi" id="wu-weight" type="number" step="2.5" placeholder="80" oninput="calcWarmup()"></div>' +
       '<div class="fg"><label class="fl">Main Exercise</label><input class="fi" id="wu-ex" placeholder="e.g. Squat" oninput="calcWarmup()"></div>' +

@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 64 64%27%3E%3Crect width=%2764%27 height=%2764%27 rx=%2714%27 fill=%27%230a0a0a%27/%3E%3Cg stroke=%27%23F5FF00%27 stroke-width=%275%27 stroke-linecap=%27round%27%3E%3Cpath d=%27M20 20v24M44 20v24M12 26v12M52 26v12M20 32h24%27/%3E%3C/g%3E%3C/svg%3E"/>
 <meta charset="UTF-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, viewport-fit=cover"/>
 <script src="../assets/js/storage-shim.js"></script>
@@ -16,7 +17,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin/>
 <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin/>
-<!-- ⚡ OLYMPIC GYM BOOT LOADING SCREEN — painted before CDN scripts load -->
+<!--  OLYMPIC GYM BOOT LOADING SCREEN — painted before CDN scripts load -->
 <link rel="stylesheet" href="css/splash.css"/>
 <div id="og-loading">
   <img id="og-loading-logo" class="lg-shield" alt="Olympic Gym"/>
@@ -41,9 +42,9 @@
 
 <div class="topbar">
   <button class="hamburger" onclick="toggleSidebar()" aria-label="Menu"><span aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="width:18px;height:18px;"><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="18" x2="21" y2="18"/></svg></span></button>
-  <img id="topbar-logo-img" alt="" style="height:34px;width:auto;display:block;flex-shrink:0;"/>
+  <img id="topbar-logo-img" alt="" width="101" height="120" style="height:34px;width:auto;display:block;flex-shrink:0;"/>
   <div class="topbar-logo">Olympic Gym</div>
-  <div style="display:flex;flex-direction:column;justify-content:center;gap:1px;">
+  <div style="display:flex;flex-direction:column;justify-content:center;gap:1px;" class="topbar-credit">
     <div class="topbar-sub">Nutrition Plan Maker</div>
     <div style="font-size:10px;color:#888;letter-spacing:1px;font-family:'Barlow Condensed',sans-serif;">Programmed by Coach Loai Hassan <span aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="width:12px;height:12px;display:inline-block;vertical-align:middle;margin-left:2px;"><path d="M12 2a10 10 0 1 0 10 10"/><path d="M12 6v6"/><path d="M9 12h6"/></svg></span></div>
   </div>
@@ -56,21 +57,32 @@
     </div>
   </div>
   <div class="topbar-spacer"></div>
-  <div id="plan-progress-pill" style="display:none;align-items:center;gap:6px;background:rgba(245,255,0,0.05);border:1px solid rgba(245,255,0,0.15);padding:4px 10px;font-family:'Barlow Condensed',sans-serif;font-size:11px;letter-spacing:1px;color:#555;" title="Plan completion">
-    <span id="plan-progress-text">0%</span>
-    <div style="width:40px;height:3px;background:#1a1a1a;overflow:hidden;">
+  <div id="plan-progress-pill" style="display:none;align-items:center;gap:8px;background:rgba(245,255,0,0.04);border:1px solid rgba(245,255,0,0.14);padding:5px 11px;border-radius:8px;font-family:'Barlow Condensed',sans-serif;font-size:11px;letter-spacing:1.5px;color:#a3a3a3;text-transform:uppercase;" title="Plan completion">
+    <span>Plan</span>
+    <span id="plan-progress-text" style="color:#e8e8e8;font-weight:700;">0%</span>
+    <div style="width:40px;height:4px;background:rgba(255,255,255,0.08);border-radius:2px;overflow:hidden;">
       <div id="plan-progress-bar" style="height:100%;background:#F5FF00;width:0;transition:width .4s;"></div>
     </div>
   </div>
-  <button id="lang-toggle-btn" class="btn btn-outline btn-sm" onclick="toggleLanguage()" style="color:#888;border-color:#333;font-family:'Barlow Condensed',sans-serif;font-size:12px;letter-spacing:1px;min-width:52px;" title="Switch language"><span aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="width:14px;height:14px;display:inline-block;vertical-align:middle;margin-right:4px;"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg></span>AR</button>
-  <button class="btn btn-outline btn-sm" onclick="showPage('roster')" style="color:#00CFFF;border-color:rgba(0,207,255,0.3);" aria-label="View all clients"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="width:14px;height:14px;display:inline-block;vertical-align:middle;margin-right:4px;"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></span>Clients</button>
-  <button class="btn btn-outline btn-sm" onclick="showPage('preview')" aria-label="Preview plan"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="width:14px;height:14px;display:inline-block;vertical-align:middle;margin-right:4px;"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg></span>Preview</button>
-  <button class="btn btn-outline btn-sm" onclick="openSaveModal()" style="color:#4ade80;border-color:rgba(74,222,128,0.3);" aria-label="Save plan"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="width:14px;height:14px;display:inline-block;vertical-align:middle;margin-right:4px;"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/></svg></span>Save</button>
-  <button class="btn btn-outline btn-sm" onclick="resetPlan()" style="color:#f87171;border-color:rgba(248,113,113,0.2);" title="Clear current plan and start fresh" aria-label="Reset plan"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="width:14px;height:14px;display:inline-block;vertical-align:middle;margin-right:4px;"><polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"/></svg></span>Reset</button>
-  <button class="btn btn-outline btn-sm" onclick="triggerDocxImport()" style="color:#FF8C42;border-color:rgba(255,140,66,0.35);" aria-label="Import Word document"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="width:14px;height:14px;display:inline-block;vertical-align:middle;margin-right:4px;"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg></span>Import .docx</button>
+  <div class="tb-more" id="tb-more">
+    <button class="btn btn-outline btn-sm tb-more-btn" type="button" onclick="toggleTopbarMore(event)" aria-haspopup="menu" aria-expanded="false" aria-controls="tb-more-menu" title="More actions">
+      <span aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="width:15px;height:15px;display:block;"><circle cx="5" cy="12" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/></svg></span><span class="tb-more-txt">More</span>
+    </button>
+    <div class="tb-more-menu" id="tb-more-menu" role="menu" aria-label="More actions">
+      <button class="tb-more-item" role="menuitem" onclick="closeTopbarMore();showPage('roster')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>Clients</button>
+      <button class="tb-more-item" role="menuitem" onclick="closeTopbarMore();showPage('preview')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>Preview plan</button>
+      <button class="tb-more-item tb-more-save" role="menuitem" onclick="closeTopbarMore();openSaveModal()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/></svg>Save plan</button>
+      <button class="tb-more-item" role="menuitem" onclick="closeTopbarMore();triggerDocxImport()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>Import .docx</button>
+      <button class="tb-more-item tb-more-pdf" role="menuitem" onclick="closeTopbarMore();exportPDF(this)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>Export PDF</button>
+      <div class="tb-more-sep" role="separator"></div>
+      <button class="tb-more-item" role="menuitem" onclick="closeTopbarMore();resetPlan()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="color:#f87171"><polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"/></svg><span style="color:#f87171">Reset plan</span></button>
+      <button id="lang-toggle-btn" class="tb-more-item" role="menuitem" onclick="toggleLanguage()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>Language: <span id="lang-toggle-label">AR</span></button>
+    </div>
+  </div>
   <input type="file" id="docx-file-input" accept=".docx,application/vnd.openxmlformats-officedocument.wordprocessingml.document" style="display:none" onchange="handleDocxImport(this)"/>
-  <button class="btn btn-yellow btn-sm" onclick="openThemeModal()" aria-label="Export themed Word document"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="width:14px;height:14px;display:inline-block;vertical-align:middle;margin-right:4px;"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg></span>Export .docx</button>
-  <button class="btn btn-outline btn-sm" onclick="exportPDF(this)" style="color:#f87171;border-color:rgba(248,113,113,0.35);" aria-label="Export PDF"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="width:14px;height:14px;display:inline-block;vertical-align:middle;margin-right:4px;"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg></span>PDF</button>
+  <button class="btn btn-yellow btn-sm tb-export" onclick="openThemeModal()" aria-label="Export themed Word document">
+    <span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="width:14px;height:14px;display:inline-block;vertical-align:middle;"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg></span><span class="tb-export-full">Export .docx</span><span class="tb-export-short">Export</span>
+  </button>
 </div>
 
 <div class="export-loading" id="export-loading">
@@ -87,19 +99,19 @@
 
   <!-- ── Tier selector (only shown when carb cycling is configured) ── -->
   <div id="cc-export-selector" style="display:none;background:rgba(0,207,255,0.05);border:1px solid rgba(0,207,255,0.2);border-radius:4px;padding:14px 16px;margin-bottom:20px;">
-    <div style="font-size:11px;color:#00CFFF;letter-spacing:2px;text-transform:uppercase;margin-bottom:10px;">📅 Carb Cycling Detected — Export Which Day Plans?</div>
+    <div style="font-size:11px;color:#00CFFF;letter-spacing:2px;text-transform:uppercase;margin-bottom:10px;"> Carb Cycling Detected — Export Which Day Plans?</div>
     <div style="display:flex;gap:14px;flex-wrap:wrap;align-items:center;">
       <label style="display:flex;align-items:center;gap:8px;cursor:pointer;font-family:'Barlow Condensed',sans-serif;font-size:13px;color:#4ade80;letter-spacing:1px;">
         <input type="checkbox" id="cc-export-tier-H" checked onchange="ccUpdateExportHint()" style="width:16px;height:16px;accent-color:#4ade80;"/>
-        🔥 HIGH Carb Day
+         HIGH Carb Day
       </label>
       <label style="display:flex;align-items:center;gap:8px;cursor:pointer;font-family:'Barlow Condensed',sans-serif;font-size:13px;color:#00CFFF;letter-spacing:1px;">
         <input type="checkbox" id="cc-export-tier-M" checked onchange="ccUpdateExportHint()" style="width:16px;height:16px;accent-color:#00CFFF;"/>
-        ⚡ MEDIUM Carb Day
+         MEDIUM Carb Day
       </label>
       <label style="display:flex;align-items:center;gap:8px;cursor:pointer;font-family:'Barlow Condensed',sans-serif;font-size:13px;color:#FF8C42;letter-spacing:1px;">
         <input type="checkbox" id="cc-export-tier-L" checked onchange="ccUpdateExportHint()" style="width:16px;height:16px;accent-color:#FF8C42;"/>
-        ❄️ LOW Carb Day
+         LOW Carb Day
       </label>
     </div>
     <div id="cc-export-hint" style="font-size:10px;color:#555;margin-top:8px;letter-spacing:0.5px;">
@@ -141,14 +153,14 @@
     <div class="page" id="page-roster">
       <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:4px;">
         <div class="sec-title">Client Roster</div>
-        <button class="btn btn-yellow btn-sm" onclick="newClientFlow()">➕ New Client</button>
+        <button class="btn btn-yellow btn-sm" onclick="newClientFlow()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="width:14px;height:14px;display:inline-block;vertical-align:-2px;margin-right:4px;"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>New Client</button>
       </div>
       <div class="sec-sub">All saved clients — click to load</div>
       <div class="divider"></div>
 
       <!-- Search bar -->
       <div style="margin-bottom:20px;position:relative;">
-        <input id="roster-search" class="form-input" placeholder="🔍  Search by name, goal, or phase..." oninput="rosterRender()"
+        <input id="roster-search" class="form-input" placeholder="Search by name, goal, or phase..." oninput="rosterRender()"
           style="padding-right:40px;"/>
       </div>
 
@@ -179,10 +191,10 @@
       <!-- Client grid -->
       <div id="roster-grid" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:14px;"></div>
       <div id="roster-empty" style="display:none;text-align:center;padding:60px 20px;">
-        <div style="font-size:48px;margin-bottom:16px;">👥</div>
+        <div style="display:flex;justify-content:center;margin-bottom:16px;color:var(--muted);"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="width:48px;height:48px;"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></div>
         <div style="font-family:'Bebas Neue',sans-serif;font-size:24px;color:var(--muted);letter-spacing:2px;">No Clients Saved Yet</div>
         <div style="font-size:13px;color:#444;margin-top:8px;margin-bottom:20px;">Fill in Client Info and save to build your roster.</div>
-        <button class="btn btn-yellow" onclick="newClientFlow()">➕ Create First Client</button>
+        <button class="btn btn-yellow" onclick="newClientFlow()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="width:14px;height:14px;display:inline-block;vertical-align:-2px;margin-right:4px;"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Create First Client</button>
       </div>
     </div>
 
@@ -237,7 +249,7 @@
 
       <!-- ── AI InBody Scanner ── -->
       <div class="card" id="inbody-scan-card" style="border-color:rgba(0,207,255,0.25);cursor:default;">
-        <div class="card-title" style="color:#00CFFF;">🤖 InBody OCR Scanner</div>
+        <div class="card-title" style="color:#00CFFF;"> InBody OCR Scanner</div>
         <div style="display:flex;gap:16px;align-items:flex-start;flex-wrap:wrap;">
           <!-- Drop / preview area -->
           <div id="ib-scan-drop" onclick="document.getElementById('ib-photo-input').click()"
@@ -246,7 +258,7 @@
             ondrop="event.preventDefault();this.classList.remove('ib-drag');ibHandleDrop(event)"
             style="flex-shrink:0;width:160px;height:130px;border:2px dashed rgba(0,207,255,0.3);display:flex;flex-direction:column;align-items:center;justify-content:center;cursor:pointer;transition:all .2s;border-radius:2px;background:rgba(0,207,255,0.03);overflow:hidden;position:relative;">
             <div id="ib-scan-placeholder" style="text-align:center;pointer-events:none;">
-              <div style="font-size:30px;margin-bottom:6px;">📷</div>
+              <div style="font-size:30px;margin-bottom:6px;"></div>
               <div style="font-family:'Barlow Condensed',sans-serif;font-size:11px;letter-spacing:2px;text-transform:uppercase;color:#00CFFF;">Upload Photo</div>
               <div style="font-size:10px;color:#444;margin-top:3px;">JPG / PNG / WEBP</div>
             </div>
@@ -265,15 +277,15 @@
             </div>
             <button id="ib-scan-btn" class="btn btn-sm" onclick="ibScanPhoto()"
               style="background:rgba(0,207,255,0.12);color:#00CFFF;border:1px solid rgba(0,207,255,0.35);display:none;">
-              ⚡ Scan &amp; Fill Fields
+               Scan &amp; Fill Fields
             </button>
             <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px;">
               <button class="btn btn-sm" onclick="document.getElementById('ib-photo-input').click()"
-                style="background:rgba(0,207,255,0.08);color:#00CFFF;border:1px solid rgba(0,207,255,0.25);">🖼️ Upload / Gallery</button>
+                style="background:rgba(0,207,255,0.08);color:#00CFFF;border:1px solid rgba(0,207,255,0.25);"> Upload / Gallery</button>
               <button class="btn btn-sm" onclick="document.getElementById('ib-photo-camera').click()"
-                style="background:rgba(0,207,255,0.08);color:#00CFFF;border:1px solid rgba(0,207,255,0.25);">📸 Take Photo</button>
+                style="background:rgba(0,207,255,0.08);color:#00CFFF;border:1px solid rgba(0,207,255,0.25);"> Take Photo</button>
               <button class="btn btn-sm" onclick="ibPasteFromClipboard()"
-                style="background:rgba(0,207,255,0.08);color:#00CFFF;border:1px solid rgba(0,207,255,0.25);">📋 Paste Screenshot</button>
+                style="background:rgba(0,207,255,0.08);color:#00CFFF;border:1px solid rgba(0,207,255,0.25);"> Paste Screenshot</button>
             </div>
             <div style="font-size:10px;color:#333;margin-top:8px;letter-spacing:0.5px;">Tip: press Ctrl+V anywhere on this page to paste an InBody screenshot instantly.</div>
           </div>
@@ -339,7 +351,7 @@
         </div>
       </div>
       <div class="card" id="bmr-card" style="display:none">
-        <div class="card-title">📊 Calculated Results</div>
+        <div class="card-title"> Calculated Results</div>
         <div class="result-grid">
           <div class="result-box"><div class="result-val" id="r-bmr">—</div><div class="result-label">BMR (kcal)</div></div>
           <div class="result-box cyan"><div class="result-val" id="r-tdee">—</div><div class="result-label">TDEE (kcal)</div></div>
@@ -348,16 +360,16 @@
         </div>
         <div style="margin-top:12px;padding:10px 14px;background:var(--card2);font-size:11px;color:var(--muted);">Mifflin-St Jeor: BMR(M)=10W+6.25H-5A+5 &nbsp;|&nbsp; BMR(F)=10W+6.25H-5A-161 &nbsp;|&nbsp; TDEE = BMR × Activity</div>
         <div style="margin-top:14px;display:flex;gap:10px;flex-wrap:wrap;">
-          <button class="btn btn-yellow btn-sm" onclick="smgAutoFillTdee();showPage('targets');toast('TDEE applied to Macro Calculator ✅','success');">⚡ Use TDEE in Macro Calculator →</button>
-          <button class="btn btn-sm" onclick="saveInBodyHistory()" style="background:rgba(74,222,128,0.1);color:#4ade80;border:1px solid rgba(74,222,128,0.3);">📊 Save Snapshot</button>
-          <button class="btn btn-sm" onclick="generateAutoMeals()" style="background:rgba(245,255,0,0.08);color:var(--y);border:1px solid rgba(245,255,0,0.25);">🍽 Auto-Generate Meals</button>
+          <button class="btn btn-yellow btn-sm" onclick="smgAutoFillTdee();showPage('targets');toast('TDEE applied to Macro Calculator ','success');"> Use TDEE in Macro Calculator →</button>
+          <button class="btn btn-sm" onclick="saveInBodyHistory()" style="background:rgba(74,222,128,0.1);color:#4ade80;border:1px solid rgba(74,222,128,0.3);"> Save Snapshot</button>
+          <button class="btn btn-sm" onclick="generateAutoMeals()" style="background:rgba(245,255,0,0.08);color:var(--y);border:1px solid rgba(245,255,0,0.25);"> Auto-Generate Meals</button>
         </div>
       </div>
 
     <!-- InBody Progress Chart -->
     <div class="card" id="progress-chart-card" style="display:none;">
       <div class="card-title" style="display:flex;align-items:center;justify-content:space-between;">
-        <span>📈 Body Composition Trends</span>
+        <span> Body Composition Trends</span>
         <button class="btn btn-sm" onclick="clearInBodyHistory()" style="background:transparent;color:#555;border:1px solid #333;font-size:10px;padding:3px 10px;letter-spacing:1px;">Clear History</button>
       </div>
       <div style="position:relative;height:220px;">
@@ -375,7 +387,7 @@
 
       <!-- ── SMART MACRO GENERATOR ── -->
       <div class="card">
-        <div class="card-title">⚡ Smart Macro Generator</div>
+        <div class="card-title"> Smart Macro Generator</div>
 
         <!-- TDEE INPUT ROW -->
         <div style="background:rgba(245,255,0,0.06);border:1px solid rgba(245,255,0,0.3);padding:14px 16px;margin-bottom:18px;border-radius:2px;">
@@ -386,7 +398,7 @@
               oninput="smgTdeeChange()"/>
             <div>
               <div style="font-size:11px;color:var(--muted);">kcal / day</div>
-              <button class="btn btn-outline btn-sm" onclick="smgAutoFillTdee()" style="margin-top:4px;white-space:nowrap;font-size:11px;">⚡ Pull from BMR Calc</button>
+              <button class="btn btn-outline btn-sm" onclick="smgAutoFillTdee()" style="margin-top:4px;white-space:nowrap;font-size:11px;"> Pull from BMR Calc</button>
             </div>
           </div>
           <div id="smg-tdee-hint" style="font-size:11px;color:#555;margin-top:8px;line-height:1.5;">Enter TDEE manually — or go to <strong style="color:var(--muted);">InBody</strong> page, fill in weight/height/age, then click <strong style="color:var(--muted);">Pull from BMR Calc</strong>.</div>
@@ -395,9 +407,9 @@
         <!-- GOAL TABS -->
         <div style="font-size:10px;color:var(--muted);letter-spacing:2px;text-transform:uppercase;margin-bottom:8px;">Goal</div>
         <div style="display:flex;gap:6px;margin-bottom:18px;flex-wrap:wrap;" id="smg-goal-tabs">
-          <button class="smg-goal-btn active" data-goal="loss" onclick="smgSetGoal('loss')">🔥 Fat Loss</button>
-          <button class="smg-goal-btn" data-goal="maintain" onclick="smgSetGoal('maintain')">⚖️ Maintain / Recomp</button>
-          <button class="smg-goal-btn" data-goal="gain" onclick="smgSetGoal('gain')">💪 Muscle Gain</button>
+          <button class="smg-goal-btn active" data-goal="loss" onclick="smgSetGoal('loss')"> Fat Loss</button>
+          <button class="smg-goal-btn" data-goal="maintain" onclick="smgSetGoal('maintain')"> Maintain / Recomp</button>
+          <button class="smg-goal-btn" data-goal="gain" onclick="smgSetGoal('gain')"> Muscle Gain</button>
         </div>
 
         <!-- DEFICIT / SURPLUS LEVELS -->
@@ -431,27 +443,27 @@
         <div style="font-size:10px;color:var(--muted);letter-spacing:2px;text-transform:uppercase;margin-bottom:8px;">Macro Profile</div>
         <div style="display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin-bottom:18px;" id="smg-profile-tabs">
           <button class="smg-profile-btn active" data-profile="highprot" onclick="smgSetProfile('highprot')">
-            <div style="font-size:18px;">🥩</div>
+            <div style="font-size:18px;"></div>
             <div>High Protein</div>
             <div style="font-size:9px;color:var(--muted);">2.8g/kg</div>
           </button>
           <button class="smg-profile-btn" data-profile="balanced" onclick="smgSetProfile('balanced')">
-            <div style="font-size:18px;">⚖️</div>
+            <div style="font-size:18px;"></div>
             <div>Balanced</div>
             <div style="font-size:9px;color:var(--muted);">2.2g/kg</div>
           </button>
           <button class="smg-profile-btn" data-profile="lowcarb" onclick="smgSetProfile('lowcarb')">
-            <div style="font-size:18px;">🥑</div>
+            <div style="font-size:18px;"></div>
             <div>Low Carb</div>
             <div style="font-size:9px;color:var(--muted);">&lt;80g carbs</div>
           </button>
           <button class="smg-profile-btn" data-profile="keto" onclick="smgSetProfile('keto')">
-            <div style="font-size:18px;">🧈</div>
+            <div style="font-size:18px;"></div>
             <div>Keto</div>
             <div style="font-size:9px;color:var(--muted);">&lt;30g carbs</div>
           </button>
           <button class="smg-profile-btn" data-profile="highcarb" onclick="smgSetProfile('highcarb')">
-            <div style="font-size:18px;">🍚</div>
+            <div style="font-size:18px;"></div>
             <div>High Carb</div>
             <div style="font-size:9px;color:var(--muted);">55% carbs</div>
           </button>
@@ -502,17 +514,17 @@
             <div id="smg-bar-fats" style="background:var(--green);transition:width .3s;"></div>
           </div>
           <div style="display:flex;gap:16px;margin-top:6px;font-size:10px;color:var(--muted);">
-            <span>🔵 Protein <span id="smg-pct-prot">—</span>%</span>
-            <span>🟠 Carbs <span id="smg-pct-carbs">—</span>%</span>
-            <span>🟢 Fats <span id="smg-pct-fats">—</span>%</span>
-            <span>💧 Water <span id="smg-p-water">—</span>L</span>
+            <span> Protein <span id="smg-pct-prot">—</span>%</span>
+            <span> Carbs <span id="smg-pct-carbs">—</span>%</span>
+            <span> Fats <span id="smg-pct-fats">—</span>%</span>
+            <span> Water <span id="smg-p-water">—</span>L</span>
           </div>
           <div style="margin-top:10px;font-size:11px;color:var(--muted);" id="smg-note"></div>
         </div>
 
         <div style="display:flex;gap:10px;flex-wrap:wrap;">
-          <button class="btn btn-yellow btn-sm" onclick="smgApply()" id="smg-apply-btn" style="opacity:.4;cursor:not-allowed;" disabled>✅ Apply to Plan</button>
-          <button class="btn btn-outline btn-sm" onclick="smgCalc()">🔄 Calculate</button>
+          <button class="btn btn-yellow btn-sm" onclick="smgApply()" id="smg-apply-btn" style="opacity:.4;cursor:not-allowed;" disabled> Apply to Plan</button>
+          <button class="btn btn-outline btn-sm" onclick="smgCalc()"> Calculate</button>
         </div>
       </div>
 
@@ -525,13 +537,13 @@
           <div class="form-group"><label class="form-label">Carbs (g)</label><input class="form-input" id="t-carbs" type="number" placeholder="200" oninput="syncPreview();macroLockSyncInputs();macroLockUpdateStatus();updateGrandTotal();"/></div>
           <div class="form-group"><label class="form-label">Fats (g)</label><input class="form-input" id="t-fats" type="number" placeholder="60" oninput="syncPreview();macroLockSyncInputs();macroLockUpdateStatus();updateGrandTotal();"/></div>
         </div>
-        <button class="btn btn-outline btn-sm" style="margin-top:14px" onclick="autofillFromTDEE()">⚡ Quick Auto-fill from TDEE</button>
+        <button class="btn btn-outline btn-sm" style="margin-top:14px" onclick="autofillFromTDEE()"> Quick Auto-fill from TDEE</button>
       </div>
 
       <!-- ── MACRO LOCK & DYNAMIC MODIFICATION SYSTEM ── -->
       <div class="card" id="macro-lock-panel" style="border-color:rgba(245,255,0,0.2);">
         <div class="card-title" style="color:var(--y);display:flex;align-items:center;gap:10px;">
-          🔐 Macro Lock & Adjust System
+           Macro Lock & Adjust System
           <span style="font-family:'Barlow',sans-serif;font-size:11px;font-weight:400;color:var(--muted);letter-spacing:0;text-transform:none;">Lock any macro to prevent auto-adjustment</span>
         </div>
 
@@ -543,7 +555,7 @@
             <div style="display:flex;align-items:center;justify-content:space-between;">
               <span style="font-size:11px;color:var(--muted);letter-spacing:2px;text-transform:uppercase;">Calories</span>
               <button id="ml-lock-cal" onclick="macroLockToggle('cal')" title="Lock/Unlock"
-                style="background:none;border:none;cursor:pointer;font-size:16px;color:#555;padding:0;line-height:1;transition:color .15s;">🔓</button>
+                style="background:none;border:none;cursor:pointer;font-size:16px;color:#555;padding:0;line-height:1;transition:color .15s;"></button>
             </div>
             <input id="ml-cal" type="number" class="form-input" placeholder="2000" oninput="macroLockOnInput('cal')"
               style="text-align:center;font-family:'Bebas Neue',sans-serif;font-size:22px;color:var(--y);border-color:rgba(245,255,0,0.2);"/>
@@ -555,7 +567,7 @@
             <div style="display:flex;align-items:center;justify-content:space-between;">
               <span style="font-size:11px;color:var(--muted);letter-spacing:2px;text-transform:uppercase;">Protein</span>
               <button id="ml-lock-prot" onclick="macroLockToggle('prot')" title="Lock/Unlock"
-                style="background:none;border:none;cursor:pointer;font-size:16px;color:#555;padding:0;line-height:1;transition:color .15s;">🔓</button>
+                style="background:none;border:none;cursor:pointer;font-size:16px;color:#555;padding:0;line-height:1;transition:color .15s;"></button>
             </div>
             <input id="ml-prot" type="number" class="form-input" placeholder="160" oninput="macroLockOnInput('prot')"
               style="text-align:center;font-family:'Bebas Neue',sans-serif;font-size:22px;color:#00CFFF;border-color:rgba(0,207,255,0.2);"/>
@@ -567,7 +579,7 @@
             <div style="display:flex;align-items:center;justify-content:space-between;">
               <span style="font-size:11px;color:var(--muted);letter-spacing:2px;text-transform:uppercase;">Carbs</span>
               <button id="ml-lock-carbs" onclick="macroLockToggle('carbs')" title="Lock/Unlock"
-                style="background:none;border:none;cursor:pointer;font-size:16px;color:#555;padding:0;line-height:1;transition:color .15s;">🔓</button>
+                style="background:none;border:none;cursor:pointer;font-size:16px;color:#555;padding:0;line-height:1;transition:color .15s;"></button>
             </div>
             <input id="ml-carbs" type="number" class="form-input" placeholder="200" oninput="macroLockOnInput('carbs')"
               style="text-align:center;font-family:'Bebas Neue',sans-serif;font-size:22px;color:var(--opt3);border-color:rgba(255,140,66,0.2);"/>
@@ -579,7 +591,7 @@
             <div style="display:flex;align-items:center;justify-content:space-between;">
               <span style="font-size:11px;color:var(--muted);letter-spacing:2px;text-transform:uppercase;">Fats</span>
               <button id="ml-lock-fats" onclick="macroLockToggle('fats')" title="Lock/Unlock"
-                style="background:none;border:none;cursor:pointer;font-size:16px;color:#555;padding:0;line-height:1;transition:color .15s;">🔓</button>
+                style="background:none;border:none;cursor:pointer;font-size:16px;color:#555;padding:0;line-height:1;transition:color .15s;"></button>
             </div>
             <input id="ml-fats" type="number" class="form-input" placeholder="60" oninput="macroLockOnInput('fats')"
               style="text-align:center;font-family:'Bebas Neue',sans-serif;font-size:22px;color:var(--green);border-color:rgba(74,222,128,0.2);"/>
@@ -601,15 +613,15 @@
 
         <!-- Info box -->
         <div style="background:rgba(245,255,0,0.04);border:1px solid rgba(245,255,0,0.1);padding:10px 14px;margin-bottom:14px;font-size:11px;color:#666;line-height:1.6;border-radius:2px;">
-          <span style="color:var(--y);font-weight:700;">How it works:</span> Lock 🔒 any macro you don't want to change.
+          <span style="color:var(--y);font-weight:700;">How it works:</span> Lock  any macro you don't want to change.
           When you edit an unlocked value, the others auto-rebalance to match.
           Locked macros stay fixed. Calories auto-update from P+C+F unless locked.
         </div>
 
         <div style="display:flex;gap:8px;flex-wrap:wrap;">
-          <button class="btn btn-yellow btn-sm" onclick="macroLockApply()">✅ Apply to Plan</button>
-          <button class="btn btn-outline btn-sm" onclick="macroLockSyncInputs();macroLockUpdateStatus();">🔄 Sync from Targets</button>
-          <button class="btn btn-danger btn-sm" onclick="macroLockReset()">🔓 Clear All Locks</button>
+          <button class="btn btn-yellow btn-sm" onclick="macroLockApply()"> Apply to Plan</button>
+          <button class="btn btn-outline btn-sm" onclick="macroLockSyncInputs();macroLockUpdateStatus();"> Sync from Targets</button>
+          <button class="btn btn-danger btn-sm" onclick="macroLockReset()"> Clear All Locks</button>
         </div>
       </div>
 
@@ -624,7 +636,7 @@
       <!-- ── SMART CARB CYCLING: H/M/L tiers + weekly schedule ── -->
       <div class="card" id="macro-cycling-panel" style="border-color:rgba(0,207,255,0.2);">
         <div class="card-title" style="color:#00CFFF;display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
-          📅 Smart Carb Cycling
+           Smart Carb Cycling
           <span style="font-family:'Barlow',sans-serif;font-size:11px;font-weight:400;color:var(--muted);letter-spacing:0;text-transform:none;">3-tier cycling: High / Medium / Low carb days</span>
         </div>
 
@@ -632,15 +644,15 @@
         <div style="display:flex;gap:0;margin-bottom:18px;border-bottom:1px solid var(--border2);flex-wrap:wrap;">
           <button id="cc-tab-H" onclick="ccShowTab('H')"
             style="padding:10px 20px;font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:13px;letter-spacing:2px;text-transform:uppercase;border:none;cursor:pointer;border-bottom:2px solid #4ade80;color:#4ade80;background:transparent;transition:all .15s;">
-            🔥 High Carb
+             High Carb
           </button>
           <button id="cc-tab-M" onclick="ccShowTab('M')"
             style="padding:10px 20px;font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:13px;letter-spacing:2px;text-transform:uppercase;border:none;cursor:pointer;border-bottom:2px solid transparent;color:var(--muted);background:transparent;transition:all .15s;">
-            ⚡ Medium Carb
+             Medium Carb
           </button>
           <button id="cc-tab-L" onclick="ccShowTab('L')"
             style="padding:10px 20px;font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:13px;letter-spacing:2px;text-transform:uppercase;border:none;cursor:pointer;border-bottom:2px solid transparent;color:var(--muted);background:transparent;transition:all .15s;">
-            ❄️ Low Carb
+             Low Carb
           </button>
         </div>
 
@@ -737,37 +749,37 @@
           </div>
         </div>
 
-        <!-- 🧮 Deficit equation strip (rendered by ccRenderEquation) -->
+        <!--  Deficit equation strip (rendered by ccRenderEquation) -->
         <div id="cc-equation-strip" style="display:none;margin-bottom:14px;background:rgba(0,0,0,0.3);border:1px solid rgba(0,207,255,0.15);border-left:3px solid #00CFFF;border-radius:4px;padding:12px 16px;"></div>
 
-        <!-- ⚙️ Carb cycling options -->
+        <!--  Carb cycling options -->
         <div id="cc-options-panel" style="background:rgba(0,207,255,0.04);border:1px solid rgba(0,207,255,0.12);border-radius:4px;padding:12px 16px;margin-bottom:18px;">
-          <div style="font-size:10px;color:#00CFFF;letter-spacing:2px;text-transform:uppercase;margin-bottom:10px;">⚙️ Carb Cycling Options</div>
+          <div style="font-size:10px;color:#00CFFF;letter-spacing:2px;text-transform:uppercase;margin-bottom:10px;"> Carb Cycling Options</div>
           <div style="display:flex;gap:16px;flex-wrap:wrap;align-items:center;margin-bottom:10px;">
             <div style="display:flex;align-items:center;gap:8px;">
               <span id="cc-opt-base-label" style="font-size:11px;color:var(--muted);letter-spacing:1px;">Compare vs</span>
               <select id="cc-opt-base" onchange="ccSetOptBase(this.value)"
                 style="background:#0d0d10;border:1px solid rgba(0,207,255,0.3);color:#00CFFF;border-radius:4px;padding:5px 10px;font-family:'Barlow Condensed',sans-serif;font-size:13px;letter-spacing:1px;cursor:pointer;outline:none;">
-                <option value="M">🔥/🧊 vs Medium day</option>
+                <option value="M">/ vs Medium day</option>
                 <option value="targets">vs Main targets</option>
                 <option value="tdee">vs TDEE (maintenance)</option>
               </select>
             </div>
             <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
               <span id="cc-opt-intensity-label" style="font-size:11px;color:var(--muted);letter-spacing:1px;">Intensity:</span>
-              <button class="quick-chip" id="cc-int-chip-gentle" onclick="ccSetIntensity('gentle')">🌤 Gentle</button>
-              <button class="quick-chip" id="cc-int-chip-standard" onclick="ccSetIntensity('standard')">📊 Standard</button>
-              <button class="quick-chip" id="cc-int-chip-aggressive" onclick="ccSetIntensity('aggressive')">🔥 Aggressive</button>
+              <button class="quick-chip" id="cc-int-chip-gentle" onclick="ccSetIntensity('gentle')"> Gentle</button>
+              <button class="quick-chip" id="cc-int-chip-standard" onclick="ccSetIntensity('standard')"> Standard</button>
+              <button class="quick-chip" id="cc-int-chip-aggressive" onclick="ccSetIntensity('aggressive')"> Aggressive</button>
             </div>
-            <button class="quick-chip" id="cc-opt-daykcal" onclick="ccToggleDayKcal()">🔢 Per-day kcal: OFF</button>
+            <button class="quick-chip" id="cc-opt-daykcal" onclick="ccToggleDayKcal()"> Per-day kcal: OFF</button>
           </div>
           <div id="cc-opt-hint" style="font-size:10px;color:var(--muted);letter-spacing:0.5px;">Intensity presets set H &amp; L carbs from your Medium day — protein &amp; fat stay constant across tiers.</div>
         </div>
 
         <!-- Smart fill buttons -->
         <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px;">
-          <button class="btn btn-yellow btn-sm" onclick="ccSmartFill()" title="Auto-calculate all 3 tiers based on goal + body weight">⚡ Smart Fill All Tiers</button>
-          <button class="btn btn-outline btn-sm" style="border-color:rgba(0,207,255,0.3);color:#00CFFF;" onclick="ccPullFromMain()">⬇ Pull Medium from Main Targets</button>
+          <button class="btn btn-yellow btn-sm" onclick="ccSmartFill()" title="Auto-calculate all 3 tiers based on goal + body weight"> Smart Fill All Tiers</button>
+          <button class="btn btn-outline btn-sm" style="border-color:rgba(0,207,255,0.3);color:#00CFFF;" onclick="ccPullFromMain()"> Pull Medium from Main Targets</button>
         </div>
 
         <!-- Weekly schedule -->
@@ -775,10 +787,10 @@
           <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px;flex-wrap:wrap;">
             <div id="cc-week-heading" style="font-size:11px;color:var(--muted);letter-spacing:2px;text-transform:uppercase;">Weekly Schedule</div>
             <div style="display:flex;gap:6px;flex-wrap:wrap;">
-              <button class="quick-chip" onclick="ccApplyPreset('fat-loss')">🔥 Fat Loss (1H/2M/4L)</button>
-              <button class="quick-chip" onclick="ccApplyPreset('muscle-gain')">💪 Muscle Gain (4H/2M/1L)</button>
-              <button class="quick-chip" onclick="ccApplyPreset('recomp')">🔄 Recomp (2H/3M/2L)</button>
-              <button class="quick-chip" onclick="ccApplyPreset('maintenance')">⚖️ Maint (2H/4M/1L)</button>
+              <button class="quick-chip" onclick="ccApplyPreset('fat-loss')"> Fat Loss (1H/2M/4L)</button>
+              <button class="quick-chip" onclick="ccApplyPreset('muscle-gain')"> Muscle Gain (4H/2M/1L)</button>
+              <button class="quick-chip" onclick="ccApplyPreset('recomp')"> Recomp (2H/3M/2L)</button>
+              <button class="quick-chip" onclick="ccApplyPreset('maintenance')"> Maint (2H/4M/1L)</button>
             </div>
           </div>
           <div id="cc-week-grid" style="display:grid;grid-template-columns:repeat(7,1fr);gap:6px;">
@@ -789,7 +801,7 @@
 
         <!-- Weekly summary -->
         <div id="cc-summary" style="background:rgba(0,0,0,0.3);border:1px solid rgba(255,255,255,0.06);padding:14px 16px;border-radius:2px;display:none;">
-          <div style="font-size:10px;color:var(--muted);letter-spacing:2px;text-transform:uppercase;margin-bottom:12px;">📊 Weekly Summary</div>
+          <div style="font-size:10px;color:var(--muted);letter-spacing:2px;text-transform:uppercase;margin-bottom:12px;"> Weekly Summary</div>
           <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:10px;text-align:center;margin-bottom:12px;">
             <div>
               <div style="font-size:9px;color:var(--muted);text-transform:uppercase;letter-spacing:1px;margin-bottom:2px;">Avg Daily Cal</div>
@@ -894,14 +906,14 @@
       <div id="ramadan-banner-supps" class="ram-banner" style="display:none;"></div>
       <div class="card" style="border-color:rgba(0,207,255,0.2);">
         <div class="card-title" style="color:#00CFFF;"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="width:14px;height:14px;display:inline-block;vertical-align:middle;margin-right:6px;"><path d="M21 21l-6-6m2-5a7 7 0 1 1-14 0 7 7 0 0 1 14 0z"/></svg></span>Supplement Catalog — tap to add</div>
-        <input id="supp-search" class="form-input" placeholder="🔍 Search supplements by name..." oninput="suppRenderCatalog()" style="margin-bottom:12px;"/>
+        <input id="supp-search" class="form-input" placeholder=" Search supplements by name..." oninput="suppRenderCatalog()" style="margin-bottom:12px;"/>
         <div id="supp-cat-tabs" style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px;"></div>
         <div id="supp-grid" class="supp-grid"></div>
         <div id="supp-catalog-empty" style="display:none;text-align:center;padding:24px;color:#333;font-size:13px;">No supplements match your search.</div>
       </div>
       <div class="card" id="supp-timeline-card">
         <div class="card-title" style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;">
-          <span>🕐 Day Timeline — when each item hits</span>
+          <span> Day Timeline — when each item hits</span>
           <span id="supp-tl-train-label" style="font-size:10px;color:var(--muted);letter-spacing:1px;"></span>
         </div>
         <div class="card-sub" style="color:var(--muted);font-size:11px;letter-spacing:1px;margin-bottom:14px;" id="supp-tl-sub">
@@ -915,7 +927,7 @@
         <div id="supp-tl-list" class="supp-tl-list"></div>
       </div>
       <div class="card">
-        <div class="card-title">💊 Supplement Stack (client plan)</div>
+        <div class="card-title"> Supplement Stack (client plan)</div>
         <div id="supp-conflicts" style="margin-bottom:10px;"></div>
         <div style="display:grid;grid-template-columns:1.5fr 1fr 2fr 28px;gap:8px;margin-bottom:8px;margin-top:12px;">
           <span style="font-size:10px;color:var(--muted);letter-spacing:2px;text-transform:uppercase;">Supplement</span>
@@ -935,21 +947,21 @@
       <div class="divider"></div>
       <div class="card">
         <div class="card-title" style="display:flex;align-items:center;justify-content:space-between;">
-          <span>📝 Notes</span>
-          <button class="btn btn-sm btn-outline" onclick="showNoteTemplates()" style="font-size:10px;padding:4px 10px;">📋 Templates</button>
+          <span> Notes</span>
+          <button class="btn btn-sm btn-outline" onclick="showNoteTemplates()" style="font-size:10px;padding:4px 10px;"> Templates</button>
         </div>
         <div id="note-templates" style="display:none;margin-bottom:12px;background:var(--card2);border:1px solid var(--border2);padding:12px;gap:6px;flex-wrap:wrap;">
           <div style="font-size:10px;color:var(--muted);letter-spacing:2px;text-transform:uppercase;width:100%;margin-bottom:6px;">Quick Templates — click to append</div>
-          <button onclick="appendNote('⏰ Meal Timing: Try to eat every 3-4 hours. Do not skip meals.\n')" class="quick-chip">⏰ Meal Timing</button>
-          <button onclick="appendNote('💧 Water: Drink 3-4 litres of water daily.\n')" class="quick-chip">💧 Water</button>
-          <button onclick="appendNote('🏋 Pre-Workout: Consume carbs + protein 60-90 min before training.\n')" class="quick-chip">🏋 Pre-Workout</button>
-          <button onclick="appendNote('💪 Post-Workout: Consume protein + fast carbs within 30 min after training.\n')" class="quick-chip">💪 Post-Workout</button>
-          <button onclick="appendNote('😴 Sleep: Aim for 7-8 hours of quality sleep every night.\n')" class="quick-chip">😴 Sleep</button>
-          <button onclick="appendNote('🚫 Avoid: Processed foods, fried foods, sodas, and added sugars.\n')" class="quick-chip">🚫 Avoid List</button>
-          <button onclick="appendNote('✅ Follow this plan strictly for 4 weeks then re-evaluate.\n')" class="quick-chip">✅ 4-Week Commitment</button>
-          <button onclick="appendNote('📏 Measure progress weekly: weight (same time, same conditions).\n')" class="quick-chip">📏 Track Progress</button>
-          <button onclick="appendNote('🌙 Ramadan: Suhoor should be your largest meal. Break fast with dates and water.\n')" class="quick-chip">🌙 Ramadan</button>
-          <button onclick="appendNote('⚠️ If you feel dizzy, weak or unwell — eat immediately and contact me.\n')" class="quick-chip">⚠️ Emergency</button>
+          <button onclick="appendNote(' Meal Timing: Try to eat every 3-4 hours. Do not skip meals.\n')" class="quick-chip"> Meal Timing</button>
+          <button onclick="appendNote(' Water: Drink 3-4 litres of water daily.\n')" class="quick-chip"> Water</button>
+          <button onclick="appendNote(' Pre-Workout: Consume carbs + protein 60-90 min before training.\n')" class="quick-chip"> Pre-Workout</button>
+          <button onclick="appendNote(' Post-Workout: Consume protein + fast carbs within 30 min after training.\n')" class="quick-chip"> Post-Workout</button>
+          <button onclick="appendNote(' Sleep: Aim for 7-8 hours of quality sleep every night.\n')" class="quick-chip"> Sleep</button>
+          <button onclick="appendNote(' Avoid: Processed foods, fried foods, sodas, and added sugars.\n')" class="quick-chip"> Avoid List</button>
+          <button onclick="appendNote(' Follow this plan strictly for 4 weeks then re-evaluate.\n')" class="quick-chip"> 4-Week Commitment</button>
+          <button onclick="appendNote(' Measure progress weekly: weight (same time, same conditions).\n')" class="quick-chip"> Track Progress</button>
+          <button onclick="appendNote(' Ramadan: Suhoor should be your largest meal. Break fast with dates and water.\n')" class="quick-chip"> Ramadan</button>
+          <button onclick="appendNote(' If you feel dizzy, weak or unwell — eat immediately and contact me.\n')" class="quick-chip"> Emergency</button>
         </div>
         <div class="form-group"><textarea class="form-input" id="coach-notes" style="min-height:200px;line-height:1.7;" placeholder="Add coaching instructions, reminders and tips for the client..." oninput="syncPreview()"></textarea></div>
       </div>
@@ -964,8 +976,8 @@
         <div class="preview-topbar">
           <span class="preview-title">Preview</span>
           <div style="display:flex;gap:8px;">
-            <button class="btn btn-outline btn-sm" onclick="exportPDF(this)" style="color:#f87171;border-color:rgba(248,113,113,0.35);">📄 PDF</button>
-            <button class="btn btn-yellow btn-sm" onclick="openThemeModal()">⬇ Export .docx</button>
+            <button class="btn btn-outline btn-sm" onclick="exportPDF(this)" style="color:#f87171;border-color:rgba(248,113,113,0.35);"> PDF</button>
+            <button class="btn btn-yellow btn-sm" onclick="openThemeModal()"> Export .docx</button>
           </div>
         </div>
         <div class="preview-body" id="preview-body"></div>
@@ -978,25 +990,25 @@
       <div class="sec-sub">Weekly weight, body-fat &amp; photos — saved per client</div>
       <div class="divider"></div>
       <div class="card">
-        <div class="card-title">📈 Weekly Check-in — <span id="prog-client-name" style="color:#00CFFF;">—</span></div>
-        <div style="display:grid;grid-template-columns:1fr 1fr 1fr 2fr auto;gap:8px;align-items:end;flex-wrap:wrap;">
+        <div class="card-title">Weekly Check-in — <span id="prog-client-name" style="color:#00CFFF;">—</span></div>
+        <div class="progress-form-grid">
           <div class="form-group" style="margin:0;"><label class="form-label">Date</label><input class="form-input" id="prog-date" type="date" onchange="progLoadDefaults()"/></div>
           <div class="form-group" style="margin:0;"><label class="form-label">Weight (kg)</label><input class="form-input" id="prog-w" type="number" step="0.1" placeholder="76.5"/></div>
           <div class="form-group" style="margin:0;"><label class="form-label">Body Fat %</label><input class="form-input" id="prog-bf" type="number" step="0.1" placeholder="optional"/></div>
-          <div class="form-group" style="margin:0;"><label class="form-label">Photo (optional)</label><input class="form-input" id="prog-photo-input" type="file" accept="image/*" capture="user" style="padding:5px;"/></div>
-          <button class="btn btn-yellow btn-sm" onclick="progAdd()" style="height:38px;">➕ Add</button>
+          <div class="form-group pg-photo" style="margin:0;"><label class="form-label">Photo (optional)</label><input class="form-input" id="prog-photo-input" type="file" accept="image/*" capture="user" style="padding:5px;"/></div>
+          <button class="btn btn-yellow btn-sm" onclick="progAdd()" style="height:38px;">Add</button>
         </div>
         <input class="form-input" id="prog-note" placeholder="Note (optional): e.g. feeling strong, Ramadan week..." style="margin-top:8px;"/>
       </div>
       <div class="card">
-        <div class="card-title">⚖️ Weight Chart</div>
+        <div class="card-title"> Weight Chart</div>
         <div id="prog-chart-wrap" style="padding:6px 0;"></div>
         <div id="prog-empty" style="display:none;text-align:center;padding:30px 10px;color:#333;font-size:13px;">
           No check-ins yet — add the first one above. One entry per week is enough.
         </div>
       </div>
       <div class="card">
-        <div class="card-title">📋 History</div>
+        <div class="card-title"> History</div>
         <div id="prog-list"></div>
       </div>
     </div>
@@ -1007,15 +1019,15 @@
       <div class="sec-sub">Save any completed plan — one click loads it for the next client</div>
       <div class="divider"></div>
       <div class="card" style="border-color:rgba(74,222,128,0.2);">
-        <div class="card-title" style="color:#4ade80;">💾 Save Current Plan as Template</div>
+        <div class="card-title" style="color:#4ade80;"> Save Current Plan as Template</div>
         <div style="display:flex;gap:8px;flex-wrap:wrap;">
           <input class="form-input" id="tpl-name-input" placeholder='Template name: e.g. "Cutting female 70kg" / "Bulking student"' style="flex:1;min-width:220px;" onkeydown="if(event.key==='Enter'){event.preventDefault();tplSaveCurrent();}"/>
-          <button class="btn btn-yellow btn-sm" onclick="tplSaveCurrent()" style="height:40px;">💾 Save Template</button>
+          <button class="btn btn-yellow btn-sm" onclick="tplSaveCurrent()" style="height:40px;"> Save Template</button>
         </div>
         <div style="font-size:10px;color:#333;margin-top:8px;">Templates save the full plan: targets, meals, supplements, carb-cycling week &amp; notes (client names excluded).</div>
       </div>
       <div class="card">
-        <div class="card-title">🗂 Template Library</div>
+        <div class="card-title"> Template Library</div>
         <div id="tpl-grid" class="supp-grid"></div>
         <div id="tpl-empty" style="display:none;text-align:center;padding:30px 10px;color:#333;font-size:13px;">
           No templates yet — finish a plan, save it above, and it appears here forever.
@@ -1027,27 +1039,27 @@
     <div class="page" id="page-grocery">
       <div class="sec-title" style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;">
         <span>Grocery List</span>
-        <button class="btn btn-sm" onclick="groceryRender()" style="background:rgba(245,255,0,0.08);color:var(--y);border:1px solid rgba(245,255,0,0.25);font-size:11px;padding:6px 14px;">🔄 Build from Meals</button>
+        <button class="btn btn-sm" onclick="groceryRender()" style="background:rgba(245,255,0,0.08);color:var(--y);border:1px solid rgba(245,255,0,0.25);font-size:11px;padding:6px 14px;"> Build from Meals</button>
       </div>
       <div class="sec-sub">Shopping list aggregated from every meal in the plan</div>
       <div class="divider"></div>
       <div class="card">
         <div class="card-title" style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;">
-          <span>🧾 Shopping List</span>
+          <span> Shopping List</span>
           <div style="display:flex;gap:6px;flex-wrap:wrap;">
             <button class="grocery-opt-chip on" id="gro-chip-1" onclick="groceryToggleOpt(1)">Option 1</button>
             <button class="grocery-opt-chip on" id="gro-chip-2" onclick="groceryToggleOpt(2)">Option 2</button>
             <button class="grocery-opt-chip on" id="gro-chip-3" onclick="groceryToggleOpt(3)">Option 3</button>
-            <button class="btn btn-sm" onclick="groceryCopy()" style="background:rgba(74,222,128,0.1);color:#4ade80;border:1px solid rgba(74,222,128,0.3);font-size:11px;padding:5px 12px;">📋 Copy List</button>
+            <button class="btn btn-sm" onclick="groceryCopy()" style="background:rgba(74,222,128,0.1);color:#4ade80;border:1px solid rgba(74,222,128,0.3);font-size:11px;padding:5px 12px;"> Copy List</button>
           </div>
         </div>
         <div id="grocery-summary" style="display:none;background:rgba(0,0,0,0.3);border-bottom:1px solid var(--border2);padding:10px 16px;margin-bottom:12px;display:none;"></div>
         <div id="grocery-groups"></div>
         <div class="grocery-empty" id="grocery-empty">
-          <div class="g-ic">🛒</div>
+          <div class="g-ic"></div>
           <div style="font-family:'Bebas Neue',sans-serif;font-size:22px;color:var(--muted);letter-spacing:2px;">No Foods in the Plan Yet</div>
           <div style="font-size:13px;color:#444;margin-top:6px;">Build the meals first, then come back here — the list builds itself.</div>
-          <button class="btn btn-yellow" style="margin-top:16px;" onclick="showPage('meals')">🍽 Go to Meals</button>
+          <button class="btn btn-yellow" style="margin-top:16px;" onclick="showPage('meals')"> Go to Meals</button>
         </div>
         <div style="font-size:10px;color:#444;margin-top:10px;letter-spacing:0.5px;" id="grocery-hint">Tip: tap an item to exclude/include it (e.g. foods the client buys weekly).</div>
       </div>
@@ -1060,13 +1072,13 @@
 <button class="fab-quick" id="fab-quick-btn" onclick="fabQuickAdd()" title="Quick add food to active meal" style="display:none;">＋</button>
 
 <!-- ═══════════════════════════════════════════════════════════ -->
-<!-- 💾 SAVE / LOAD MODAL                                       -->
+<!--  SAVE / LOAD MODAL                                       -->
 <!-- ═══════════════════════════════════════════════════════════ -->
 <div id="save-modal" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,0.85);z-index:9999;align-items:center;justify-content:center;">
   <div style="background:#111;border:1px solid rgba(245,255,0,0.25);border-radius:12px;width:min(520px,95vw);max-height:90vh;max-height:90dvh;overflow-y:auto;-webkit-overflow-scrolling:touch;box-shadow:0 20px 60px rgba(0,0,0,0.9);">
     <div style="display:flex;align-items:center;justify-content:space-between;padding:18px 22px;border-bottom:1px solid rgba(245,255,0,0.12);background:rgba(245,255,0,0.05);">
       <div>
-        <div style="font-family:'Bebas Neue',sans-serif;font-size:22px;color:#F5FF00;letter-spacing:2px;">💾 Save / Load Plans</div>
+        <div style="font-family:'Bebas Neue',sans-serif;font-size:22px;color:#F5FF00;letter-spacing:2px;"> Save / Load Plans</div>
         <div style="font-size:11px;color:#555;letter-spacing:1px;margin-top:2px;">Plans are saved locally in your browser</div>
       </div>
       <button onclick="closeSaveModal()" style="background:none;border:none;color:#555;cursor:pointer;font-size:22px;padding:4px 8px;transition:color .15s;" onmouseover="this.style.color='#F5FF00'" onmouseout="this.style.color='#555'">✕</button>
@@ -1086,17 +1098,17 @@
       </div>
       <!-- Plan file share -->
       <div style="margin-bottom:20px;padding-bottom:18px;border-bottom:1px solid rgba(255,255,255,0.06);">
-        <div style="font-size:11px;color:#555;letter-spacing:2px;text-transform:uppercase;margin-bottom:10px;">Share via File (device ↔ device)</div>
+        <div style="font-size:11px;color:#555;letter-spacing:2px;text-transform:uppercase;margin-bottom:10px;">Share via File (device  device)</div>
         <div style="display:flex;gap:8px;flex-wrap:wrap;">
-          <button class="btn btn-outline btn-sm" onclick="exportPlanFile()" style="color:#00CFFF;border-color:rgba(0,207,255,0.3);">📤 Export Plan File (.json)</button>
-          <button class="btn btn-outline btn-sm" onclick="document.getElementById('plan-json-input').click()" style="color:#FF8C42;border-color:rgba(255,140,66,0.3);">📂 Import Plan File</button>
+          <button class="btn btn-outline btn-sm" onclick="exportPlanFile()" style="color:#00CFFF;border-color:rgba(0,207,255,0.3);"> Export Plan File (.json)</button>
+          <button class="btn btn-outline btn-sm" onclick="document.getElementById('plan-json-input').click()" style="color:#FF8C42;border-color:rgba(255,140,66,0.3);"> Import Plan File</button>
         </div>
       </div>
       <!-- Saved Plans -->
       <div>
         <div style="font-size:11px;color:#555;letter-spacing:2px;text-transform:uppercase;margin-bottom:10px;">Saved Plans</div>
         <div id="saved-plans-list"></div>
-        <div id="save-empty" style="text-align:center;padding:24px;color:#333;font-size:13px;display:none;">No saved plans yet. Save your first plan above! 💪</div>
+        <div id="save-empty" style="text-align:center;padding:24px;color:#333;font-size:13px;display:none;">No saved plans yet. Save your first plan above! </div>
       </div>
     </div>
   </div>
@@ -1109,37 +1121,37 @@
 <script src="js/app.js"></script>
 
 <!-- ═══════════════════════════════════════════════════════════════ -->
-<!-- 💾 SAVE/LOAD + 📅 MACRO CYCLING + 🧠 REAL AI ENHANCEMENTS   -->
+<!--  SAVE/LOAD +  MACRO CYCLING +  REAL AI ENHANCEMENTS   -->
 <!-- ═══════════════════════════════════════════════════════════════ -->
 <script src="js/enhancements.js"></script>
 
 <!-- ═══════════════════════════════════════════════════════════════ -->
-<!-- 🤖 كوتش لؤي - المساعد الذكي للتغذية الرياضية (أوفلاين كامل) -->
+<!--  كوتش لؤي - المساعد الذكي للتغذية الرياضية (أوفلاين كامل) -->
 <!-- ═══════════════════════════════════════════════════════════════ -->
 
 
 
 <!-- FAB BUTTON -->
-<button id="clai-fab" onclick="claiToggle()" title="مساعد كوتش لؤي الذكي">
-  🤖
+<button id="clai-fab" onclick="claiToggle()" title="مساعد كوتش لؤي الذكي" aria-label="Open nutrition assistant">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.5 6.5v11"/><path d="M17.5 6.5v11"/><path d="M3 9v6"/><path d="M21 9v6"/><path d="M6.5 12h11"/></svg>
   <span id="clai-badge" style="display:none">1</span>
 </button>
 
 <!-- CHAT PANEL -->
 <div id="clai-panel">
   <div id="clai-head">
-    <div class="clai-avatar">🏋️</div>
+    <div class="clai-avatar" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 6.5v11"/><path d="M17.5 6.5v11"/><path d="M3 9v6"/><path d="M21 9v6"/><path d="M6.5 12h11"/></svg></div>
     <div class="clai-info">
       <div class="clai-name">مساعد كوتش لؤي</div>
-      <div class="clai-status">✅ مساعد التغذية الذكي</div>
+      <div class="clai-status">مساعد التغذية الذكي</div>
       <div class="clai-sub">خبير التغذية الرياضية الذكي</div>
     </div>
-    <button id="clai-close" onclick="claiToggle()">✕</button>
+    <button id="clai-close" onclick="claiToggle()" aria-label="Close assistant"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" width="16" height="16" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
   </div>
 
   <div id="clai-msgs">
     <div id="clai-typing" class="clai-msg bot">
-      <div class="clai-mini-avatar">🏋️</div>
+      <div class="clai-mini-avatar" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 6.5v11"/><path d="M17.5 6.5v11"/><path d="M3 9v6"/><path d="M21 9v6"/><path d="M6.5 12h11"/></svg></div>
       <div id="clai-typing-dots" style="display:flex;gap:4px;align-items:center;padding:10px 14px;background:rgba(245,255,0,0.06);border:1px solid rgba(245,255,0,0.12);border-radius:14px;border-bottom-right-radius:4px;">
         <div class="clai-dot"></div><div class="clai-dot"></div><div class="clai-dot"></div>
       </div>
@@ -1149,7 +1161,7 @@
   <div id="clai-suggestions"></div>
 
   <div id="clai-input-row">
-    <button id="clai-send" onclick="claiSend()">➤</button>
+    <button id="clai-send" onclick="claiSend()" aria-label="Send message"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></button>
     <textarea id="clai-input" placeholder="اسألني عن التغذية والرياضة..." rows="1"
       onkeydown="if(event.key==='Enter'&&!event.shiftKey){event.preventDefault();claiSend();}"
       oninput="this.style.height='auto';this.style.height=Math.min(this.scrollHeight,80)+'px'"></textarea>
@@ -1159,17 +1171,17 @@
 <script src="js/assistant.js"></script>
 
 <!-- ═══════════════════════════════════════════════════════════════ -->
-<!-- 👥 CLIENT HISTORY / ROSTER SYSTEM                            -->
+<!--  CLIENT HISTORY / ROSTER SYSTEM                            -->
 <!-- ═══════════════════════════════════════════════════════════════ -->
 <script src="js/clients.js"></script>
 
 <!-- ═══════════════════════════════════════════════════════════ -->
-<!-- 📂 IMPORT .DOCX MODAL                                     -->
+<!--  IMPORT .DOCX MODAL                                     -->
 <!-- ═══════════════════════════════════════════════════════════ -->
 <div id="import-modal">
   <div id="import-modal-box">
     <div class="imp-header">
-      <div class="imp-title">📂 Import Word Plan</div>
+      <div class="imp-title"> Import Word Plan</div>
       <button class="imp-close" onclick="closeImportModal()">✕</button>
     </div>
     <div class="imp-body">
@@ -1179,7 +1191,7 @@
            ondragover="event.preventDefault();this.classList.add('drag-over')"
            ondragleave="this.classList.remove('drag-over')"
            ondrop="event.preventDefault();this.classList.remove('drag-over');handleDocxDrop(event)">
-        <div class="imp-drop-icon">📄</div>
+        <div class="imp-drop-icon"></div>
         <div class="imp-drop-text">Drop your .docx file here</div>
         <div class="imp-drop-sub">or click to browse — supports any Olympic Gym Word plan</div>
       </div>
@@ -1195,7 +1207,7 @@
 
         <!-- Client Info section -->
         <div class="imp-section">
-          <div class="imp-section-title">👤 Client Info — Review & Edit</div>
+          <div class="imp-section-title"> Client Info — Review & Edit</div>
           <div class="imp-field-row"><span class="imp-field-label">Client Name</span><input class="imp-field-val editable" id="imp-c-name" placeholder="—"/></div>
           <div class="imp-field-row"><span class="imp-field-label">Arabic Name</span><input class="imp-field-val editable" id="imp-c-name-ar" placeholder="—" style="direction:rtl"/></div>
           <div class="imp-field-row"><span class="imp-field-label">Coach</span><input class="imp-field-val editable" id="imp-c-coach" placeholder="Coach Loai Hassan"/></div>
@@ -1205,7 +1217,7 @@
 
         <!-- Macros section -->
         <div class="imp-section">
-          <div class="imp-section-title">🎯 Daily Targets — Review & Edit</div>
+          <div class="imp-section-title"> Daily Targets — Review & Edit</div>
           <div class="imp-field-row"><span class="imp-field-label">Calories (kcal)</span><input class="imp-field-val editable" id="imp-t-cal" type="number" placeholder="—"/></div>
           <div class="imp-field-row"><span class="imp-field-label">Protein (g)</span><input class="imp-field-val editable" id="imp-t-prot" type="number" placeholder="—"/></div>
           <div class="imp-field-row"><span class="imp-field-label">Carbs (g)</span><input class="imp-field-val editable" id="imp-t-carbs" type="number" placeholder="—"/></div>
@@ -1215,25 +1227,25 @@
 
         <!-- Meals section -->
         <div class="imp-section" id="imp-meals-section">
-          <div class="imp-section-title">🍽 Detected Meals</div>
+          <div class="imp-section-title"> Detected Meals</div>
           <div class="imp-meal-grid" id="imp-meals-grid"></div>
         </div>
 
         <!-- Supplements section -->
         <div class="imp-section" id="imp-supps-section" style="display:none;">
-          <div class="imp-section-title">💊 Detected Supplements</div>
+          <div class="imp-section-title"> Detected Supplements</div>
           <div id="imp-supps-list" style="font-size:12px;color:var(--muted);line-height:2;"></div>
         </div>
 
         <!-- Notes section -->
         <div class="imp-section" id="imp-notes-section" style="display:none;">
-          <div class="imp-section-title">📝 Coach Notes</div>
+          <div class="imp-section-title"> Coach Notes</div>
           <textarea class="imp-field-val editable" id="imp-coach-notes" rows="4" style="width:100%;resize:vertical;"></textarea>
         </div>
 
         <!-- Raw extracted text -->
         <div class="imp-section">
-          <div class="imp-section-title" style="cursor:pointer;" onclick="toggleRawText()">📋 Raw Extracted Text <span style="font-size:10px;color:#444;" id="imp-raw-toggle">[show]</span></div>
+          <div class="imp-section-title" style="cursor:pointer;" onclick="toggleRawText()"> Raw Extracted Text <span style="font-size:10px;color:#444;" id="imp-raw-toggle">[show]</span></div>
           <div class="imp-raw" id="imp-raw-text" style="display:none;"></div>
         </div>
 
@@ -1242,7 +1254,7 @@
 
     <div class="imp-footer">
       <button class="btn btn-danger" onclick="closeImportModal()">Cancel</button>
-      <button class="btn btn-outline" id="imp-apply-btn" onclick="applyImportedPlan()" style="display:none;color:var(--opt3);border-color:rgba(255,140,66,0.4);">✅ Apply to Plan</button>
+      <button class="btn btn-outline" id="imp-apply-btn" onclick="applyImportedPlan()" style="display:none;color:var(--opt3);border-color:rgba(255,140,66,0.4);"> Apply to Plan</button>
     </div>
   </div>
 </div>

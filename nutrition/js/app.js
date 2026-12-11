@@ -88,10 +88,34 @@ const LANG = {
 
 function toggleLanguage() {
   window._lang = (window._lang === 'ar') ? 'en' : 'ar';
-  const btn = document.getElementById('lang-toggle-btn');
-  if (btn) btn.textContent = window._lang === 'ar' ? '🌐 AR' : '🌐 EN';
+  const lbl = document.getElementById('lang-toggle-label');
+  if (lbl) lbl.textContent = window._lang === 'ar' ? 'AR' : 'EN';
   applyLanguage();
 }
+
+/* ── Topbar "More" menu ───────────────────────────────────── */
+function toggleTopbarMore(ev) {
+  if (ev) ev.stopPropagation();
+  const wrap = document.getElementById('tb-more');
+  const btn = wrap && wrap.querySelector('.tb-more-btn');
+  if (!wrap || !btn) return;
+  const open = wrap.classList.toggle('open');
+  btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+}
+function closeTopbarMore() {
+  const wrap = document.getElementById('tb-more');
+  const btn = wrap && wrap.querySelector('.tb-more-btn');
+  if (!wrap) return;
+  wrap.classList.remove('open');
+  if (btn) btn.setAttribute('aria-expanded', 'false');
+}
+document.addEventListener('click', function(e){
+  const wrap = document.getElementById('tb-more');
+  if (wrap && !wrap.contains(e.target)) closeTopbarMore();
+});
+document.addEventListener('keydown', function(e){
+  if (e.key === 'Escape') closeTopbarMore();
+});
 
 function applyLanguage() {
   const L = LANG[window._lang];

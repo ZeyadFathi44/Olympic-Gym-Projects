@@ -40,39 +40,10 @@ body{
 .blob.b2{width:380px;height:380px;right:-120px;bottom:-80px;background:rgba(0,207,255,.08)}
 .blob.b3{width:340px;height:340px;right:6%;top:-120px;background:rgba(255,64,64,.07)}
 
-/* Topbar — Glass Morphism */
-#topbar{
-  position:fixed;top:12px;left:12px;right:12px;z-index:6;height:58px;
-  display:flex;align-items:center;gap:14px;padding:0 16px;
-  background: var(--glass-bg);
-  border: 1px solid var(--glass-border);
-  border-radius: var(--radius-glass-lg);
-  backdrop-filter: var(--glass-blur);
-  -webkit-backdrop-filter: var(--glass-blur);
-  box-shadow: var(--glass-shadow);
-}
-#topbar .logo{height:40px;width:auto;filter:drop-shadow(0 0 14px rgba(245,255,0,.35))}
-#topbar .t-name{font-family: var(--font-display); font-size:21px; letter-spacing:4px; color: var(--color-brand)}
-#topbar .t-sub{font: var(--style-overline); color: var(--color-text-secondary); margin-top:1px}
-#topbar .tspace{flex:1}
-#topbar .t-date{
-  font: var(--style-label);
-  color: var(--color-text-secondary);
-  padding:8px 14px;
-  border:1px solid var(--color-border-subtle);
-  border-radius:999px;
-  background:var(--color-surface);
-  transition: border-color var(--transition-fast), background var(--transition-fast);
-}
-#topbar .t-date:hover{
-  border-color: var(--color-border);
-  background: var(--color-surface-hover);
-}
-
-/* Frame */
+/* Frame — the apps render their own single topbar, so the shell has none */
 .frame{
-  position:fixed;left:0;right:0;top:82px;bottom:0;
-  width:100%;height:calc(100% - 82px);border:0;z-index:1;background:transparent;
+  position:fixed;inset:0;
+  width:100%;height:100%;border:0;z-index:1;background:transparent;
 }
 .frame.hidden{display:none}
 
@@ -141,14 +112,6 @@ body{
 
 /* Responsive — Mobile First, No Zoom Hack */
 @media (max-width:640px){
-  #topbar{
-    top:8px;left:8px;right:8px;height:50px;gap:10px;padding:0 12px;
-    border-radius: var(--radius-glass);
-  }
-  #topbar .logo{height:34px}
-  #topbar .t-sub,#topbar .t-date{display:none}
-  .frame{top:66px;height:calc(100% - 66px)}
-  
   /* Ensure touch targets on mobile */
   .touch-target{
     min-height: 48px;

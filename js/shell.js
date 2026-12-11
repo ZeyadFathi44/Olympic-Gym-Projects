@@ -1,9 +1,37 @@
 document.getElementById('og-logo').src = OG_SHIELD_B64;
-document.getElementById('tb-logo').src = OG_SHIELD_B64;
+var _tbLogo = document.getElementById('tb-logo');
+if (_tbLogo) _tbLogo.src = OG_SHIELD_B64;
 
 var EL = {};
 EL.programs  = document.getElementById('frame-programs');
 EL.nutrition = document.getElementById('frame-nutrition');
+
+/* ── Inline SVG icons (no emoji as structural icons) ── */
+var OG_ICONS = {
+  programs: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="width:15px;height:15px;display:block"><path d="M6.5 6.5v11"/><path d="M17.5 6.5v11"/><path d="M3 9v6"/><path d="M21 9v6"/><path d="M6.5 12h11"/></svg>',
+  nutrition: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="width:15px;height:15px;display:block"><path d="M12 2a10 10 0 0 0 0 20c1.5 0 2-1 2-2 0-1.2-1-1.5-1-3 0-1.5 1.2-2.5 3-2.5h1.5A4.5 4.5 0 0 0 22 10c0-4.4-4.5-8-10-8z"/><path d="M7.5 10.5h.01"/><path d="M12 7.5h.01"/><path d="M16.5 10.5h.01"/></svg>',
+  export: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="width:15px;height:15px;display:block"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>',
+  word: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="width:14px;height:14px;display:block"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><path d="M8 12l2 6 2-4 2 4 2-6"/></svg>',
+  excel: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="width:14px;height:14px;display:block"><rect x="3" y="3" width="18" height="18" rx="2"/><line x1="3" y1="9" x2="21" y2="9"/><line x1="9" y1="21" x2="9" y2="9"/></svg>',
+  menu: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="width:18px;height:18px;display:block"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>'
+};
+
+/* Standalone builds embed both apps as HTML strings (OG_EMBED). They are
+   written into an about:blank iframe: unlike srcdoc, that document inherits
+   the parent's origin on file://, so the shell can inject its switcher and
+   the app can still keep its own localStorage. */
+var OG_EMBED = window.OG_EMBED || null;
+function ogFrameSet(frameEl, which){
+  if (OG_EMBED && OG_EMBED[which]) {
+    var doc = frameEl.contentDocument;
+    if (!doc) { frameEl.src = 'about:blank'; doc = frameEl.contentDocument; }
+    doc.open();
+    doc.write(OG_EMBED[which]);
+    doc.close();
+    return;
+  }
+  frameEl.src = which + '/index.html';
+}
 
 var nutriLoaded = false, nutriLoading = false;
 function loadNutrition(){
@@ -11,7 +39,11 @@ function loadNutrition(){
   nutriLoading = true;
   var nb = document.getElementById('og-nboot');
   if (nb) nb.classList.add('show');
-  EL.nutrition.src = 'nutrition/index.html';
+  ogFrameSet(EL.nutrition, 'nutrition');
+  /* Inject as soon as the document exists — the iframe's load event waits for
+     the CDN libraries, which can be slow. */
+  _injTries.nutrition = 0;
+  setTimeout(function(){ ogTryInject('nutrition'); }, 50);
 }
 
 function ogInjectIntoFrame(frameEl, which){
@@ -148,8 +180,8 @@ function ogInjectIntoFrame(frameEl, which){
     var ic  = which === 'programs' ? 'ic'  : 'icon';
     wrap.innerHTML =
       '<div class="' + (which === 'programs' ? 'ns' : 'nav-section') + '" style="margin-top:0">Olympic Projects</div>' +
-      '<div class="' + cls + ' og-switch' + (which === 'programs' ? ' active' : '') + '" id="og-sw-programs" onclick="parent.ogShowApp && parent.ogShowApp(\'programs\')"><span class="' + ic + '">\u{1F3CB}\uFE0F</span> Programs</div>' +
-      '<div class="' + cls + ' og-switch' + (which === 'nutrition' ? ' active' : '') + '" id="og-sw-nutrition" onclick="parent.ogShowApp && parent.ogShowApp(\'nutrition\')"><span class="' + ic + '">\u{1F957}</span> Nutrition</div>';
+      '<div class="' + cls + ' og-switch' + (which === 'programs' ? ' active' : '') + '" id="og-sw-programs" onclick="parent.ogShowApp && parent.ogShowApp(\'programs\')"><span class="' + ic + '">' + OG_ICONS.programs + '</span> Programs</div>' +
+      '<div class="' + cls + ' og-switch' + (which === 'nutrition' ? ' active' : '') + '" id="og-sw-nutrition" onclick="parent.ogShowApp && parent.ogShowApp(\'nutrition\')"><span class="' + ic + '">' + OG_ICONS.nutrition + '</span> Nutrition</div>';
     sb.insertBefore(wrap, sb.firstChild);
   }
 
@@ -166,10 +198,10 @@ function ogInjectIntoFrame(frameEl, which){
       var ref = dN.nextSibling;
       var exp = doc.createElement('div');
       exp.innerHTML =
-        '<div class="ni" id="og-export" onclick="ogToggleExport()"><span class="ic">\u{1F4E4}</span> Export</div>' +
+        '<div class="ni" id="og-export" onclick="ogToggleExport()"><span class="ic">' + OG_ICONS.export + '</span> Export</div>' +
         '<div class="og-exp" id="og-exp-menu">' +
-          '<div class="og-exp-opt" onclick="exportDocx && exportDocx()"><span class="oi">\u{1F4C4}</span> Word File (.docx)</div>' +
-          '<div class="og-exp-opt" onclick="exportXlsx && exportXlsx()"><span class="oi">\u{1F4CA}</span> Excel Sheet (.xlsx)</div>' +
+          '<div class="og-exp-opt" onclick="exportDocx && exportDocx()"><span class="oi">' + OG_ICONS.word + '</span> Word File (.docx)</div>' +
+          '<div class="og-exp-opt" onclick="exportXlsx && exportXlsx()"><span class="oi">' + OG_ICONS.excel + '</span> Excel Sheet (.xlsx)</div>' +
         '</div>';
       xN.parentNode.insertBefore(exp, ref);
       xN.remove(); dN.remove();
@@ -185,18 +217,9 @@ function ogInjectIntoFrame(frameEl, which){
     var tb = doc.querySelector('.topbar');
     if (tb && !doc.querySelector('.og-burger')) {
       var b = doc.createElement('button');
-      b.className = 'og-burger'; b.textContent = '\u2630'; b.setAttribute('aria-label','Menu');
+      b.className = 'og-burger'; b.innerHTML = OG_ICONS.menu; b.setAttribute('aria-label','Menu');
       b.onclick = function(){ ogToggleSb(); };
       tb.insertBefore(b, tb.firstChild);
-    }
-    /* 🛡 shield logo in the topbar — same slot as the Nutrition app */
-    if (tb && !doc.getElementById('og-tb-logo')) {
-      var lg = doc.createElement('img');
-      lg.id = 'og-tb-logo'; lg.alt = '';
-      lg.setAttribute('style','height:34px;width:auto;display:block;flex-shrink:0;');
-      lg.src = OG_SHIELD_B64;
-      var burger = doc.querySelector('.og-burger');
-      tb.insertBefore(lg, burger ? burger.nextSibling : tb.firstChild);
     }
     if (!doc.querySelector('.og-sb-overlay')) {
       var ov = doc.createElement('div');
@@ -235,17 +258,23 @@ function ogInjectIntoFrame(frameEl, which){
     bar.className = 'og-bnav'; bar.id = 'og-bnav';
     var its = doc.querySelectorAll('#sidebar .nav-item[data-page]');
     var bh = '';
+    var BOTTOM_PAGES = { roster:1, client:1, meals:1, supplements:1, preview:1 };
     its.forEach(function(it){
       var dp = it.getAttribute('data-page');
-      if (dp === '__new') return;               /* modal flow, not a page */
+      if (!BOTTOM_PAGES[dp]) return;             /* max 5 destinations on phones */
       var ic = it.querySelector('.icon');
-      var ico = ic ? ic.textContent : '\u2022';
+      var ico = ic ? ic.innerHTML : '';
       var label = ic ? it.textContent.slice(ic.textContent.length).trim() : it.textContent.trim();
       var oc = it.getAttribute('onclick') || '';
       bh += '<div class="bi" data-page="' + dp + '" onclick="' + oc.replace(/"/g,'&quot;') + '"><span class="ic">' + ico + '</span><span class="lb">' + label + '</span></div>';
     });
     bar.innerHTML = bh;
     doc.body.appendChild(bar);
+    /* The bottom bar overlays the last sidebar items on phones. Reserve space
+       so Recipes/Templates/Notes stay reachable when the drawer scrolls. */
+    var pad = doc.createElement('style');
+    pad.textContent = '@media(max-width:900px){#sidebar{padding-bottom:calc(84px + env(safe-area-inset-bottom,0px)) !important;}}';
+    doc.head.appendChild(pad);
     /* keep the bottom-bar highlight in sync with the sidebar's active page */
     setInterval(function(){
       var act = doc.querySelector('#sidebar .nav-item.active[data-page]');
@@ -259,12 +288,12 @@ function ogInjectIntoFrame(frameEl, which){
 }
 
 
-var _injTries = 0;
+var _injTries = { programs: 0, nutrition: 0 };
 function ogTryInject(which){
   var ok = ogInjectIntoFrame(EL[which], which);
-  if (!ok && _injTries < 60) { _injTries++; setTimeout(function(){ ogTryInject(which); }, 150); }
+  if (!ok && _injTries[which] < 60) { _injTries[which]++; setTimeout(function(){ ogTryInject(which); }, 150); }
 }
-EL.programs.addEventListener('load',  function(){ _injTries = 0; ogTryInject('programs');  hideSplash(); });
+EL.programs.addEventListener('load',  function(){ _injTries.programs = 0; ogTryInject('programs');  hideSplash(); });
 EL.nutrition.addEventListener('load', function(){
   if (!nutriLoading && !nutriLoaded) return;
   nutriLoaded = true;
@@ -311,7 +340,9 @@ function ogShowApp(key){
   });
 }
 window.ogShowApp = ogShowApp;
-EL.programs.src = 'programs/index.html';   /* boot app loads immediately */
+ogFrameSet(EL.programs, 'programs');   /* boot app loads immediately */
+_injTries.programs = 0;
+setTimeout(function(){ ogTryInject('programs'); }, 50);
 ogShowApp(active);
 
 /* ── PWA: inline manifest + app icons generated from the shield (no external files) ── */
@@ -346,7 +377,8 @@ ogShowApp(active);
           ]
         };
         var blob = new Blob([JSON.stringify(manifest)], { type: 'application/manifest+json' });
-        document.getElementById('pwa-manifest').href = URL.createObjectURL(blob);
+        var pm = document.getElementById('pwa-manifest');
+        if (pm) pm.href = URL.createObjectURL(blob);
       } catch(e){}
       var ai = document.getElementById('apple-icon');
       if (ai) ai.href = i192;
@@ -358,5 +390,6 @@ ogShowApp(active);
   var d = new Date();
   var days = ['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
   var mon = ['January','February','March','April','May','June','July','August','September','October','November','December'];
-  document.getElementById('t-date').textContent = days[d.getDay()] + ', ' + mon[d.getMonth()] + ' ' + d.getDate();
+  var el = document.getElementById('t-date');
+  if (el) el.textContent = days[d.getDay()] + ', ' + mon[d.getMonth()] + ' ' + d.getDate();
 })();

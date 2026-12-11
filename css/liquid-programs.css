@@ -3,20 +3,19 @@
    Uses design tokens from ../css/tokens/index.css
    ============================================================ */
 
-/* Background */
+/* Background — OLED black with restrained gold ambient light (no photo wash) */
 html{background:var(--color-bg);}
 body{background:transparent !important;}
 body::before{
   content:'';
   position:fixed;
-  inset:-48px;
+  inset:0;
   z-index:-1;
   background:
-    linear-gradient(180deg,rgba(5,5,6,0.62) 0%,rgba(5,5,6,0.48) 42%,rgba(5,5,6,0.76) 100%),
-    url('../assets/gym-bg.jpg') center/cover no-repeat;
-  -webkit-filter:blur(16px) saturate(1.15) brightness(0.95);
-  filter:blur(16px) saturate(1.15) brightness(0.95);
-  transform:scale(1.04);
+    radial-gradient(1000px 680px at 80% -12%,rgba(245,255,0,0.06),transparent 62%),
+    radial-gradient(760px 560px at 4% 108%,rgba(245,255,0,0.035),transparent 58%),
+    radial-gradient(640px 440px at 98% 88%,rgba(0,207,255,0.025),transparent 62%),
+    linear-gradient(180deg,#0a0a0c 0%,#070708 48%,#050506 100%);
   pointer-events:none;
 }
 
@@ -60,16 +59,31 @@ body::before{
   backdrop-filter:var(--glass-blur);
   -webkit-backdrop-filter:var(--glass-blur);
   border-bottom:1px solid rgba(255,255,255,.08) !important;
-  border-radius:var(--radius-glass-lg);
+  border-radius:0 !important;
 }
 
 /* Topbar keeps a clean single-line shape */
 .topbar .tlogo{white-space:nowrap;flex-shrink:0;}
 .topbar .tsub{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:220px;}
+.topbar .tspace{flex:1 1 auto;min-width:4px;}
+.topbar .tb-export-short{display:none;}
 
-/* Mobile: hide topbar shortcuts (they live in sidebar) */
+/* Mobile: topbar keeps the menu + brand + primary export; the rest live in the drawer */
 @media(max-width:1019px){
   .topbar .btn{display:none !important;}
+  .topbar .btn.tb-export{display:inline-flex !important;height:34px;padding:0 12px;border-radius:10px;}
+  .topbar .tb-export-full{display:none;}
+  .topbar .tb-export-short{display:inline;}
+  #exp-theme{display:none !important;}
+}
+@media(max-width:380px){
+  .topbar .tlogo{font-size:15px;letter-spacing:1.5px;}
+  .topbar .tlogo-img{height:24px;}
+  .topbar .btn.tb-export{padding:0 9px;}
+}
+@media(min-width:1020px){
+  .topbar .tb-export-short{display:none;}
+  #exp-theme-mobile{display:none !important;}
 }
 
 /* Glass Sidebar */
@@ -101,6 +115,8 @@ body::before{
 
 /* Mobile: Collapsible Sidebar (Nutrition-style drawer) */
 @media(max-width:1019px){
+  .og-burger{width:36px;height:36px;padding:0;border-radius:10px;margin-right:0;flex-shrink:0;}
+  .topbar{gap:10px;padding-left:calc(12px + env(safe-area-inset-left,0px));padding-right:calc(12px + env(safe-area-inset-right,0px));}
   .ns{padding:0 16px 8px;font:var(--style-overline);color:var(--color-text-muted);margin-top:20px;}
   .ni{
     display:flex;align-items:center;gap:10px;padding:13px 20px;
@@ -116,11 +132,16 @@ body::before{
     display:block !important;position:fixed !important;top:0 !important;left:-260px !important;
     width:260px !important;height:100vh !important;height:100dvh !important;z-index:300 !important;
     transition:left .25s ease !important;box-shadow:none !important;
-    background:rgba(12,12,14,0.6) !important;
+    background:rgba(10,10,11,0.98) !important;
     border-right:1px solid rgba(245,255,0,0.08) !important;
     padding-top:calc(64px + env(safe-area-inset-top,0px)) !important;
-    padding-bottom:env(safe-area-inset-bottom,0px) !important;
+    padding-bottom:calc(84px + env(safe-area-inset-bottom,0px)) !important;
+    overflow-y:auto !important;overscroll-behavior:contain;
+    -webkit-overflow-scrolling:touch;
   }
+  /* The drawer covers the page; hide the fixed bottom bar so bright labels
+     don't glow through the overlay behind it. */
+  body.sb-open .bnav{display:none !important;}
   body.sb-open .sidebar{left:0 !important;box-shadow:8px 0 32px rgba(0,0,0,.8) !important;}
 }
 
@@ -150,3 +171,6 @@ body::before{
 @media (prefers-reduced-motion: reduce){
   .ni,.og-burger,.og-exp-opt{transition-duration:0ms !important;}
 }
+/* Drawer theme picker: mobile only (topbar keeps its own on desktop) */
+.sb-theme{display:none;}
+@media(max-width:1019px){.sb-theme{display:block;margin-top:14px;padding-top:12px;border-top:1px solid rgba(255,255,255,.07);}}

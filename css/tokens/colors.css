@@ -40,34 +40,38 @@
   --color-error-active: #ef4444;
   
   /* Surfaces (Dark Mode First) */
-  --color-bg: #080808;              /* Base background */
-  --color-bg-elevated: #0f0f0f;     /* Elevated background */
-  --color-surface: #141414;         /* Card surface */
-  --color-surface-elevated: #1a1a1a; /* Elevated card */
-  --color-surface-hover: rgba(245,255,0,0.04);
-  --color-surface-active: rgba(245,255,0,0.08);
-  --color-surface-pressed: rgba(245,255,0,0.12);
+  --color-bg: #070707;              /* Base background */
+  --color-bg-elevated: #0d0d0d;     /* Elevated background */
+  --color-surface: #121212;         /* Card surface */
+  --color-surface-elevated: #181818; /* Elevated card */
+  --color-surface-hover: rgba(255,255,255,0.045);
+  --color-surface-active: rgba(245,255,0,0.09);
+  --color-surface-pressed: rgba(245,255,0,0.13);
+  --color-brand-soft: rgba(245,255,0,0.10);
+  --color-brand-line: rgba(245,255,0,0.28);
   
   /* Text */
-  --color-text-primary: #d0d0d0;    /* Primary body text */
-  --color-text-secondary: #888;     /* Secondary/muted */
-  --color-text-muted: #555;         /* Disabled/placeholder */
+  --color-text-primary: #e8e8e8;    /* Primary body text */
+  --color-text-secondary: #a3a3a3;  /* Secondary text */
+  --color-text-muted: #8a8a8a;      /* Muted labels — still 4.5:1+ on dark */
+  --color-text-placeholder: #757575;
   --color-text-inverse: #080808;    /* On dark surfaces */
   --color-text-on-brand: #080808;   /* On brand color */
   
   /* Borders */
-  --color-border: rgba(245,255,0,0.15);
-  --color-border-subtle: rgba(245,255,0,0.08);
-  --color-border-focus: rgba(245,255,0,0.45);
+  --color-border: rgba(255,255,255,0.12);
+  --color-border-subtle: rgba(255,255,255,0.07);
+  --color-border-strong: rgba(255,255,255,0.2);
+  --color-border-focus: rgba(245,255,0,0.55);
   --color-border-error: rgba(248,113,113,0.35);
   --color-border-success: rgba(74,222,128,0.3);
   --color-border-warning: rgba(255,184,0,0.3);
   
   /* Glass Morphism */
-  --glass-bg: rgba(20, 20, 20, 0.6);
-  --glass-border: rgba(255, 255, 255, 0.08);
-  --glass-blur: blur(22px) saturate(1.4);
-  --glass-shadow: 0 12px 34px rgba(0,0,0,0.38), inset 0 1px 0 rgba(255,255,255,0.06);
+  --glass-bg: rgba(10, 10, 10, 0.82);
+  --glass-border: rgba(255, 255, 255, 0.09);
+  --glass-blur: blur(20px) saturate(1.25);
+  --glass-shadow: 0 18px 44px rgba(0,0,0,0.5), inset 0 1px 0 rgba(255,255,255,0.05);
   
   /* Focus Ring */
   --focus-ring: 2px solid var(--color-brand);

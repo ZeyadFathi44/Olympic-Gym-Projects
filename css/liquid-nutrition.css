@@ -3,27 +3,26 @@
    Uses design tokens from ../css/tokens/index.css
    ============================================================ */
 
-/* Bottom Navigation — Glass Morphism */
+/* Bottom Navigation — Glass Morphism, 5 equal destinations */
 .og-bnav{
   position:fixed;bottom:0;left:0;right:0;z-index:200;
-  display:none;height:62px;overflow-x:auto;-webkit-overflow-scrolling:touch;
-  scrollbar-width:none;
+  display:none;height:62px;overflow:hidden;
   background:var(--glass-bg);
   backdrop-filter:var(--glass-blur);
   -webkit-backdrop-filter:var(--glass-blur);
   border-top:1px solid var(--color-border);
 }
-.og-bnav::-webkit-scrollbar{display:none;}
 .og-bnav .bi{
   display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;
-  padding:0 10px;min-width:58px;cursor:pointer;
-  border-top:2px solid transparent;transition:all var(--transition-fast);flex-shrink:0;
+  flex:1 1 0;min-width:0;padding:0 3px;cursor:pointer;
+  border-top:2px solid transparent;transition:all var(--transition-fast);
 }
-.og-bnav .bi .ic{font-size:17px;line-height:1;}
+.og-bnav .bi .ic{font-size:17px;line-height:1;display:flex;align-items:center;justify-content:center;}
+.og-bnav .bi .ic svg{width:17px;height:17px;}
 .og-bnav .bi .lb{
-  font-family:var(--font-ui);font-weight:700;font-size:9px;
-  letter-spacing:1px;text-transform:uppercase;color:var(--color-text-muted);
-  white-space:nowrap;
+  font-family:var(--font-ui);font-weight:700;font-size:8.5px;
+  letter-spacing:.4px;text-transform:uppercase;color:var(--color-text-muted);
+  white-space:nowrap;max-width:100%;overflow:hidden;text-overflow:ellipsis;
 }
 .og-bnav .bi.active{border-top-color:var(--color-brand);}
 .og-bnav .bi.active .lb{color:var(--color-brand);}
@@ -44,6 +43,14 @@
   body{padding-bottom:calc(70px + env(safe-area-inset-bottom,0px)) !important;}
   /* Keep the FAB clear of the 62px bottom bar */
   #clai-fab{bottom:calc(76px + env(safe-area-inset-bottom,0px)) !important;}
+  /* Dock the chat panel just above the bottom bar instead of leaving a gap
+     of page content peeking through underneath it. */
+  #clai-panel{
+    bottom:calc(66px + env(safe-area-inset-bottom,0px)) !important;
+    right:12px !important;
+    width:calc(100vw - 24px) !important;
+    height:min(620px, calc(100dvh - 190px)) !important;
+  }
 }
 
 /* Reduced Motion */

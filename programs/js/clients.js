@@ -180,15 +180,15 @@
       grid.innerHTML = '';
       if (empty) {
         empty.style.display = 'block';
-        empty.innerHTML = '<div style="font-size:30px;margin-bottom:8px">🔍</div>'
-          + '<div style="font-family:\'Bebas Neue\',sans-serif;font-size:16px;color:#666;letter-spacing:3px">NO MATCHES</div>'
-          + '<div style="font-size:12px;color:#444;margin-top:6px">No client matches "' + search.replace(/</g,'&lt;') + '".</div>';
+        empty.innerHTML = '<div style="display:flex;justify-content:center;margin-bottom:10px"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" style="width:34px;height:34px"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg></div>'
+          + '<div style="font-family:\'Bebas Neue\',sans-serif;font-size:16px;color:#8a8a8a;letter-spacing:3px">NO MATCHES</div>'
+          + '<div style="font-size:12px;color:#8a8a8a;margin-top:6px">No client matches "' + search.replace(/</g,'&lt;') + '".</div>';
       }
       return;
     }
-    if (empty) empty.innerHTML = '<div style="font-size:38px;margin-bottom:10px">👥</div>'
-      + '<div style="font-family:\'Bebas Neue\',sans-serif;font-size:18px;color:#666;letter-spacing:3px">NO CLIENTS YET</div>'
-      + '<div style="font-size:12px;color:#444;margin-top:6px">Build a program, type the athlete\'s name on the Athlete page, then tap 💾 on their card or use Save Slots.</div>';
+    if (empty) empty.innerHTML = '<div style="display:flex;justify-content:center;margin-bottom:10px"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" style="width:42px;height:42px"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></div>'
+      + '<div style="font-family:\'Bebas Neue\',sans-serif;font-size:18px;color:#8a8a8a;letter-spacing:3px">NO CLIENTS YET</div>'
+      + '<div style="font-size:12px;color:#8a8a8a;margin-top:6px">Build a program, type the athlete\'s name on the Athlete page, then use Save Slots.</div>';
     grid.innerHTML = clients.map(function(c){
       var isA = c._id === activeId;
       var col = goalColor(c._goal);
@@ -319,11 +319,11 @@
   /* sidebar item (after Athlete, in the Setup group) */
   var sideA = document.querySelector('.sidebar .ni[data-page="client"]');
   if (sideA) sideA.insertAdjacentHTML('afterend',
-    '<div class="ni" onclick="showPage(\'clients\')" data-page="clients"><span class="ic">\uD83D\uDC65</span> Clients</div>');
+    '<div class="ni" onclick="showPage(\'clients\')" data-page="clients"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="width:15px;height:15px;display:block"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></span> Clients</div>');
   /* mobile bottom bar item */
   var bnavA = document.querySelector('.bnav .bi[data-page="client"]');
   if (bnavA) bnavA.insertAdjacentHTML('afterend',
-    '<div class="bi" onclick="showPage(\'clients\')" data-page="clients"><span class="ic">\uD83D\uDC65</span><span class="lb">Clients</span></div>');
+    '<div class="bi" onclick="showPage(\'clients\')" data-page="clients"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="width:17px;height:17px;display:block"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></span><span class="lb">Clients</span></div>');
   /* topbar: active-client pill after the spacer + Clients/Slots buttons before the first button */
   var tb = document.querySelector('.topbar');
   if (tb) {
@@ -334,8 +334,8 @@
       + '<span id="og-cl-name" style="font-family:\'Barlow Condensed\',sans-serif;font-weight:700;font-size:12px;color:var(--y);letter-spacing:1px;"></span></span>');
     var firstBtn = tb.querySelector('.btn');
     if (firstBtn) firstBtn.insertAdjacentHTML('beforebegin',
-      '<button class="btn btn-o btn-sm" onclick="showPage(\'clients\')">\uD83D\uDC65 Clients</button>'
-      + '<button class="btn btn-o btn-sm" onclick="openSlotsModal()">\uD83D\uDCBE Slots</button>');
+      '<button class="btn btn-o btn-sm" onclick="showPage(\'clients\')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="width:14px;height:14px;display:inline-block;vertical-align:middle;margin-right:5px"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>Clients</button>'
+      + '<button class="btn btn-o btn-sm" onclick="openSlotsModal()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="width:14px;height:14px;display:inline-block;vertical-align:middle;margin-right:5px"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/></svg>Slots</button>');
   }
   /* clients page */
   var main = document.querySelector('.main');
@@ -345,10 +345,10 @@
     + '<div class="sec-sub">Every athlete saved as a card — tap a card to open their program</div>'
     + '<div class="divider"></div>'
     + '<div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:14px">'
-      + '<button class="btn btn-y btn-sm" onclick="newClientP()">🆕 New Client</button>'
-      + '<button class="btn btn-o btn-sm" onclick="openSlotsModal()">💾 Save Slots</button>'
+      + '<button class="btn btn-y btn-sm" onclick="newClientP()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="width:14px;height:14px;display:inline-block;vertical-align:middle;margin-right:5px"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>New Client</button>'
+      + '<button class="btn btn-o btn-sm" onclick="openSlotsModal()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="width:14px;height:14px;display:inline-block;vertical-align:middle;margin-right:5px"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/></svg>Save Slots</button>'
     + '</div>'
-    + '<input class="fi" id="cl-search" placeholder="🔍 Search by name, goal, or split..." oninput="rosterRenderP()" style="margin-bottom:14px"/>'
+    + '<input class="fi" id="cl-search" placeholder="Search by name, goal, or split..." oninput="rosterRenderP()" style="margin-bottom:14px"/>'
     + '<div style="display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:20px">'
       + '<div style="background:#0a0a0a;border:1px solid var(--border);padding:12px;text-align:center;position:relative"><div style="position:absolute;top:0;left:0;width:3px;height:100%;background:var(--y)"></div><div style="font-family:\'Bebas Neue\',sans-serif;font-size:26px;color:var(--y)" id="cs-total">0</div><div style="font-size:9px;color:var(--muted);letter-spacing:2px;text-transform:uppercase">Total Clients</div></div>'
       + '<div style="background:#0a0a0a;border:1px solid var(--border);padding:12px;text-align:center;position:relative"><div style="position:absolute;top:0;left:0;width:3px;height:100%;background:#00CFFF"></div><div style="font-family:\'Bebas Neue\',sans-serif;font-size:26px;color:#00CFFF" id="cs-hyp">0</div><div style="font-size:9px;color:var(--muted);letter-spacing:2px;text-transform:uppercase">Hypertrophy</div></div>'
@@ -357,9 +357,9 @@
     + '</div>'
     + '<div id="clients-grid" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px"></div>'
     + '<div id="clients-empty" style="display:none;text-align:center;padding:56px 20px">'
-      + '<div style="font-size:38px;margin-bottom:10px">👥</div>'
-      + '<div style="font-family:\'Bebas Neue\',sans-serif;font-size:18px;color:#666;letter-spacing:3px">NO CLIENTS YET</div>'
-      + '<div style="font-size:12px;color:#444;margin-top:6px">Build a program, type the athlete\'s name on the Athlete page, then tap 💾 on their card or use Save Slots.</div>'
+      + '<div style="display:flex;justify-content:center;margin-bottom:12px;color:var(--color-text-muted)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" style="width:48px;height:48px"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></div>'
+      + '<div style="font-family:\'Bebas Neue\',sans-serif;font-size:18px;color:var(--color-text-secondary);letter-spacing:3px">NO CLIENTS YET</div>'
+      + '<div style="font-size:12px;color:var(--color-text-muted);margin-top:6px">Build a program, type the athlete\'s name on the Athlete page, then save it with the Slots button.</div>'
     + '</div>'
     + '</div>');
   /* save slots modal */
@@ -367,9 +367,9 @@
     '<div id="og-slots-modal" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,.85);z-index:9999;align-items:center;justify-content:center;">'
     + '<div style="background:#0f0f0f;border:1px solid rgba(245,255,0,.25);border-radius:10px;width:min(560px,95vw);max-height:88vh;max-height:88dvh;overflow-y:auto;-webkit-overflow-scrolling:touch;box-shadow:0 20px 60px rgba(0,0,0,.9)">'
       + '<div style="display:flex;align-items:center;justify-content:space-between;padding:16px 20px;border-bottom:1px solid rgba(245,255,0,.12);background:rgba(245,255,0,.05)">'
-        + '<div><div style="font-family:\'Bebas Neue\',sans-serif;font-size:20px;color:var(--y);letter-spacing:2px">💾 SAVE SLOTS</div>'
-        + '<div style="font-size:10px;color:#555;letter-spacing:1px;margin-top:2px">Quick-save the current program — saved locally in your browser</div></div>'
-        + '<button onclick="closeSlotsModal()" style="background:none;border:none;color:#555;cursor:pointer;font-size:20px;padding:4px 8px">✕</button>'
+        + '<div><div style="font-family:\'Bebas Neue\',sans-serif;font-size:20px;color:var(--y);letter-spacing:2px">SAVE SLOTS</div>'
+        + '<div style="font-size:10px;color:#8a8a8a;letter-spacing:1px;margin-top:2px">Quick-save the current program — saved locally in your browser</div></div>'
+        + '<button onclick="closeSlotsModal()" aria-label="Close" style="background:none;border:none;color:#8a8a8a;cursor:pointer;padding:4px 8px;display:inline-flex"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" style="width:18px;height:18px"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>'
       + '</div>'
       + '<div style="padding:18px 20px">'
         + '<div style="font-size:10px;color:#555;letter-spacing:2px;text-transform:uppercase;margin-bottom:10px">Quick Save to Slot <span style="color:#333">(tap an empty slot to save · tap a filled slot to overwrite)</span></div>'
@@ -382,8 +382,8 @@
         + '<div style="font-size:10px;color:#555;letter-spacing:2px;text-transform:uppercase;margin:18px 0 10px">Saved Programs</div>'
         + '<div id="og-saved-list"></div>'
         + '<div id="og-slots-empty" style="display:none;text-align:center;padding:30px 10px">'
-          + '<div style="font-size:30px;margin-bottom:8px">💾</div>'
-          + '<div style="font-size:12px;color:#444">No saved programs yet — tap any slot above to quick-save the current program.</div>'
+          + '<div style="display:flex;justify-content:center;margin-bottom:8px"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" style="width:30px;height:30px"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/></svg></div>'
+          + '<div style="font-size:12px;color:#8a8a8a">No saved programs yet — tap any slot above to quick-save the current program.</div>'
         + '</div>'
       + '</div>'
     + '</div>'

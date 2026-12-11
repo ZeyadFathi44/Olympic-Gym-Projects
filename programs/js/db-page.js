@@ -83,16 +83,12 @@ if (document.querySelector('.sidebar')) {
   var toolsNi = document.querySelector('.ni[data-page="tools"]');
   if (toolsNi) {
     toolsNi.insertAdjacentHTML('afterend',
-      '<div class="ni" onclick="showPage(\'db\')" data-page="db"><span class="ic">\uD83D\uDCDA</span> Database</div>');
+      '<div class="ni" onclick="showPage(\'db\')" data-page="db"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="width:15px;height:15px;display:block"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg></span> Database</div>');
   }
 }
 var bnav = document.querySelector('.bnav');
 if (bnav) {
-  var volDiv = Array.from(bnav.children).find(function(c){ return c.textContent.toLowerCase().indexOf('volume')>-1; });
-  if (volDiv) {
-    volDiv.insertAdjacentHTML('beforebegin',
-      '<div class="bi" onclick="showPage(\'db\')" data-page="db"><span class="ic">\uD83D\uDCDA</span><span class="lb">Database</span></div>');
-  }
+  /* The bottom bar stays at five primary tabs; Database lives in the drawer. */
 }
 
 })();

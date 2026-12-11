@@ -222,7 +222,7 @@ if (backupCard && backupCard.closest('.card')) {
   if (row) {
     var gifBtn = document.createElement('button');
     gifBtn.className = 'btn btn-o btn-sm';
-    gifBtn.innerHTML = '\uD83E\uDDE9 Load GIF Database';
+    gifBtn.innerHTML = 'Load GIF Database';
     gifBtn.setAttribute('onclick', "document.getElementById('v2-gifdb-file').click()");
     var gifCount = document.createElement('span');
     gifCount.id = 'gifdb-count';

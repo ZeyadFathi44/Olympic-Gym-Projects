@@ -2131,7 +2131,7 @@ function renderDays() {
   // Active day content
   var area = el('day-content');
   if(!STATE.days.length) {
-    area.innerHTML = '<div style="text-align:center;padding:60px 20px;color:#333;"><div style="font-size:32px;margin-bottom:12px">🏋️</div><div style="font-size:14px">Apply a split template or add a day manually</div></div>';
+    area.innerHTML = '<div style="text-align:center;padding:60px 20px;color:var(--color-text-muted);"><div style="display:flex;justify-content:center;margin-bottom:14px"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" style="width:40px;height:40px;display:block"><path d="M6.5 6.5v11"/><path d="M17.5 6.5v11"/><path d="M3 9v6"/><path d="M21 9v6"/><path d="M6.5 12h11"/></svg></div><div style="font-size:13px">Apply a split template or add a day manually</div><div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:18px"><button class="btn btn-y btn-sm" onclick="showPage(\'split\')">Browse split templates</button><button class="btn btn-o btn-sm" onclick="addDay()">Add a training day</button></div></div>';
     return;
   }
   var d = STATE.days[STATE.activeDay];
