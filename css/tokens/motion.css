@@ -1,0 +1,78 @@
+/* ============================================================
+   MOTION & ANIMATION TOKENS
+   ============================================================ */
+:root {
+  /* Durations */
+  --duration-instant: 0ms;
+  --duration-fast: 80ms;
+  --duration-fast-plus: 120ms;
+  --duration-normal: 160ms;
+  --duration-slow: 240ms;
+  --duration-slow-plus: 320ms;
+  --duration-very-slow: 480ms;
+  
+  /* Easing Curves */
+  --ease-linear: linear;
+  --ease-in: cubic-bezier(0.4, 0, 1, 1);
+  --ease-out: cubic-bezier(0, 0, 0.2, 1);
+  --ease-in-out: cubic-bezier(0.4, 0, 0.2, 1);
+  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --ease-bounce: cubic-bezier(0.68, -0.55, 0.265, 1.55);
+  --ease-decelerate: cubic-bezier(0, 0, 0.2, 1);   /* Arriving */
+  --ease-accelerate: cubic-bezier(0.4, 0, 1, 1);   /* Leaving */
+  --ease-sharp: cubic-bezier(0.4, 0, 0.6, 1);
+  
+  /* Semantic Transitions */
+  --transition-fast: var(--duration-fast) var(--ease-out);
+  --transition-normal: var(--duration-normal) var(--ease-in-out);
+  --transition-slow: var(--duration-slow) var(--ease-decelerate);
+  --transition-spring: var(--duration-slow-plus) var(--ease-spring);
+  
+  /* Component Transitions */
+  --transition-color: var(--duration-fast) var(--ease-out);
+  --transition-bg: var(--duration-fast) var(--ease-out);
+  --transition-border: var(--duration-fast) var(--ease-out);
+  --transition-shadow: var(--duration-normal) var(--ease-out);
+  --transition-transform: var(--duration-fast) var(--ease-out);
+  --transition-opacity: var(--duration-fast) var(--ease-out);
+  --transition-all: var(--duration-normal) var(--ease-in-out);
+  
+  /* Motion Tokens for Specific Interactions */
+  --motion-button-press: transform var(--duration-instant) var(--ease-out);
+  --motion-button-release: transform var(--duration-fast) var(--ease-spring);
+  --motion-card-hover: box-shadow var(--duration-normal) var(--ease-out), transform var(--duration-fast) var(--ease-out);
+  --motion-modal-enter: opacity var(--duration-normal) var(--ease-out), transform var(--duration-normal) var(--ease-decelerate);
+  --motion-modal-exit: opacity var(--duration-fast) var(--ease-in), transform var(--duration-fast) var(--ease-accelerate);
+  --motion-toast-enter: opacity var(--duration-normal) var(--ease-out), transform var(--duration-normal) var(--ease-decelerate);
+  --motion-toast-exit: opacity var(--duration-fast) var(--ease-in), transform var(--duration-fast) var(--ease-accelerate);
+  --motion-page-enter: opacity var(--duration-slow) var(--ease-out), transform var(--duration-slow) var(--ease-decelerate);
+  --motion-skeleton: background-position var(--duration-very-slow) var(--ease-linear) infinite;
+  
+  /* Stagger */
+  --stagger-delay: 30ms;
+  --stagger-delay-lg: 50ms;
+  
+  /* Reduced Motion Override */
+  @media (prefers-reduced-motion: reduce) {
+    :root {
+      --duration-fast: 0ms;
+      --duration-fast-plus: 0ms;
+      --duration-normal: 0ms;
+      --duration-slow: 0ms;
+      --duration-slow-plus: 0ms;
+      --duration-very-slow: 0ms;
+      --transition-fast: none;
+      --transition-normal: none;
+      --transition-slow: none;
+      --transition-spring: none;
+      --motion-button-press: none;
+      --motion-button-release: none;
+      --motion-card-hover: none;
+      --motion-modal-enter: none;
+      --motion-modal-exit: none;
+      --motion-toast-enter: none;
+      --motion-toast-exit: none;
+      --motion-page-enter: none;
+    }
+  }
+}
