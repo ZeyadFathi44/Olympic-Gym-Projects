@@ -192,6 +192,9 @@ function applyLanguage() {
     });
   });
 
+  // 3b. Supplement catalog cards follow the new language
+  if (document.getElementById('supp-grid')) suppRenderCatalog();
+
   // 4. Grand total bar labels
   const gtRow = document.querySelector('#grand-total-bar');
   if (gtRow) {
@@ -302,79 +305,79 @@ const FOOD_DB=[
   {ar:'لحم غنم فخذ مشوي',            cat:'لحوم حمراء', en:'Grilled Lamb Leg', catEn:'Red Meat', cal:231, prot:28,  carb:0,   fat:13},
   {ar:'لحم غنم كتف مشوي',            cat:'لحوم حمراء', en:'Grilled Lamb Shoulder', catEn:'Red Meat', cal:258, prot:25,  carb:0,   fat:17},
   {ar:'لحم غنم مفروم مشوي',          cat:'لحوم حمراء', en:'Grilled Ground Lamb', catEn:'Red Meat', cal:260, prot:24,  carb:0,   fat:18},
-  {ar:'لحم ضأن ريش مشوي',            cat:'لحوم حمراء', en:'لحم ضأن ريش مشوي', catEn:'Red Meat', cal:294, prot:24,  carb:0,   fat:21},
-  {ar:'لحم جمل مشوي',                cat:'لحوم حمراء', en:'لحم جمل مشوي', catEn:'Red Meat', cal:160, prot:27,  carb:0,   fat:5},
-  {ar:'كبدة بقري مشوية',             cat:'لحوم حمراء', en:'كبدة بقري مشوية', catEn:'Red Meat', cal:191, prot:29,  carb:5,   fat:5},
-  {ar:'كبدة غنم مشوية',              cat:'لحوم حمراء', en:'كبدة غنم مشوية', catEn:'Red Meat', cal:193, prot:30,  carb:3,   fat:7},
-  {ar:'قلب بقري مشوي',               cat:'لحوم حمراء', en:'قلب بقري مشوي', catEn:'Red Meat', cal:175, prot:29,  carb:0.1, fat:6},
-  {ar:'لسان بقري مسلوق',             cat:'لحوم حمراء', en:'لسان بقري مسلوق', catEn:'Red Meat', cal:284, prot:23,  carb:0,   fat:20},
-  {ar:'لحم بقري مجفف (بيف جيركي)',  cat:'لحوم حمراء', en:'لحم بقري مجفف (بيف جيركي)', catEn:'Red Meat', cal:300, prot:33,  carb:11,  fat:12},
+  {ar:'لحم ضأن ريش مشوي',            cat:'لحوم حمراء', en:'Grilled Lamb Chops', catEn:'Red Meat', cal:294, prot:24,  carb:0,   fat:21},
+  {ar:'لحم جمل مشوي',                cat:'لحوم حمراء', en:'Grilled Camel Meat', catEn:'Red Meat', cal:160, prot:27,  carb:0,   fat:5},
+  {ar:'كبدة بقري مشوية',             cat:'لحوم حمراء', en:'Grilled Beef Liver', catEn:'Red Meat', cal:191, prot:29,  carb:5,   fat:5},
+  {ar:'كبدة غنم مشوية',              cat:'لحوم حمراء', en:'Grilled Lamb Liver', catEn:'Red Meat', cal:193, prot:30,  carb:3,   fat:7},
+  {ar:'قلب بقري مشوي',               cat:'لحوم حمراء', en:'Grilled Beef Heart', catEn:'Red Meat', cal:175, prot:29,  carb:0.1, fat:6},
+  {ar:'لسان بقري مسلوق',             cat:'لحوم حمراء', en:'Boiled Beef Tongue', catEn:'Red Meat', cal:284, prot:23,  carb:0,   fat:20},
+  {ar:'لحم بقري مجفف (بيف جيركي)',  cat:'لحوم حمراء', en:'Beef Jerky (Dried Beef)', catEn:'Red Meat', cal:300, prot:33,  carb:11,  fat:12},
 
   // ══════════════════════════════════════════════════════════
   // 🐟 بروتينات — أسماك وبحريات
   // ══════════════════════════════════════════════════════════
   {ar:'سمك مشوي',                    cat:'أسماك وبحريات', en:'Grilled Fish', catEn:'Fish & Seafood', cal:145, prot:27,  carb:0,   fat:3.5},
-  {ar:'سمك سلمون مشوي',              cat:'أسماك وبحريات', en:'سمك سلمون مشوي', catEn:'Fish & Seafood', cal:208, prot:25,  carb:0,   fat:12},
-  {ar:'سمك سلمون مسلوق',             cat:'أسماك وبحريات', en:'سمك سلمون مسلوق', catEn:'Fish & Seafood', cal:195, prot:27,  carb:0,   fat:9},
-  {ar:'سمك تونة طازج مشوي',          cat:'أسماك وبحريات', en:'سمك تونة طازج مشوي', catEn:'Fish & Seafood', cal:184, prot:30,  carb:0,   fat:6},
-  {ar:'سمك تونة (علبة بالماء)',       cat:'أسماك وبحريات', en:'سمك تونة (علبة بالماء)', catEn:'Fish & Seafood', cal:116, prot:26,  carb:0,   fat:1},
-  {ar:'سمك تونة (علبة بالزيت مصفاة)',cat:'أسماك وبحريات', en:'سمك تونة (علبة بالزيت مصفاة)', catEn:'Fish & Seafood', cal:198, prot:29,  carb:0,   fat:9},
-  {ar:'سمك بلطي / تيلابيا مشوي',    cat:'أسماك وبحريات', en:'سمك بلطي / تيلابيا مشوي', catEn:'Fish & Seafood', cal:128, prot:26,  carb:0,   fat:2.7},
-  {ar:'سمك دنيس مشوي',               cat:'أسماك وبحريات', en:'سمك دنيس مشوي', catEn:'Fish & Seafood', cal:146, prot:29,  carb:0,   fat:3},
-  {ar:'سمك قاروص مشوي',              cat:'أسماك وبحريات', en:'سمك قاروص مشوي', catEn:'Fish & Seafood', cal:136, prot:28,  carb:0,   fat:2.5},
-  {ar:'سمك الهامور مشوي',            cat:'أسماك وبحريات', en:'سمك الهامور مشوي', catEn:'Fish & Seafood', cal:143, prot:28,  carb:0,   fat:3},
-  {ar:'سمك بوري مشوي',               cat:'أسماك وبحريات', en:'سمك بوري مشوي', catEn:'Fish & Seafood', cal:176, prot:26,  carb:0,   fat:7},
-  {ar:'سمك أبو سيف مشوي',            cat:'أسماك وبحريات', en:'سمك أبو سيف مشوي', catEn:'Fish & Seafood', cal:172, prot:28,  carb:0,   fat:6},
-  {ar:'سمك المكريل (إسقمري) مشوي',  cat:'أسماك وبحريات', en:'سمك المكريل (إسقمري) مشوي', catEn:'Fish & Seafood', cal:239, prot:24,  carb:0,   fat:15},
-  {ar:'سمك الهيك مشوي',              cat:'أسماك وبحريات', en:'سمك الهيك مشوي', catEn:'Fish & Seafood', cal:113, prot:23,  carb:0,   fat:2},
-  {ar:'سمك أنشوفة (معلبة بالزيت)',  cat:'أسماك وبحريات', en:'سمك أنشوفة (معلبة بالزيت)', catEn:'Fish & Seafood', cal:210, prot:29,  carb:0,   fat:10},
-  {ar:'سمك الكبريتو (صنّار) مشوي',  cat:'أسماك وبحريات', en:'سمك الكبريتو (صنّار) مشوي', catEn:'Fish & Seafood', cal:138, prot:28,  carb:0,   fat:3},
-  {ar:'سمك السردين مشوي',            cat:'أسماك وبحريات', en:'سمك السردين مشوي', catEn:'Fish & Seafood', cal:208, prot:25,  carb:0,   fat:11},
+  {ar:'سمك سلمون مشوي',              cat:'أسماك وبحريات', en:'Grilled Salmon', catEn:'Fish & Seafood', cal:208, prot:25,  carb:0,   fat:12},
+  {ar:'سمك سلمون مسلوق',             cat:'أسماك وبحريات', en:'Boiled Salmon', catEn:'Fish & Seafood', cal:195, prot:27,  carb:0,   fat:9},
+  {ar:'سمك تونة طازج مشوي',          cat:'أسماك وبحريات', en:'Grilled Fresh Tuna', catEn:'Fish & Seafood', cal:184, prot:30,  carb:0,   fat:6},
+  {ar:'سمك تونة (علبة بالماء)',       cat:'أسماك وبحريات', en:'Canned Tuna in Water', catEn:'Fish & Seafood', cal:116, prot:26,  carb:0,   fat:1},
+  {ar:'سمك تونة (علبة بالزيت مصفاة)',cat:'أسماك وبحريات', en:'Canned Tuna in Oil (Drained)', catEn:'Fish & Seafood', cal:198, prot:29,  carb:0,   fat:9},
+  {ar:'سمك بلطي / تيلابيا مشوي',    cat:'أسماك وبحريات', en:'Grilled Tilapia', catEn:'Fish & Seafood', cal:128, prot:26,  carb:0,   fat:2.7},
+  {ar:'سمك دنيس مشوي',               cat:'أسماك وبحريات', en:'Grilled Sea Bream', catEn:'Fish & Seafood', cal:146, prot:29,  carb:0,   fat:3},
+  {ar:'سمك قاروص مشوي',              cat:'أسماك وبحريات', en:'Grilled Sea Bass', catEn:'Fish & Seafood', cal:136, prot:28,  carb:0,   fat:2.5},
+  {ar:'سمك الهامور مشوي',            cat:'أسماك وبحريات', en:'Grilled Grouper', catEn:'Fish & Seafood', cal:143, prot:28,  carb:0,   fat:3},
+  {ar:'سمك بوري مشوي',               cat:'أسماك وبحريات', en:'Grilled Mullet', catEn:'Fish & Seafood', cal:176, prot:26,  carb:0,   fat:7},
+  {ar:'سمك أبو سيف مشوي',            cat:'أسماك وبحريات', en:'Grilled Swordfish', catEn:'Fish & Seafood', cal:172, prot:28,  carb:0,   fat:6},
+  {ar:'سمك المكريل (إسقمري) مشوي',  cat:'أسماك وبحريات', en:'Grilled Mackerel', catEn:'Fish & Seafood', cal:239, prot:24,  carb:0,   fat:15},
+  {ar:'سمك الهيك مشوي',              cat:'أسماك وبحريات', en:'Grilled Hake', catEn:'Fish & Seafood', cal:113, prot:23,  carb:0,   fat:2},
+  {ar:'سمك أنشوفة (معلبة بالزيت)',  cat:'أسماك وبحريات', en:'Canned Anchovies in Oil', catEn:'Fish & Seafood', cal:210, prot:29,  carb:0,   fat:10},
+  {ar:'سمك الكبريتو (صنّار) مشوي',  cat:'أسماك وبحريات', en:'Grilled Red Porgy', catEn:'Fish & Seafood', cal:138, prot:28,  carb:0,   fat:3},
+  {ar:'سمك السردين مشوي',            cat:'أسماك وبحريات', en:'Grilled Sardines', catEn:'Fish & Seafood', cal:208, prot:25,  carb:0,   fat:11},
   {ar:'سمك السردين (معلب بالماء)',   cat:'أسماك وبحريات', en:'Canned Sardines in Water', catEn:'Fish & Seafood', cal:136, prot:24,  carb:0,   fat:4},
-  {ar:'روبيان مسلوق',                cat:'أسماك وبحريات', en:'روبيان مسلوق', catEn:'Fish & Seafood', cal:99,  prot:24,  carb:0,   fat:0.3},
-  {ar:'روبيان مشوي على الفحم',       cat:'أسماك وبحريات', en:'روبيان مشوي على الفحم', catEn:'Fish & Seafood', cal:112, prot:24,  carb:1,   fat:1.5},
-  {ar:'كابوريا مسلوقة',              cat:'أسماك وبحريات', en:'كابوريا مسلوقة', catEn:'Fish & Seafood', cal:97,  prot:19,  carb:0,   fat:2},
-  {ar:'جمبري تايجر مشوي',            cat:'أسماك وبحريات', en:'جمبري تايجر مشوي', catEn:'Fish & Seafood', cal:106, prot:20,  carb:1,   fat:2},
+  {ar:'روبيان مسلوق',                cat:'أسماك وبحريات', en:'Boiled Shrimp', catEn:'Fish & Seafood', cal:99,  prot:24,  carb:0,   fat:0.3},
+  {ar:'روبيان مشوي على الفحم',       cat:'أسماك وبحريات', en:'Charcoal-Grilled Shrimp', catEn:'Fish & Seafood', cal:112, prot:24,  carb:1,   fat:1.5},
+  {ar:'كابوريا مسلوقة',              cat:'أسماك وبحريات', en:'Boiled Crab', catEn:'Fish & Seafood', cal:97,  prot:19,  carb:0,   fat:2},
+  {ar:'جمبري تايجر مشوي',            cat:'أسماك وبحريات', en:'Grilled Tiger Prawns', catEn:'Fish & Seafood', cal:106, prot:20,  carb:1,   fat:2},
   {ar:'حبار مشوي',                   cat:'أسماك وبحريات', en:'Grilled Squid', catEn:'Fish & Seafood', cal:148, prot:27,  carb:5,   fat:2},
-  {ar:'أخطبوط مسلوق',                cat:'أسماك وبحريات', en:'أخطبوط مسلوق', catEn:'Fish & Seafood', cal:164, prot:30,  carb:4,   fat:2},
+  {ar:'أخطبوط مسلوق',                cat:'أسماك وبحريات', en:'Boiled Octopus', catEn:'Fish & Seafood', cal:164, prot:30,  carb:4,   fat:2},
   {ar:'بلح البحر مسلوق',             cat:'أسماك وبحريات', en:'Boiled Mussels', catEn:'Fish & Seafood', cal:172, prot:24,  carb:7,   fat:4},
-  {ar:'كلاماري (بدون تحمير)',         cat:'أسماك وبحريات', en:'كلاماري (بدون تحمير)', catEn:'Fish & Seafood', cal:92,  prot:16,  carb:3,   fat:1.4},
+  {ar:'كلاماري (بدون تحمير)',         cat:'أسماك وبحريات', en:'Squid (Not Fried)', catEn:'Fish & Seafood', cal:92,  prot:16,  carb:3,   fat:1.4},
 
   // ══════════════════════════════════════════════════════════
   // 🥚 بروتينات — بيض وألبان عالية البروتين
   // ══════════════════════════════════════════════════════════
-  {ar:'بيض كامل مسلوق',              cat:'بيض وألبان', en:'بيض كامل مسلوق', catEn:'Eggs & Dairy', cal:155, prot:13,  carb:1.1, fat:11,  unit:'بيضة',  unitG:60},
-  {ar:'بيض مقلي بالزيت (قليل)',      cat:'بيض وألبان', en:'بيض مقلي بالزيت (قليل)', catEn:'Eggs & Dairy', cal:185, prot:13,  carb:0.4, fat:14,  unit:'بيضة',  unitG:60},
-  {ar:'بيض مخفوق بدون زيت',          cat:'بيض وألبان', en:'بيض مخفوق بدون زيت', catEn:'Eggs & Dairy', cal:149, prot:10,  carb:1.6, fat:11,  unit:'بيضة',  unitG:60},
-  {ar:'بياض البيض مسلوق',            cat:'بيض وألبان', en:'بياض البيض مسلوق', catEn:'Eggs & Dairy', cal:52,  prot:11,  carb:0.7, fat:0.2, unit:'بياض',  unitG:33},
-  {ar:'بياض البيض مخفوق',            cat:'بيض وألبان', en:'بياض البيض مخفوق', catEn:'Eggs & Dairy', cal:53,  prot:11,  carb:0.7, fat:0.2, unit:'بياض',  unitG:33},
-  {ar:'بيض سمان مسلوق',              cat:'بيض وألبان', en:'بيض سمان مسلوق', catEn:'Eggs & Dairy', cal:158, prot:13,  carb:0.4, fat:11,  unit:'بيضة',  unitG:10},
-  {ar:'جبن قريش (كوتاج)',            cat:'بيض وألبان', en:'جبن قريش (كوتاج)', catEn:'Eggs & Dairy', cal:98,  prot:11,  carb:3.4, fat:4.3},
-  {ar:'جبن قريش خالي دسم',           cat:'بيض وألبان', en:'جبن قريش خالي دسم', catEn:'Eggs & Dairy', cal:72,  prot:12,  carb:3.5, fat:0.3},
-  {ar:'زبادي يوناني خالي دسم (0%)',  cat:'بيض وألبان', en:'زبادي يوناني خالي دسم (0%)', catEn:'Eggs & Dairy', cal:59,  prot:10,  carb:3.6, fat:0.4},
-  {ar:'زبادي يوناني كامل الدسم',     cat:'بيض وألبان', en:'زبادي يوناني كامل الدسم', catEn:'Eggs & Dairy', cal:97,  prot:9,   carb:3.8, fat:5},
-  {ar:'جبن موزاريلا خالي دسم',       cat:'بيض وألبان', en:'جبن موزاريلا خالي دسم', catEn:'Eggs & Dairy', cal:149, prot:22,  carb:7,   fat:3.5},
-  {ar:'جبن أبيض دمياطي',             cat:'بيض وألبان', en:'جبن أبيض دمياطي', catEn:'Eggs & Dairy', cal:250, prot:18,  carb:2,   fat:19},
-  {ar:'جبن فيتا',                    cat:'بيض وألبان', en:'جبن فيتا', catEn:'Eggs & Dairy', cal:264, prot:14,  carb:4,   fat:21},
-  {ar:'لبن بقر خالي دسم',            cat:'بيض وألبان', en:'لبن بقر خالي دسم', catEn:'Eggs & Dairy', cal:34,  prot:3.4, carb:5,   fat:0.1,  liq:1, liqBase:100},
-  {ar:'لبن بقر كامل الدسم',          cat:'بيض وألبان', en:'لبن بقر كامل الدسم', catEn:'Eggs & Dairy', cal:61,  prot:3.2, carb:4.8, fat:3.3,  liq:1, liqBase:100},
-  {ar:'ريكوتا خالي دسم',             cat:'بيض وألبان', en:'ريكوتا خالي دسم', catEn:'Eggs & Dairy', cal:136, prot:11,  carb:5,   fat:8},
+  {ar:'بيض كامل مسلوق',              cat:'بيض وألبان', en:'Boiled Whole Egg', catEn:'Eggs & Dairy', cal:155, prot:13,  carb:1.1, fat:11,  unit:'بيضة',  unitG:60},
+  {ar:'بيض مقلي بالزيت (قليل)',      cat:'بيض وألبان', en:'Fried Egg (Little Oil)', catEn:'Eggs & Dairy', cal:185, prot:13,  carb:0.4, fat:14,  unit:'بيضة',  unitG:60},
+  {ar:'بيض مخفوق بدون زيت',          cat:'بيض وألبان', en:'Scrambled Egg (No Oil)', catEn:'Eggs & Dairy', cal:149, prot:10,  carb:1.6, fat:11,  unit:'بيضة',  unitG:60},
+  {ar:'بياض البيض مسلوق',            cat:'بيض وألبان', en:'Boiled Egg White', catEn:'Eggs & Dairy', cal:52,  prot:11,  carb:0.7, fat:0.2, unit:'بياض',  unitG:33},
+  {ar:'بياض البيض مخفوق',            cat:'بيض وألبان', en:'Scrambled Egg Whites', catEn:'Eggs & Dairy', cal:53,  prot:11,  carb:0.7, fat:0.2, unit:'بياض',  unitG:33},
+  {ar:'بيض سمان مسلوق',              cat:'بيض وألبان', en:'Boiled Quail Eggs', catEn:'Eggs & Dairy', cal:158, prot:13,  carb:0.4, fat:11,  unit:'بيضة',  unitG:10},
+  {ar:'جبن قريش (كوتاج)',            cat:'بيض وألبان', en:'Cottage Cheese', catEn:'Eggs & Dairy', cal:98,  prot:11,  carb:3.4, fat:4.3},
+  {ar:'جبن قريش خالي دسم',           cat:'بيض وألبان', en:'Fat-Free Cottage Cheese', catEn:'Eggs & Dairy', cal:72,  prot:12,  carb:3.5, fat:0.3},
+  {ar:'زبادي يوناني خالي دسم (0%)',  cat:'بيض وألبان', en:'Greek Yogurt 0% Fat', catEn:'Eggs & Dairy', cal:59,  prot:10,  carb:3.6, fat:0.4},
+  {ar:'زبادي يوناني كامل الدسم',     cat:'بيض وألبان', en:'Full-Fat Greek Yogurt', catEn:'Eggs & Dairy', cal:97,  prot:9,   carb:3.8, fat:5},
+  {ar:'جبن موزاريلا خالي دسم',       cat:'بيض وألبان', en:'Part-Skim Mozzarella', catEn:'Eggs & Dairy', cal:149, prot:22,  carb:7,   fat:3.5},
+  {ar:'جبن أبيض دمياطي',             cat:'بيض وألبان', en:'Damietta White Cheese', catEn:'Eggs & Dairy', cal:250, prot:18,  carb:2,   fat:19},
+  {ar:'جبن فيتا',                    cat:'بيض وألبان', en:'Feta Cheese', catEn:'Eggs & Dairy', cal:264, prot:14,  carb:4,   fat:21},
+  {ar:'لبن بقر خالي دسم',            cat:'بيض وألبان', en:'Skim Milk', catEn:'Eggs & Dairy', cal:34,  prot:3.4, carb:5,   fat:0.1,  liq:1, liqBase:100},
+  {ar:'لبن بقر كامل الدسم',          cat:'بيض وألبان', en:'Whole Milk', catEn:'Eggs & Dairy', cal:61,  prot:3.2, carb:4.8, fat:3.3,  liq:1, liqBase:100},
+  {ar:'ريكوتا خالي دسم',             cat:'بيض وألبان', en:'Fat-Free Ricotta', catEn:'Eggs & Dairy', cal:136, prot:11,  carb:5,   fat:8},
 
   // ══════════════════════════════════════════════════════════
   // 🌿 بروتينات — بقوليات نباتية
   // ══════════════════════════════════════════════════════════
-  {ar:'عدس أحمر مسلوق',              cat:'بقوليات', en:'عدس أحمر مسلوق', catEn:'Legumes', cal:116, prot:9,   carb:20,  fat:0.4},
-  {ar:'عدس أخضر مسلوق',              cat:'بقوليات', en:'عدس أخضر مسلوق', catEn:'Legumes', cal:116, prot:9,   carb:20,  fat:0.4},
-  {ar:'حمص مسلوق',                   cat:'بقوليات', en:'حمص مسلوق', catEn:'Legumes', cal:164, prot:9,   carb:27,  fat:2.6},
+  {ar:'عدس أحمر مسلوق',              cat:'بقوليات', en:'Boiled Red Lentils', catEn:'Legumes', cal:116, prot:9,   carb:20,  fat:0.4},
+  {ar:'عدس أخضر مسلوق',              cat:'بقوليات', en:'Boiled Green Lentils', catEn:'Legumes', cal:116, prot:9,   carb:20,  fat:0.4},
+  {ar:'حمص مسلوق',                   cat:'بقوليات', en:'Boiled Chickpeas', catEn:'Legumes', cal:164, prot:9,   carb:27,  fat:2.6},
   {ar:'فول مدمس',                    cat:'بقوليات', en:'Foul Medames (Fava Beans)', catEn:'Legumes', cal:110, prot:8,   carb:20,  fat:0.4},
-  {ar:'فاصوليا بيضاء مسلوقة',        cat:'بقوليات', en:'فاصوليا بيضاء مسلوقة', catEn:'Legumes', cal:139, prot:9,   carb:25,  fat:0.4},
-  {ar:'فاصوليا حمراء مسلوقة',        cat:'بقوليات', en:'فاصوليا حمراء مسلوقة', catEn:'Legumes', cal:127, prot:9,   carb:23,  fat:0.5},
-  {ar:'فاصوليا سوداء مسلوقة',        cat:'بقوليات', en:'فاصوليا سوداء مسلوقة', catEn:'Legumes', cal:132, prot:9,   carb:24,  fat:0.5},
-  {ar:'بازلاء صفراء مسلوقة',         cat:'بقوليات', en:'بازلاء صفراء مسلوقة', catEn:'Legumes', cal:118, prot:8,   carb:21,  fat:0.4},
-  {ar:'لوبيا مسلوقة',                cat:'بقوليات', en:'لوبيا مسلوقة', catEn:'Legumes', cal:116, prot:8,   carb:21,  fat:0.4},
+  {ar:'فاصوليا بيضاء مسلوقة',        cat:'بقوليات', en:'Boiled White Beans', catEn:'Legumes', cal:139, prot:9,   carb:25,  fat:0.4},
+  {ar:'فاصوليا حمراء مسلوقة',        cat:'بقوليات', en:'Boiled Kidney Beans', catEn:'Legumes', cal:127, prot:9,   carb:23,  fat:0.5},
+  {ar:'فاصوليا سوداء مسلوقة',        cat:'بقوليات', en:'Boiled Black Beans', catEn:'Legumes', cal:132, prot:9,   carb:24,  fat:0.5},
+  {ar:'بازلاء صفراء مسلوقة',         cat:'بقوليات', en:'Boiled Yellow Split Peas', catEn:'Legumes', cal:118, prot:8,   carb:21,  fat:0.4},
+  {ar:'لوبيا مسلوقة',                cat:'بقوليات', en:'Boiled Black-Eyed Peas', catEn:'Legumes', cal:116, prot:8,   carb:21,  fat:0.4},
   {ar:'توفو صلب',                    cat:'بقوليات', en:'Firm Tofu', catEn:'Legumes', cal:76,  prot:8,   carb:1.9, fat:4.8},
-  {ar:'توفو طري',                    cat:'بقوليات', en:'توفو طري', catEn:'Legumes', cal:55,  prot:6,   carb:1.4, fat:3},
-  {ar:'إيداماي (فول الصويا أخضر)',   cat:'بقوليات', en:'إيداماي (فول الصويا أخضر)', catEn:'Legumes', cal:122, prot:11,  carb:9,   fat:5},
+  {ar:'توفو طري',                    cat:'بقوليات', en:'Soft Tofu', catEn:'Legumes', cal:55,  prot:6,   carb:1.4, fat:3},
+  {ar:'إيداماي (فول الصويا أخضر)',   cat:'بقوليات', en:'Edamame (Green Soybeans)', catEn:'Legumes', cal:122, prot:11,  carb:9,   fat:5},
   {ar:'بروتين نباتي مُعاد تشكيله (سويا)',cat:'بقوليات', en:'Textured Vegetable Protein (Soy)', catEn:'Legumes',cal:127,prot:12, carb:15, fat:1},
   {ar:'سيتان (بروتين القمح)',         cat:'بقوليات', en:'Seitan (Wheat Protein)', catEn:'Legumes', cal:160, prot:25,  carb:9,   fat:2},
 
@@ -392,130 +395,130 @@ const FOOD_DB=[
   // ══════════════════════════════════════════════════════════
   // 🌾 كربوهيدرات — حبوب وأرز
   // ══════════════════════════════════════════════════════════
-  {ar:'أرز أبيض مسلوق',              cat:'حبوب وأرز', en:'أرز أبيض مسلوق', catEn:'Grains & Rice', cal:130, prot:2.7, carb:28,  fat:0.3},
-  {ar:'أرز بني مسلوق',               cat:'حبوب وأرز', en:'أرز بني مسلوق', catEn:'Grains & Rice', cal:112, prot:2.6, carb:23,  fat:0.9},
-  {ar:'أرز بسمتي أبيض مسلوق',        cat:'حبوب وأرز', en:'أرز بسمتي أبيض مسلوق', catEn:'Grains & Rice', cal:121, prot:3.5, carb:25,  fat:0.4},
-  {ar:'أرز بسمتي بني مسلوق',         cat:'حبوب وأرز', en:'أرز بسمتي بني مسلوق', catEn:'Grains & Rice', cal:111, prot:3,   carb:22,  fat:1.1},
-  {ar:'أرز ياسمين مسلوق',            cat:'حبوب وأرز', en:'أرز ياسمين مسلوق', catEn:'Grains & Rice', cal:129, prot:3,   carb:28,  fat:0.3},
-  {ar:'أرز مصري مسلوق',              cat:'حبوب وأرز', en:'أرز مصري مسلوق', catEn:'Grains & Rice', cal:127, prot:2.5, carb:27,  fat:0.2},
+  {ar:'أرز أبيض مسلوق',              cat:'حبوب وأرز', en:'Boiled White Rice', catEn:'Grains & Rice', cal:130, prot:2.7, carb:28,  fat:0.3},
+  {ar:'أرز بني مسلوق',               cat:'حبوب وأرز', en:'Boiled Brown Rice', catEn:'Grains & Rice', cal:112, prot:2.6, carb:23,  fat:0.9},
+  {ar:'أرز بسمتي أبيض مسلوق',        cat:'حبوب وأرز', en:'Boiled White Basmati Rice', catEn:'Grains & Rice', cal:121, prot:3.5, carb:25,  fat:0.4},
+  {ar:'أرز بسمتي بني مسلوق',         cat:'حبوب وأرز', en:'Boiled Brown Basmati Rice', catEn:'Grains & Rice', cal:111, prot:3,   carb:22,  fat:1.1},
+  {ar:'أرز ياسمين مسلوق',            cat:'حبوب وأرز', en:'Boiled Jasmine Rice', catEn:'Grains & Rice', cal:129, prot:3,   carb:28,  fat:0.3},
+  {ar:'أرز مصري مسلوق',              cat:'حبوب وأرز', en:'Boiled Egyptian Rice', catEn:'Grains & Rice', cal:127, prot:2.5, carb:27,  fat:0.2},
   {ar:'شوفان مطبوخ بالماء',          cat:'حبوب وأرز', en:'Oatmeal cooked in water', catEn:'Grains & Rice', cal:71,  prot:2.5, carb:12,  fat:1.5},
   {ar:'شوفان جاف (خام)',             cat:'حبوب وأرز', en:'Dry Oats (raw)', catEn:'Grains & Rice', cal:389, prot:17,  carb:66,  fat:7},
-  {ar:'شوفان فوري مطبوخ',            cat:'حبوب وأرز', en:'شوفان فوري مطبوخ', catEn:'Grains & Rice', cal:68,  prot:2.4, carb:12,  fat:1.4},
-  {ar:'كينوا مسلوقة',                cat:'حبوب وأرز', en:'كينوا مسلوقة', catEn:'Grains & Rice', cal:120, prot:4.4, carb:21,  fat:1.9},
-  {ar:'برغل مسلوق',                  cat:'حبوب وأرز', en:'برغل مسلوق', catEn:'Grains & Rice', cal:83,  prot:3,   carb:19,  fat:0.2},
-  {ar:'كسكس مسلوق',                  cat:'حبوب وأرز', en:'كسكس مسلوق', catEn:'Grains & Rice', cal:112, prot:3.8, carb:23,  fat:0.2},
-  {ar:'فريك مسلوق',                  cat:'حبوب وأرز', en:'فريك مسلوق', catEn:'Grains & Rice', cal:105, prot:4,   carb:22,  fat:0.5},
-  {ar:'أرز كاوليفلور (مطبوخ)',       cat:'حبوب وأرز', en:'أرز كاوليفلور (مطبوخ)', catEn:'Grains & Rice', cal:25,  prot:2,   carb:5,   fat:0.3},
-  {ar:'حنطة سوداء (بكويت) مسلوقة',  cat:'حبوب وأرز', en:'حنطة سوداء (بكويت) مسلوقة', catEn:'Grains & Rice', cal:92,  prot:3.4, carb:20,  fat:0.6},
-  {ar:'شعير مسلوق',                  cat:'حبوب وأرز', en:'شعير مسلوق', catEn:'Grains & Rice', cal:123, prot:2.3, carb:28,  fat:0.4},
-  {ar:'دخن مسلوق',                   cat:'حبوب وأرز', en:'دخن مسلوق', catEn:'Grains & Rice', cal:119, prot:3.5, carb:23,  fat:1},
-  {ar:'أرز أسود مسلوق',              cat:'حبوب وأرز', en:'أرز أسود مسلوق', catEn:'Grains & Rice', cal:160, prot:4,   carb:33,  fat:1.5},
-  {ar:'أرز أحمر مسلوق',              cat:'حبوب وأرز', en:'أرز أحمر مسلوق', catEn:'Grains & Rice', cal:119, prot:3,   carb:25,  fat:1},
+  {ar:'شوفان فوري مطبوخ',            cat:'حبوب وأرز', en:'Cooked Instant Oats', catEn:'Grains & Rice', cal:68,  prot:2.4, carb:12,  fat:1.4},
+  {ar:'كينوا مسلوقة',                cat:'حبوب وأرز', en:'Boiled Quinoa', catEn:'Grains & Rice', cal:120, prot:4.4, carb:21,  fat:1.9},
+  {ar:'برغل مسلوق',                  cat:'حبوب وأرز', en:'Boiled Bulgur', catEn:'Grains & Rice', cal:83,  prot:3,   carb:19,  fat:0.2},
+  {ar:'كسكس مسلوق',                  cat:'حبوب وأرز', en:'Cooked Couscous', catEn:'Grains & Rice', cal:112, prot:3.8, carb:23,  fat:0.2},
+  {ar:'فريك مسلوق',                  cat:'حبوب وأرز', en:'Cooked Freekeh', catEn:'Grains & Rice', cal:105, prot:4,   carb:22,  fat:0.5},
+  {ar:'أرز كاوليفلور (مطبوخ)',       cat:'حبوب وأرز', en:'Cauliflower Rice (Cooked)', catEn:'Grains & Rice', cal:25,  prot:2,   carb:5,   fat:0.3},
+  {ar:'حنطة سوداء (بكويت) مسلوقة',  cat:'حبوب وأرز', en:'Boiled Buckwheat', catEn:'Grains & Rice', cal:92,  prot:3.4, carb:20,  fat:0.6},
+  {ar:'شعير مسلوق',                  cat:'حبوب وأرز', en:'Boiled Barley', catEn:'Grains & Rice', cal:123, prot:2.3, carb:28,  fat:0.4},
+  {ar:'دخن مسلوق',                   cat:'حبوب وأرز', en:'Boiled Millet', catEn:'Grains & Rice', cal:119, prot:3.5, carb:23,  fat:1},
+  {ar:'أرز أسود مسلوق',              cat:'حبوب وأرز', en:'Boiled Black Rice', catEn:'Grains & Rice', cal:160, prot:4,   carb:33,  fat:1.5},
+  {ar:'أرز أحمر مسلوق',              cat:'حبوب وأرز', en:'Boiled Red Rice', catEn:'Grains & Rice', cal:119, prot:3,   carb:25,  fat:1},
 
   // ══════════════════════════════════════════════════════════
   // 🍞 كربوهيدرات — خبز ومعجنات
   // ══════════════════════════════════════════════════════════
   {ar:'خبز عيش بلدي',                cat:'خبز ومعجنات', en:'Egyptian Baladi Bread', catEn:'Bread & Pasta', cal:255, prot:9,   carb:53,  fat:1.4, unit:'قطعة',   unitG:60},
-  {ar:'خبز توست أبيض',               cat:'خبز ومعجنات', en:'خبز توست أبيض', catEn:'Bread & Pasta', cal:265, prot:8.9, carb:49,  fat:3.2, unit:'شريحة',  unitG:25},
-  {ar:'خبز توست أسمر',               cat:'خبز ومعجنات', en:'خبز توست أسمر', catEn:'Bread & Pasta', cal:247, prot:13,  carb:41,  fat:4.2, unit:'شريحة',  unitG:25},
-  {ar:'خبز قمح كامل طازج',           cat:'خبز ومعجنات', en:'خبز قمح كامل طازج', catEn:'Bread & Pasta', cal:252, prot:12,  carb:43,  fat:3.4, unit:'شريحة',  unitG:30},
-  {ar:'خبز الفينو',                   cat:'خبز ومعجنات', en:'خبز الفينو', catEn:'Bread & Pasta', cal:270, prot:9,   carb:52,  fat:2.5, unit:'قطعة',   unitG:70},
-  {ar:'خبز باجيتا',                   cat:'خبز ومعجنات', en:'خبز باجيتا', catEn:'Bread & Pasta', cal:258, prot:9,   carb:50,  fat:3,   unit:'قطعة',   unitG:60},
-  {ar:'خبز صمولي (بان شراب)',         cat:'خبز ومعجنات', en:'خبز صمولي (بان شراب)', catEn:'Bread & Pasta', cal:271, prot:9,   carb:51,  fat:3.5, unit:'قطعة',   unitG:60},
-  {ar:'خبز رقيق عربي (لواش)',         cat:'خبز ومعجنات', en:'خبز رقيق عربي (لواش)', catEn:'Bread & Pasta', cal:332, prot:11,  carb:65,  fat:2.5, unit:'قطعة',   unitG:28},
+  {ar:'خبز توست أبيض',               cat:'خبز ومعجنات', en:'White Toast Bread', catEn:'Bread & Pasta', cal:265, prot:8.9, carb:49,  fat:3.2, unit:'شريحة',  unitG:25},
+  {ar:'خبز توست أسمر',               cat:'خبز ومعجنات', en:'Whole-Wheat Toast Bread', catEn:'Bread & Pasta', cal:247, prot:13,  carb:41,  fat:4.2, unit:'شريحة',  unitG:25},
+  {ar:'خبز قمح كامل طازج',           cat:'خبز ومعجنات', en:'Fresh Whole-Wheat Bread', catEn:'Bread & Pasta', cal:252, prot:12,  carb:43,  fat:3.4, unit:'شريحة',  unitG:30},
+  {ar:'خبز الفينو',                   cat:'خبز ومعجنات', en:'Fino Bread Roll', catEn:'Bread & Pasta', cal:270, prot:9,   carb:52,  fat:2.5, unit:'قطعة',   unitG:70},
+  {ar:'خبز باجيتا',                   cat:'خبز ومعجنات', en:'Baguette', catEn:'Bread & Pasta', cal:258, prot:9,   carb:50,  fat:3,   unit:'قطعة',   unitG:60},
+  {ar:'خبز صمولي (بان شراب)',         cat:'خبز ومعجنات', en:'Semolina Bread Roll', catEn:'Bread & Pasta', cal:271, prot:9,   carb:51,  fat:3.5, unit:'قطعة',   unitG:60},
+  {ar:'خبز رقيق عربي (لواش)',         cat:'خبز ومعجنات', en:'Arabic Flatbread (Lavash)', catEn:'Bread & Pasta', cal:332, prot:11,  carb:65,  fat:2.5, unit:'قطعة',   unitG:28},
   {ar:'تورتيلا قمح كامل',             cat:'خبز ومعجنات', en:'Whole Wheat Tortilla', catEn:'Bread & Pasta', cal:234, prot:8,   carb:41,  fat:5,   unit:'قطعة',   unitG:45},
-  {ar:'كرواسون سادة',                 cat:'خبز ومعجنات', en:'كرواسون سادة', catEn:'Bread & Pasta', cal:406, prot:9,   carb:46,  fat:21,  unit:'قطعة',   unitG:57},
-  {ar:'معكرونة سباغيتي مسلوقة',      cat:'خبز ومعجنات', en:'معكرونة سباغيتي مسلوقة', catEn:'Bread & Pasta', cal:158, prot:5.8, carb:31,  fat:0.9},
-  {ar:'معكرونة بيني مسلوقة',          cat:'خبز ومعجنات', en:'معكرونة بيني مسلوقة', catEn:'Bread & Pasta', cal:158, prot:5.8, carb:31,  fat:0.9},
-  {ar:'معكرونة قمح كامل مسلوقة',     cat:'خبز ومعجنات', en:'معكرونة قمح كامل مسلوقة', catEn:'Bread & Pasta', cal:124, prot:5.3, carb:26,  fat:0.5},
-  {ar:'نودلز أرز مسلوقة',             cat:'خبز ومعجنات', en:'نودلز أرز مسلوقة', catEn:'Bread & Pasta', cal:108, prot:1.8, carb:25,  fat:0.2},
-  {ar:'خبز الأرز (قطعة)',             cat:'خبز ومعجنات', en:'خبز الأرز (قطعة)', catEn:'Bread & Pasta', cal:387, prot:7,   carb:84,  fat:3,   unit:'قطعة',   unitG:9},
+  {ar:'كرواسون سادة',                 cat:'خبز ومعجنات', en:'Plain Croissant', catEn:'Bread & Pasta', cal:406, prot:9,   carb:46,  fat:21,  unit:'قطعة',   unitG:57},
+  {ar:'معكرونة سباغيتي مسلوقة',      cat:'خبز ومعجنات', en:'Cooked Spaghetti', catEn:'Bread & Pasta', cal:158, prot:5.8, carb:31,  fat:0.9},
+  {ar:'معكرونة بيني مسلوقة',          cat:'خبز ومعجنات', en:'Cooked Penne', catEn:'Bread & Pasta', cal:158, prot:5.8, carb:31,  fat:0.9},
+  {ar:'معكرونة قمح كامل مسلوقة',     cat:'خبز ومعجنات', en:'Cooked Whole-Wheat Pasta', catEn:'Bread & Pasta', cal:124, prot:5.3, carb:26,  fat:0.5},
+  {ar:'نودلز أرز مسلوقة',             cat:'خبز ومعجنات', en:'Cooked Rice Noodles', catEn:'Bread & Pasta', cal:108, prot:1.8, carb:25,  fat:0.2},
+  {ar:'خبز الأرز (قطعة)',             cat:'خبز ومعجنات', en:'Rice Cake (1 Piece)', catEn:'Bread & Pasta', cal:387, prot:7,   carb:84,  fat:3,   unit:'قطعة',   unitG:9},
 
   // ══════════════════════════════════════════════════════════
   // 🥔 كربوهيدرات — بطاطس وجذور
   // ══════════════════════════════════════════════════════════
-  {ar:'بطاطس بيضاء مسلوقة',          cat:'بطاطس وجذور', en:'بطاطس بيضاء مسلوقة', catEn:'Potatoes & Roots', cal:87,  prot:1.9, carb:20,  fat:0.1},
-  {ar:'بطاطس مشوية في الفرن',        cat:'بطاطس وجذور', en:'بطاطس مشوية في الفرن', catEn:'Potatoes & Roots', cal:93,  prot:2.5, carb:21,  fat:0.1},
-  {ar:'بطاطس مهروسة (بدون زبدة)',     cat:'بطاطس وجذور', en:'بطاطس مهروسة (بدون زبدة)', catEn:'Potatoes & Roots', cal:83,  prot:2,   carb:18,  fat:0.6},
+  {ar:'بطاطس بيضاء مسلوقة',          cat:'بطاطس وجذور', en:'Boiled White Potato', catEn:'Potatoes & Roots', cal:87,  prot:1.9, carb:20,  fat:0.1},
+  {ar:'بطاطس مشوية في الفرن',        cat:'بطاطس وجذور', en:'Oven-Baked Potato', catEn:'Potatoes & Roots', cal:93,  prot:2.5, carb:21,  fat:0.1},
+  {ar:'بطاطس مهروسة (بدون زبدة)',     cat:'بطاطس وجذور', en:'Mashed Potato (No Butter)', catEn:'Potatoes & Roots', cal:83,  prot:2,   carb:18,  fat:0.6},
   {ar:'بطاطا حلوة مسلوقة',           cat:'بطاطس وجذور', en:'Boiled Sweet Potato', catEn:'Potatoes & Roots', cal:86,  prot:1.6, carb:20,  fat:0.1},
   {ar:'بطاطا حلوة مشوية',            cat:'بطاطس وجذور', en:'Baked Sweet Potato', catEn:'Potatoes & Roots', cal:103, prot:2.3, carb:24,  fat:0.1},
-  {ar:'بطاطا حلوة أرجوانية مسلوقة',  cat:'بطاطس وجذور', en:'بطاطا حلوة أرجوانية مسلوقة', catEn:'Potatoes & Roots', cal:82,  prot:1.5, carb:19,  fat:0.1},
-  {ar:'كاسافا مسلوقة',               cat:'بطاطس وجذور', en:'كاسافا مسلوقة', catEn:'Potatoes & Roots', cal:160, prot:1.4, carb:38,  fat:0.3},
-  {ar:'جزر مسلوق',                   cat:'بطاطس وجذور', en:'جزر مسلوق', catEn:'Potatoes & Roots', cal:35,  prot:0.8, carb:8.2, fat:0.2},
-  {ar:'بنجر أحمر مسلوق',             cat:'بطاطس وجذور', en:'بنجر أحمر مسلوق', catEn:'Potatoes & Roots', cal:44,  prot:1.7, carb:10,  fat:0.2},
-  {ar:'لفت مسلوق',                   cat:'بطاطس وجذور', en:'لفت مسلوق', catEn:'Potatoes & Roots', cal:22,  prot:1.1, carb:5,   fat:0.1},
+  {ar:'بطاطا حلوة أرجوانية مسلوقة',  cat:'بطاطس وجذور', en:'Boiled Purple Sweet Potato', catEn:'Potatoes & Roots', cal:82,  prot:1.5, carb:19,  fat:0.1},
+  {ar:'كاسافا مسلوقة',               cat:'بطاطس وجذور', en:'Boiled Cassava', catEn:'Potatoes & Roots', cal:160, prot:1.4, carb:38,  fat:0.3},
+  {ar:'جزر مسلوق',                   cat:'بطاطس وجذور', en:'Boiled Carrots', catEn:'Potatoes & Roots', cal:35,  prot:0.8, carb:8.2, fat:0.2},
+  {ar:'بنجر أحمر مسلوق',             cat:'بطاطس وجذور', en:'Boiled Beetroot', catEn:'Potatoes & Roots', cal:44,  prot:1.7, carb:10,  fat:0.2},
+  {ar:'لفت مسلوق',                   cat:'بطاطس وجذور', en:'Boiled Turnip', catEn:'Potatoes & Roots', cal:22,  prot:1.1, carb:5,   fat:0.1},
   {ar:'يام مسلوق',                   cat:'بطاطس وجذور', en:'Boiled Yam', catEn:'Potatoes & Roots', cal:118, prot:1.5, carb:28,  fat:0.1},
 
   // ══════════════════════════════════════════════════════════
   // 🌽 كربوهيدرات — ذرة وحبوب خاصة
   // ══════════════════════════════════════════════════════════
-  {ar:'ذرة صفراء مسلوقة',            cat:'ذرة وحبوب', en:'ذرة صفراء مسلوقة', catEn:'Corn & Grains', cal:96,  prot:3.4, carb:21,  fat:1.5},
-  {ar:'ذرة بيضاء مسلوقة',            cat:'ذرة وحبوب', en:'ذرة بيضاء مسلوقة', catEn:'Corn & Grains', cal:86,  prot:3,   carb:19,  fat:1},
-  {ar:'ذرة (علبة مصفاة)',            cat:'ذرة وحبوب', en:'ذرة (علبة مصفاة)', catEn:'Corn & Grains', cal:82,  prot:2.7, carb:18,  fat:0.9},
-  {ar:'فشار بدون زيت',               cat:'ذرة وحبوب', en:'فشار بدون زيت', catEn:'Corn & Grains', cal:375, prot:11,  carb:74,  fat:4.5},
+  {ar:'ذرة صفراء مسلوقة',            cat:'ذرة وحبوب', en:'Boiled Yellow Corn', catEn:'Corn & Grains', cal:96,  prot:3.4, carb:21,  fat:1.5},
+  {ar:'ذرة بيضاء مسلوقة',            cat:'ذرة وحبوب', en:'Boiled White Corn', catEn:'Corn & Grains', cal:86,  prot:3,   carb:19,  fat:1},
+  {ar:'ذرة (علبة مصفاة)',            cat:'ذرة وحبوب', en:'Canned Corn (Drained)', catEn:'Corn & Grains', cal:82,  prot:2.7, carb:18,  fat:0.9},
+  {ar:'فشار بدون زيت',               cat:'ذرة وحبوب', en:'Air-Popped Popcorn', catEn:'Corn & Grains', cal:375, prot:11,  carb:74,  fat:4.5},
   {ar:'دقيق ذرة',                    cat:'ذرة وحبوب', en:'Corn Flour', catEn:'Corn & Grains', cal:363, prot:7,   carb:77,  fat:3.6},
   {ar:'نشا ذرة',                     cat:'ذرة وحبوب', en:'Corn Starch', catEn:'Corn & Grains', cal:381, prot:0.3, carb:91,  fat:0.1},
-  {ar:'حبوب كورن فليكس',              cat:'ذرة وحبوب', en:'حبوب كورن فليكس', catEn:'Corn & Grains', cal:357, prot:7.5, carb:80,  fat:0.4},
+  {ar:'حبوب كورن فليكس',              cat:'ذرة وحبوب', en:'Corn Flakes', catEn:'Corn & Grains', cal:357, prot:7.5, carb:80,  fat:0.4},
 
   // ══════════════════════════════════════════════════════════
   // 🍌 كربوهيدرات — فواكه
   // ══════════════════════════════════════════════════════════
   {ar:'موز ناضج',                    cat:'فواكه', en:'Ripe Banana', catEn:'Fruits', cal:89,  prot:1.1, carb:23,  fat:0.3, unit:'موزة', unitEn:'banana', unitG:120},
   {ar:'موز أخضر (غير ناضج)',         cat:'فواكه', en:'Green Banana (unripe)', catEn:'Fruits', cal:89,  prot:1.1, carb:23,  fat:0.3, unit:'موزة', unitEn:'banana', unitG:120},
-  {ar:'تفاح أحمر',                   cat:'فواكه', en:'تفاح أحمر', catEn:'Fruits', cal:52,  prot:0.3, carb:14,  fat:0.2},
-  {ar:'تفاح أخضر',                   cat:'فواكه', en:'تفاح أخضر', catEn:'Fruits', cal:52,  prot:0.3, carb:14,  fat:0.2},
-  {ar:'برتقال',                      cat:'فواكه', en:'برتقال', catEn:'Fruits', cal:47,  prot:0.9, carb:12,  fat:0.1},
-  {ar:'يوسفي (مندرين)',              cat:'فواكه', en:'يوسفي (مندرين)', catEn:'Fruits', cal:53,  prot:0.8, carb:13,  fat:0.3},
-  {ar:'ليمون أصفر',                  cat:'فواكه', en:'ليمون أصفر', catEn:'Fruits', cal:29,  prot:1.1, carb:9,   fat:0.3},
-  {ar:'جريب فروت',                   cat:'فواكه', en:'جريب فروت', catEn:'Fruits', cal:42,  prot:0.8, carb:11,  fat:0.1},
-  {ar:'مانجو',                       cat:'فواكه', en:'مانجو', catEn:'Fruits', cal:60,  prot:0.8, carb:15,  fat:0.4},
-  {ar:'بابايا',                      cat:'فواكه', en:'بابايا', catEn:'Fruits', cal:43,  prot:0.5, carb:11,  fat:0.3},
-  {ar:'أناناس',                      cat:'فواكه', en:'أناناس', catEn:'Fruits', cal:50,  prot:0.5, carb:13,  fat:0.1},
+  {ar:'تفاح أحمر',                   cat:'فواكه', en:'Red Apple', catEn:'Fruits', cal:52,  prot:0.3, carb:14,  fat:0.2},
+  {ar:'تفاح أخضر',                   cat:'فواكه', en:'Green Apple', catEn:'Fruits', cal:52,  prot:0.3, carb:14,  fat:0.2},
+  {ar:'برتقال',                      cat:'فواكه', en:'Orange', catEn:'Fruits', cal:47,  prot:0.9, carb:12,  fat:0.1},
+  {ar:'يوسفي (مندرين)',              cat:'فواكه', en:'Mandarin', catEn:'Fruits', cal:53,  prot:0.8, carb:13,  fat:0.3},
+  {ar:'ليمون أصفر',                  cat:'فواكه', en:'Lemon', catEn:'Fruits', cal:29,  prot:1.1, carb:9,   fat:0.3},
+  {ar:'جريب فروت',                   cat:'فواكه', en:'Grapefruit', catEn:'Fruits', cal:42,  prot:0.8, carb:11,  fat:0.1},
+  {ar:'مانجو',                       cat:'فواكه', en:'Mango', catEn:'Fruits', cal:60,  prot:0.8, carb:15,  fat:0.4},
+  {ar:'بابايا',                      cat:'فواكه', en:'Papaya', catEn:'Fruits', cal:43,  prot:0.5, carb:11,  fat:0.3},
+  {ar:'أناناس',                      cat:'فواكه', en:'Pineapple', catEn:'Fruits', cal:50,  prot:0.5, carb:13,  fat:0.1},
   {ar:'فراولة طازجة',                cat:'فواكه', en:'Fresh Strawberries', catEn:'Fruits', cal:32,  prot:0.7, carb:7.7, fat:0.3},
-  {ar:'توت أزرق (بلوبيري)',          cat:'فواكه', en:'توت أزرق (بلوبيري)', catEn:'Fruits', cal:57,  prot:0.7, carb:14,  fat:0.3},
-  {ar:'توت بري (راسبيري)',            cat:'فواكه', en:'توت بري (راسبيري)', catEn:'Fruits', cal:52,  prot:1.2, carb:12,  fat:0.7},
+  {ar:'توت أزرق (بلوبيري)',          cat:'فواكه', en:'Blueberries', catEn:'Fruits', cal:57,  prot:0.7, carb:14,  fat:0.3},
+  {ar:'توت بري (راسبيري)',            cat:'فواكه', en:'Raspberries', catEn:'Fruits', cal:52,  prot:1.2, carb:12,  fat:0.7},
   {ar:'عنب أخضر',                    cat:'فواكه', en:'Green Grapes', catEn:'Fruits', cal:67,  prot:0.6, carb:17,  fat:0.4},
-  {ar:'عنب أسود',                    cat:'فواكه', en:'عنب أسود', catEn:'Fruits', cal:69,  prot:0.7, carb:18,  fat:0.2},
-  {ar:'بطيخ أحمر',                   cat:'فواكه', en:'بطيخ أحمر', catEn:'Fruits', cal:30,  prot:0.6, carb:7.6, fat:0.2},
-  {ar:'شمام',                        cat:'فواكه', en:'شمام', catEn:'Fruits', cal:34,  prot:0.8, carb:8.2, fat:0.2},
-  {ar:'خوخ',                         cat:'فواكه', en:'خوخ', catEn:'Fruits', cal:39,  prot:0.9, carb:10,  fat:0.3},
-  {ar:'كمثرى',                       cat:'فواكه', en:'كمثرى', catEn:'Fruits', cal:57,  prot:0.4, carb:15,  fat:0.1},
-  {ar:'تمر مجفف (مدجول)',            cat:'فواكه', en:'تمر مجفف (مدجول)', catEn:'Fruits', cal:277, prot:1.8, carb:75,  fat:0.2},
+  {ar:'عنب أسود',                    cat:'فواكه', en:'Black Grapes', catEn:'Fruits', cal:69,  prot:0.7, carb:18,  fat:0.2},
+  {ar:'بطيخ أحمر',                   cat:'فواكه', en:'Watermelon', catEn:'Fruits', cal:30,  prot:0.6, carb:7.6, fat:0.2},
+  {ar:'شمام',                        cat:'فواكه', en:'Cantaloupe Melon', catEn:'Fruits', cal:34,  prot:0.8, carb:8.2, fat:0.2},
+  {ar:'خوخ',                         cat:'فواكه', en:'Peach', catEn:'Fruits', cal:39,  prot:0.9, carb:10,  fat:0.3},
+  {ar:'كمثرى',                       cat:'فواكه', en:'Pear', catEn:'Fruits', cal:57,  prot:0.4, carb:15,  fat:0.1},
+  {ar:'تمر مجفف (مدجول)',            cat:'فواكه', en:'Medjool Dates', catEn:'Fruits', cal:277, prot:1.8, carb:75,  fat:0.2},
   {ar:'مشمش مجفف',                   cat:'فواكه', en:'Dried Apricots', catEn:'Fruits', cal:241, prot:3.4, carb:63,  fat:0.5},
-  {ar:'زبيب',                        cat:'فواكه', en:'زبيب', catEn:'Fruits', cal:299, prot:3.1, carb:79,  fat:0.5},
-  {ar:'إجاص',                        cat:'فواكه', en:'إجاص', catEn:'Fruits', cal:57,  prot:0.4, carb:15,  fat:0.1},
-  {ar:'تين طازج',                    cat:'فواكه', en:'تين طازج', catEn:'Fruits', cal:74,  prot:0.8, carb:19,  fat:0.3},
-  {ar:'كيوي',                        cat:'فواكه', en:'كيوي', catEn:'Fruits', cal:61,  prot:1.1, carb:15,  fat:0.5},
-  {ar:'رمان',                        cat:'فواكه', en:'رمان', catEn:'Fruits', cal:83,  prot:1.7, carb:19,  fat:1.2},
+  {ar:'زبيب',                        cat:'فواكه', en:'Raisins', catEn:'Fruits', cal:299, prot:3.1, carb:79,  fat:0.5},
+  {ar:'إجاص', cat:'فواكه', en:'Pear (Ijjas)', catEn:'Fruits', cal:57, prot:0.4, carb:15, fat:0.1},
+  {ar:'تين طازج',                    cat:'فواكه', en:'Fresh Figs', catEn:'Fruits', cal:74,  prot:0.8, carb:19,  fat:0.3},
+  {ar:'كيوي',                        cat:'فواكه', en:'Kiwi', catEn:'Fruits', cal:61,  prot:1.1, carb:15,  fat:0.5},
+  {ar:'رمان',                        cat:'فواكه', en:'Pomegranate', catEn:'Fruits', cal:83,  prot:1.7, carb:19,  fat:1.2},
 
   // ══════════════════════════════════════════════════════════
   // 🥦 كربوهيدرات — خضروات نشوية وخضروات عامة
   // ══════════════════════════════════════════════════════════
   {ar:'بروكلي مسلوق',                cat:'خضروات', en:'Steamed Broccoli', catEn:'Vegetables', cal:35,  prot:2.4, carb:7.2, fat:0.4},
-  {ar:'قرنبيط مسلوق',                cat:'خضروات', en:'قرنبيط مسلوق', catEn:'Vegetables', cal:25,  prot:1.9, carb:5,   fat:0.3},
-  {ar:'سبانخ مطبوخة',                cat:'خضروات', en:'سبانخ مطبوخة', catEn:'Vegetables', cal:23,  prot:3,   carb:3.8, fat:0.3},
+  {ar:'قرنبيط مسلوق',                cat:'خضروات', en:'Boiled Cauliflower', catEn:'Vegetables', cal:25,  prot:1.9, carb:5,   fat:0.3},
+  {ar:'سبانخ مطبوخة',                cat:'خضروات', en:'Cooked Spinach', catEn:'Vegetables', cal:23,  prot:3,   carb:3.8, fat:0.3},
   {ar:'سبانخ طازجة',                 cat:'خضروات', en:'Fresh Spinach', catEn:'Vegetables', cal:23,  prot:2.9, carb:3.6, fat:0.4},
   {ar:'خيار طازج',                   cat:'خضروات', en:'Fresh Cucumber', catEn:'Vegetables', cal:16,  prot:0.7, carb:3.6, fat:0.1},
   {ar:'طماطم طازجة',                 cat:'خضروات', en:'Fresh Tomatoes', catEn:'Vegetables', cal:18,  prot:0.9, carb:3.9, fat:0.2},
   {ar:'فلفل أخضر',                   cat:'خضروات', en:'Green Bell Pepper', catEn:'Vegetables', cal:20,  prot:0.9, carb:4.6, fat:0.2},
   {ar:'فلفل أحمر',                   cat:'خضروات', en:'Red Bell Pepper', catEn:'Vegetables', cal:31,  prot:1,   carb:7.2, fat:0.3},
-  {ar:'فلفل أصفر',                   cat:'خضروات', en:'فلفل أصفر', catEn:'Vegetables', cal:27,  prot:1,   carb:6.3, fat:0.2},
-  {ar:'كوسة مسلوقة',                 cat:'خضروات', en:'كوسة مسلوقة', catEn:'Vegetables', cal:17,  prot:1.2, carb:3.5, fat:0.3},
-  {ar:'فاصوليا خضراء مسلوقة',        cat:'خضروات', en:'فاصوليا خضراء مسلوقة', catEn:'Vegetables', cal:35,  prot:1.9, carb:8,   fat:0.1},
-  {ar:'ملوخية مطبوخة',               cat:'خضروات', en:'ملوخية مطبوخة', catEn:'Vegetables', cal:44,  prot:4.7, carb:8.1, fat:0.6},
-  {ar:'بصل نيئ',                     cat:'خضروات', en:'بصل نيئ', catEn:'Vegetables', cal:40,  prot:1.1, carb:9.3, fat:0.1},
-  {ar:'ثوم مفروم',                   cat:'خضروات', en:'ثوم مفروم', catEn:'Vegetables', cal:149, prot:6.4, carb:33,  fat:0.5},
-  {ar:'خس رومين',                    cat:'خضروات', en:'خس رومين', catEn:'Vegetables', cal:17,  prot:1.2, carb:3.3, fat:0.3},
-  {ar:'كرنب أبيض مطبوخ',             cat:'خضروات', en:'كرنب أبيض مطبوخ', catEn:'Vegetables', cal:23,  prot:1.3, carb:5.4, fat:0.1},
-  {ar:'كرنب أخضر نيئ',               cat:'خضروات', en:'كرنب أخضر نيئ', catEn:'Vegetables', cal:25,  prot:1.3, carb:5.8, fat:0.1},
-  {ar:'فطر مطبوخ',                   cat:'خضروات', en:'فطر مطبوخ', catEn:'Vegetables', cal:28,  prot:2.2, carb:5.3, fat:0.3},
+  {ar:'فلفل أصفر',                   cat:'خضروات', en:'Yellow Bell Pepper', catEn:'Vegetables', cal:27,  prot:1,   carb:6.3, fat:0.2},
+  {ar:'كوسة مسلوقة',                 cat:'خضروات', en:'Boiled Zucchini', catEn:'Vegetables', cal:17,  prot:1.2, carb:3.5, fat:0.3},
+  {ar:'فاصوليا خضراء مسلوقة',        cat:'خضروات', en:'Boiled Green Beans', catEn:'Vegetables', cal:35,  prot:1.9, carb:8,   fat:0.1},
+  {ar:'ملوخية مطبوخة',               cat:'خضروات', en:'Cooked Molokhia (Jute Leaves)', catEn:'Vegetables', cal:44,  prot:4.7, carb:8.1, fat:0.6},
+  {ar:'بصل نيئ',                     cat:'خضروات', en:'Raw Onion', catEn:'Vegetables', cal:40,  prot:1.1, carb:9.3, fat:0.1},
+  {ar:'ثوم مفروم',                   cat:'خضروات', en:'Minced Garlic', catEn:'Vegetables', cal:149, prot:6.4, carb:33,  fat:0.5},
+  {ar:'خس رومين',                    cat:'خضروات', en:'Romaine Lettuce', catEn:'Vegetables', cal:17,  prot:1.2, carb:3.3, fat:0.3},
+  {ar:'كرنب أبيض مطبوخ',             cat:'خضروات', en:'Cooked White Cabbage', catEn:'Vegetables', cal:23,  prot:1.3, carb:5.4, fat:0.1},
+  {ar:'كرنب أخضر نيئ',               cat:'خضروات', en:'Raw Green Cabbage', catEn:'Vegetables', cal:25,  prot:1.3, carb:5.8, fat:0.1},
+  {ar:'فطر مطبوخ',                   cat:'خضروات', en:'Cooked Mushrooms', catEn:'Vegetables', cal:28,  prot:2.2, carb:5.3, fat:0.3},
   {ar:'فطر طازج',                    cat:'خضروات', en:'Fresh Mushrooms', catEn:'Vegetables', cal:22,  prot:3.1, carb:3.3, fat:0.3},
   {ar:'باذنجان مشوي',                cat:'خضروات', en:'Grilled Eggplant', catEn:'Vegetables', cal:35,  prot:0.8, carb:8.7, fat:0.2},
-  {ar:'بازلاء مسلوقة',               cat:'خضروات', en:'بازلاء مسلوقة', catEn:'Vegetables', cal:84,  prot:5.4, carb:15,  fat:0.4},
-  {ar:'قلقاس / تارو مسلوق',          cat:'خضروات', en:'قلقاس / تارو مسلوق', catEn:'Vegetables', cal:142, prot:0.5, carb:35,  fat:0.1},
-  {ar:'أرتيشوك مسلوق',               cat:'خضروات', en:'أرتيشوك مسلوق', catEn:'Vegetables', cal:53,  prot:3,   carb:12,  fat:0.2},
+  {ar:'بازلاء مسلوقة',               cat:'خضروات', en:'Boiled Green Peas', catEn:'Vegetables', cal:84,  prot:5.4, carb:15,  fat:0.4},
+  {ar:'قلقاس / تارو مسلوق',          cat:'خضروات', en:'Boiled Taro', catEn:'Vegetables', cal:142, prot:0.5, carb:35,  fat:0.1},
+  {ar:'أرتيشوك مسلوق',               cat:'خضروات', en:'Boiled Artichoke', catEn:'Vegetables', cal:53,  prot:3,   carb:12,  fat:0.2},
   {ar:'هليون مسلوق',                 cat:'خضروات', en:'Boiled Asparagus', catEn:'Vegetables', cal:22,  prot:2.4, carb:4.1, fat:0.2},
-  {ar:'خرشوف',                       cat:'خضروات', en:'خرشوف', catEn:'Vegetables', cal:53,  prot:3,   carb:12,  fat:0.2},
+  {ar:'خرشوف', cat:'خضروات', en:'Artichoke (Raw)', catEn:'Vegetables', cal:47, prot:3.3, carb:10.5, fat:0.15},
 
   // ══════════════════════════════════════════════════════════
   // 🥑 دهون صحية — زيوت
@@ -534,16 +537,16 @@ const FOOD_DB=[
   // 🥜 دهون صحية — مكسرات وبذور
   // ══════════════════════════════════════════════════════════
   {ar:'لوز خام',                     cat:'مكسرات وبذور', en:'Raw Almonds', catEn:'Nuts & Seeds', cal:579, prot:21,  carb:22,  fat:50},
-  {ar:'لوز محمص (بدون ملح)',          cat:'مكسرات وبذور', en:'لوز محمص (بدون ملح)', catEn:'Nuts & Seeds', cal:598, prot:21,  carb:20,  fat:52},
-  {ar:'جوز',                         cat:'مكسرات وبذور', en:'جوز', catEn:'Nuts & Seeds', cal:654, prot:15,  carb:14,  fat:65},
-  {ar:'جوز البقان (بيكان)',           cat:'مكسرات وبذور', en:'جوز البقان (بيكان)', catEn:'Nuts & Seeds', cal:691, prot:9,   carb:14,  fat:72},
+  {ar:'لوز محمص (بدون ملح)',          cat:'مكسرات وبذور', en:'Roasted Almonds (Unsalted)', catEn:'Nuts & Seeds', cal:598, prot:21,  carb:20,  fat:52},
+  {ar:'جوز',                         cat:'مكسرات وبذور', en:'Walnuts', catEn:'Nuts & Seeds', cal:654, prot:15,  carb:14,  fat:65},
+  {ar:'جوز البقان (بيكان)',           cat:'مكسرات وبذور', en:'Pecans', catEn:'Nuts & Seeds', cal:691, prot:9,   carb:14,  fat:72},
   {ar:'كاجو خام',                    cat:'مكسرات وبذور', en:'Raw Cashews', catEn:'Nuts & Seeds', cal:553, prot:15,  carb:33,  fat:44},
-  {ar:'كاجو محمص',                   cat:'مكسرات وبذور', en:'كاجو محمص', catEn:'Nuts & Seeds', cal:574, prot:16,  carb:33,  fat:46},
-  {ar:'فستق حلبي',                   cat:'مكسرات وبذور', en:'فستق حلبي', catEn:'Nuts & Seeds', cal:560, prot:20,  carb:28,  fat:45},
-  {ar:'بندق',                        cat:'مكسرات وبذور', en:'بندق', catEn:'Nuts & Seeds', cal:628, prot:15,  carb:17,  fat:61},
-  {ar:'ماكاديميا',                   cat:'مكسرات وبذور', en:'ماكاديميا', catEn:'Nuts & Seeds', cal:718, prot:8,   carb:14,  fat:76},
-  {ar:'فول سوداني خام',              cat:'مكسرات وبذور', en:'فول سوداني خام', catEn:'Nuts & Seeds', cal:567, prot:26,  carb:16,  fat:49},
-  {ar:'فول سوداني محمص',             cat:'مكسرات وبذور', en:'فول سوداني محمص', catEn:'Nuts & Seeds', cal:585, prot:24,  carb:21,  fat:50},
+  {ar:'كاجو محمص',                   cat:'مكسرات وبذور', en:'Roasted Cashews', catEn:'Nuts & Seeds', cal:574, prot:16,  carb:33,  fat:46},
+  {ar:'فستق حلبي',                   cat:'مكسرات وبذور', en:'Pistachios', catEn:'Nuts & Seeds', cal:560, prot:20,  carb:28,  fat:45},
+  {ar:'بندق',                        cat:'مكسرات وبذور', en:'Hazelnuts', catEn:'Nuts & Seeds', cal:628, prot:15,  carb:17,  fat:61},
+  {ar:'ماكاديميا',                   cat:'مكسرات وبذور', en:'Macadamia Nuts', catEn:'Nuts & Seeds', cal:718, prot:8,   carb:14,  fat:76},
+  {ar:'فول سوداني خام',              cat:'مكسرات وبذور', en:'Raw Peanuts', catEn:'Nuts & Seeds', cal:567, prot:26,  carb:16,  fat:49},
+  {ar:'فول سوداني محمص',             cat:'مكسرات وبذور', en:'Roasted Peanuts', catEn:'Nuts & Seeds', cal:585, prot:24,  carb:21,  fat:50},
   {ar:'زبدة اللوز الطبيعية',         cat:'مكسرات وبذور', en:'Natural Almond Butter', catEn:'Nuts & Seeds', cal:614, prot:21,  carb:19,  fat:56},
   {ar:'زبدة الفول السوداني الطبيعية',cat:'مكسرات وبذور', en:'Natural Peanut Butter', catEn:'Nuts & Seeds', cal:598, prot:25,  carb:20,  fat:51},
   {ar:'زبدة الكاجو',                 cat:'مكسرات وبذور', en:'Cashew Butter', catEn:'Nuts & Seeds', cal:587, prot:17,  carb:27,  fat:48},
@@ -554,7 +557,7 @@ const FOOD_DB=[
   {ar:'بذور الكتان المطحونة',         cat:'مكسرات وبذور', en:'Ground Flaxseeds', catEn:'Nuts & Seeds', cal:534, prot:18,  carb:29,  fat:42},
   {ar:'بذور الشيا',                  cat:'مكسرات وبذور', en:'Chia Seeds', catEn:'Nuts & Seeds', cal:486, prot:17,  carb:42,  fat:31},
   {ar:'بذور القنب',                  cat:'مكسرات وبذور', en:'Hemp Seeds', catEn:'Nuts & Seeds', cal:553, prot:32,  carb:9,   fat:49},
-  {ar:'جوز الهند المبشور (غير محلى)',cat:'مكسرات وبذور', en:'جوز الهند المبشور (غير محلى)', catEn:'Nuts & Seeds', cal:660, prot:7,   carb:25,  fat:64},
+  {ar:'جوز الهند المبشور (غير محلى)',cat:'مكسرات وبذور', en:'Unsweetened Coconut Flakes', catEn:'Nuts & Seeds', cal:660, prot:7,   carb:25,  fat:64},
 
   // ══════════════════════════════════════════════════════════
   // 🥑 دهون صحية — أفوكادو وأسماك دهنية وأخرى
@@ -585,40 +588,40 @@ const FOOD_DB=[
   {ar:'إل-كارنتين',                  cat:'مكملات أخرى', en:'L-Carnitine', catEn:'Other Supplements', cal:4,   prot:1,   carb:0,   fat:0},
   {ar:'كرياتين مونوهيدرات (5غ)',     cat:'مكملات أخرى', en:'Creatine Monohydrate (5g)', catEn:'Other Supplements', cal:0,   prot:0,   carb:0,   fat:0},
   {ar:'دكستروز / جلوكوز',           cat:'مكملات أخرى', en:'Dextrose / Glucose', catEn:'Other Supplements', cal:364, prot:0,   carb:91,  fat:0},
-  {ar:'مالتوديكسترين',               cat:'مكملات أخرى', en:'مالتوديكسترين', catEn:'Other Supplements', cal:380, prot:0,   carb:95,  fat:0},
+  {ar:'مالتوديكسترين',               cat:'مكملات أخرى', en:'Maltodextrin', catEn:'Other Supplements', cal:380, prot:0,   carb:95,  fat:0},
   {ar:'BCAA (بودرة)',                cat:'مكملات أخرى', en:'BCAA (powder)', catEn:'Other Supplements', cal:25,  prot:5,   carb:1,   fat:0},
   {ar:'جلوتامين (بودرة)',            cat:'مكملات أخرى', en:'Glutamine (powder)', catEn:'Other Supplements', cal:20,  prot:5,   carb:0,   fat:0},
-  {ar:'أوميجا 3 (كبسول)',           cat:'مكملات أخرى', en:'أوميجا 3 (كبسول)', catEn:'Other Supplements', cal:10,  prot:0,   carb:0,   fat:1},
+  {ar:'أوميجا 3 (كبسول)',           cat:'مكملات أخرى', en:'Omega-3 (Capsule)', catEn:'Other Supplements', cal:10,  prot:0,   carb:0,   fat:1},
   {ar:'دبس قصب',                    cat:'مكملات أخرى', en:'Molasses', catEn:'Other Supplements', cal:290, prot:0,   carb:74,  fat:0.1},
   {ar:'عسل نحل طبيعي',              cat:'مكملات أخرى', en:'Natural Honey', catEn:'Other Supplements', cal:304, prot:0.3, carb:82,  fat:0},
   // ══════════════════════════════════════════════════════════
   // 🍽️ أطباق عربية شائعة (مطبوخة - لكل 100غ)
   // ══════════════════════════════════════════════════════════
-  {ar:'كبسة دجاج (أرز ودجاج)',        cat:'أطباق عربية', en:'كبسة دجاج (أرز ودجاج)', catEn:'Arabic Dishes', cal:180, prot:12,  carb:22,  fat:5},
-  {ar:'كبسة لحم',                     cat:'أطباق عربية', en:'كبسة لحم', catEn:'Arabic Dishes', cal:210, prot:14,  carb:22,  fat:7},
-  {ar:'مجبوس دجاج',                   cat:'أطباق عربية', en:'مجبوس دجاج', catEn:'Arabic Dishes', cal:175, prot:11,  carb:21,  fat:5},
-  {ar:'مندي دجاج',                    cat:'أطباق عربية', en:'مندي دجاج', catEn:'Arabic Dishes', cal:220, prot:18,  carb:18,  fat:8},
-  {ar:'مندي لحم',                     cat:'أطباق عربية', en:'مندي لحم', catEn:'Arabic Dishes', cal:245, prot:16,  carb:18,  fat:10},
-  {ar:'هريس (حريس قمح ودجاج)',        cat:'أطباق عربية', en:'هريس (حريس قمح ودجاج)', catEn:'Arabic Dishes', cal:185, prot:10,  carb:22,  fat:5},
-  {ar:'شاورما دجاج (بدون خبز)',       cat:'أطباق عربية', en:'شاورما دجاج (بدون خبز)', catEn:'Arabic Dishes', cal:195, prot:20,  carb:3,   fat:11},
-  {ar:'شاورما لحم (بدون خبز)',        cat:'أطباق عربية', en:'شاورما لحم (بدون خبز)', catEn:'Arabic Dishes', cal:215, prot:18,  carb:2,   fat:14},
-  {ar:'كفتة مشوية',                   cat:'أطباق عربية', en:'كفتة مشوية', catEn:'Arabic Dishes', cal:235, prot:22,  carb:3,   fat:15},
-  {ar:'كفتة مطبوخة بالصلصة',          cat:'أطباق عربية', en:'كفتة مطبوخة بالصلصة', catEn:'Arabic Dishes', cal:210, prot:19,  carb:7,   fat:13},
-  {ar:'مسخن دجاج (بدون خبز)',         cat:'أطباق عربية', en:'مسخن دجاج (بدون خبز)', catEn:'Arabic Dishes', cal:230, prot:22,  carb:5,   fat:14},
-  {ar:'دجاج بالكاري',                 cat:'أطباق عربية', en:'دجاج بالكاري', catEn:'Arabic Dishes', cal:185, prot:18,  carb:6,   fat:10},
-  {ar:'ملوخية مع أرز ودجاج',          cat:'أطباق عربية', en:'ملوخية مع أرز ودجاج', catEn:'Arabic Dishes', cal:190, prot:13,  carb:24,  fat:5},
-  {ar:'فتة حمص',                      cat:'أطباق عربية', en:'فتة حمص', catEn:'Arabic Dishes', cal:165, prot:8,   carb:22,  fat:5},
-  {ar:'فتة دجاج',                     cat:'أطباق عربية', en:'فتة دجاج', catEn:'Arabic Dishes', cal:195, prot:15,  carb:18,  fat:7},
-  {ar:'كشري مصري',                    cat:'أطباق عربية', en:'كشري مصري', catEn:'Arabic Dishes', cal:155, prot:6,   carb:30,  fat:2.5},
-  {ar:'فلافل مقلية',                  cat:'أطباق عربية', en:'فلافل مقلية', catEn:'Arabic Dishes', cal:330, prot:13,  carb:32,  fat:18},
-  {ar:'فلافل على الهواء (air fryer)', cat:'أطباق عربية', en:'فلافل على الهواء (air fryer)', catEn:'Arabic Dishes', cal:180, prot:10,  carb:22,  fat:6},
-  {ar:'كباب تركي مشوي',               cat:'أطباق عربية', en:'كباب تركي مشوي', catEn:'Arabic Dishes', cal:250, prot:22,  carb:1,   fat:17},
-  {ar:'برياني دجاج',                  cat:'أطباق عربية', en:'برياني دجاج', catEn:'Arabic Dishes', cal:195, prot:13,  carb:24,  fat:6},
-  {ar:'عصيدة قمح',                    cat:'أطباق عربية', en:'عصيدة قمح', catEn:'Arabic Dishes', cal:140, prot:4,   carb:28,  fat:2},
-  {ar:'مرق دجاج (مرقة)',              cat:'أطباق عربية', en:'مرق دجاج (مرقة)', catEn:'Arabic Dishes', cal:15,  prot:2,   carb:0.5, fat:0.4},
-  {ar:'شوربة عدس',                    cat:'أطباق عربية', en:'شوربة عدس', catEn:'Arabic Dishes', cal:80,  prot:5,   carb:12,  fat:1},
-  {ar:'شوربة دجاج بالشعيرية',         cat:'أطباق عربية', en:'شوربة دجاج بالشعيرية', catEn:'Arabic Dishes', cal:95,  prot:8,   carb:10,  fat:2},
-  {ar:'وجبة سلطة تونة (بدون مايونيز)',cat:'أطباق عربية', en:'وجبة سلطة تونة (بدون مايونيز)', catEn:'Arabic Dishes', cal:130, prot:18,  carb:5,   fat:4},
+  {ar:'كبسة دجاج (أرز ودجاج)',        cat:'أطباق عربية', en:'Chicken Kabsa (Rice & Chicken)', catEn:'Arabic Dishes', cal:180, prot:12,  carb:22,  fat:5},
+  {ar:'كبسة لحم',                     cat:'أطباق عربية', en:'Beef Kabsa', catEn:'Arabic Dishes', cal:210, prot:14,  carb:22,  fat:7},
+  {ar:'مجبوس دجاج',                   cat:'أطباق عربية', en:'Chicken Machboos', catEn:'Arabic Dishes', cal:175, prot:11,  carb:21,  fat:5},
+  {ar:'مندي دجاج',                    cat:'أطباق عربية', en:'Chicken Mandi', catEn:'Arabic Dishes', cal:220, prot:18,  carb:18,  fat:8},
+  {ar:'مندي لحم',                     cat:'أطباق عربية', en:'Lamb Mandi', catEn:'Arabic Dishes', cal:245, prot:16,  carb:18,  fat:10},
+  {ar:'هريس (حريس قمح ودجاج)',        cat:'أطباق عربية', en:'Harees (Wheat & Chicken)', catEn:'Arabic Dishes', cal:185, prot:10,  carb:22,  fat:5},
+  {ar:'شاورما دجاج (بدون خبز)',       cat:'أطباق عربية', en:'Chicken Shawarma (No Bread)', catEn:'Arabic Dishes', cal:195, prot:20,  carb:3,   fat:11},
+  {ar:'شاورما لحم (بدون خبز)',        cat:'أطباق عربية', en:'Beef Shawarma (No Bread)', catEn:'Arabic Dishes', cal:215, prot:18,  carb:2,   fat:14},
+  {ar:'كفتة مشوية',                   cat:'أطباق عربية', en:'Grilled Kofta', catEn:'Arabic Dishes', cal:235, prot:22,  carb:3,   fat:15},
+  {ar:'كفتة مطبوخة بالصلصة',          cat:'أطباق عربية', en:'Kofta in Tomato Sauce', catEn:'Arabic Dishes', cal:210, prot:19,  carb:7,   fat:13},
+  {ar:'مسخن دجاج (بدون خبز)',         cat:'أطباق عربية', en:'Chicken Musakhan (No Bread)', catEn:'Arabic Dishes', cal:230, prot:22,  carb:5,   fat:14},
+  {ar:'دجاج بالكاري',                 cat:'أطباق عربية', en:'Chicken Curry', catEn:'Arabic Dishes', cal:185, prot:18,  carb:6,   fat:10},
+  {ar:'ملوخية مع أرز ودجاج',          cat:'أطباق عربية', en:'Molokhia with Rice & Chicken', catEn:'Arabic Dishes', cal:190, prot:13,  carb:24,  fat:5},
+  {ar:'فتة حمص',                      cat:'أطباق عربية', en:'Hummus Fatteh', catEn:'Arabic Dishes', cal:165, prot:8,   carb:22,  fat:5},
+  {ar:'فتة دجاج',                     cat:'أطباق عربية', en:'Chicken Fatteh', catEn:'Arabic Dishes', cal:195, prot:15,  carb:18,  fat:7},
+  {ar:'كشري مصري',                    cat:'أطباق عربية', en:'Egyptian Koshari', catEn:'Arabic Dishes', cal:155, prot:6,   carb:30,  fat:2.5},
+  {ar:'فلافل مقلية',                  cat:'أطباق عربية', en:'Fried Falafel', catEn:'Arabic Dishes', cal:330, prot:13,  carb:32,  fat:18},
+  {ar:'فلافل على الهواء (air fryer)', cat:'أطباق عربية', en:'Air-Fryer Falafel', catEn:'Arabic Dishes', cal:180, prot:10,  carb:22,  fat:6},
+  {ar:'كباب تركي مشوي',               cat:'أطباق عربية', en:'Grilled Turkish Kebab', catEn:'Arabic Dishes', cal:250, prot:22,  carb:1,   fat:17},
+  {ar:'برياني دجاج',                  cat:'أطباق عربية', en:'Chicken Biryani', catEn:'Arabic Dishes', cal:195, prot:13,  carb:24,  fat:6},
+  {ar:'عصيدة قمح',                    cat:'أطباق عربية', en:'Wheat Porridge (Asida)', catEn:'Arabic Dishes', cal:140, prot:4,   carb:28,  fat:2},
+  {ar:'مرق دجاج (مرقة)',              cat:'أطباق عربية', en:'Chicken Broth', catEn:'Arabic Dishes', cal:15,  prot:2,   carb:0.5, fat:0.4},
+  {ar:'شوربة عدس',                    cat:'أطباق عربية', en:'Lentil Soup', catEn:'Arabic Dishes', cal:80,  prot:5,   carb:12,  fat:1},
+  {ar:'شوربة دجاج بالشعيرية',         cat:'أطباق عربية', en:'Chicken & Vermicelli Soup', catEn:'Arabic Dishes', cal:95,  prot:8,   carb:10,  fat:2},
+  {ar:'وجبة سلطة تونة (بدون مايونيز)',cat:'أطباق عربية', en:'Tuna Salad Bowl (No Mayo)', catEn:'Arabic Dishes', cal:130, prot:18,  carb:5,   fat:4},
 
   // ══════════════════════════════════════════════════════════
   // 🫙 صلصات وبهارات وتتبيلات
@@ -635,112 +638,112 @@ const FOOD_DB=[
   {ar:'صلصة الصويا (خفيفة الصوديوم)', cat:'صلصات ودهون', en:'Low-Sodium Soy Sauce', catEn:'Sauces & Spreads', cal:53,  prot:8,   carb:5.6, fat:0.1},
   {ar:'خل تفاح',                      cat:'صلصات ودهون', en:'Apple Cider Vinegar', catEn:'Sauces & Spreads', cal:22,  prot:0,   carb:0.9, fat:0},
   {ar:'صلصة الثوم (توم يم)',          cat:'صلصات ودهون', en:'Garlic Sauce (Toum)', catEn:'Sauces & Spreads', cal:450, prot:1,   carb:8,   fat:48},
-  {ar:'بابريكا مدخنة',                cat:'صلصات ودهون', en:'بابريكا مدخنة', catEn:'Sauces & Spreads', cal:289, prot:14,  carb:54,  fat:13},
+  {ar:'بابريكا مدخنة',                cat:'صلصات ودهون', en:'Smoked Paprika', catEn:'Sauces & Spreads', cal:289, prot:14,  carb:54,  fat:13},
 
   // ══════════════════════════════════════════════════════════
   // 🍫 مكملات وأطعمة وظيفية
   // ══════════════════════════════════════════════════════════
-  {ar:'شوكولاتة داكنة (80% كاكاو)',   cat:'مكملات أخرى', en:'شوكولاتة داكنة (80% كاكاو)', catEn:'Other Supplements', cal:598, prot:8,   carb:46,  fat:43},
-  {ar:'مسحوق الكاكاو الخالص',         cat:'مكملات أخرى', en:'مسحوق الكاكاو الخالص', catEn:'Other Supplements', cal:228, prot:20,  carb:58,  fat:14},
-  {ar:'ستيفيا (محلي طبيعي)',          cat:'مكملات أخرى', en:'ستيفيا (محلي طبيعي)', catEn:'Other Supplements', cal:0,   prot:0,   carb:0,   fat:0},
-  {ar:'إيريتريتول (محلي)',            cat:'مكملات أخرى', en:'إيريتريتول (محلي)', catEn:'Other Supplements', cal:20,  prot:0,   carb:5,   fat:0},
-  {ar:'حمض الأميني L-كارنيتين',      cat:'مكملات أخرى', en:'حمض الأميني L-كارنيتين', catEn:'Other Supplements', cal:4,   prot:1,   carb:0,   fat:0},
-  {ar:'كافيين (قرص 200مغ)',           cat:'مكملات أخرى', en:'كافيين (قرص 200مغ)', catEn:'Other Supplements', cal:0,   prot:0,   carb:0,   fat:0},
-  {ar:'سيترولين مالات (5غ)',          cat:'مكملات أخرى', en:'سيترولين مالات (5غ)', catEn:'Other Supplements', cal:14,  prot:0,   carb:3.5, fat:0},
-  {ar:'بيتا ألانين (3غ)',             cat:'مكملات أخرى', en:'بيتا ألانين (3غ)', catEn:'Other Supplements', cal:8,   prot:2,   carb:0,   fat:0},
-  {ar:'HMB (1.5غ)',                   cat:'مكملات أخرى', en:'HMB (1.5غ)', catEn:'Other Supplements', cal:6,   prot:1.5, carb:0,   fat:0},
-  {ar:'أرجينين (3غ)',                 cat:'مكملات أخرى', en:'أرجينين (3غ)', catEn:'Other Supplements', cal:12,  prot:3,   carb:0,   fat:0},
-  {ar:'تريونين (2غ)',                 cat:'مكملات أخرى', en:'تريونين (2غ)', catEn:'Other Supplements', cal:8,   prot:2,   carb:0,   fat:0},
-  {ar:'ZMA (زنك + مغنيسيوم)',         cat:'مكملات أخرى', en:'ZMA (زنك + مغنيسيوم)', catEn:'Other Supplements', cal:0,   prot:0,   carb:0,   fat:0},
-  {ar:'فيتامين D3 (كبسول)',           cat:'مكملات أخرى', en:'فيتامين D3 (كبسول)', catEn:'Other Supplements', cal:0,   prot:0,   carb:0,   fat:0},
-  {ar:'أوميجا 3 عالي التركيز (كبسول)',cat:'مكملات أخرى', en:'أوميجا 3 عالي التركيز (كبسول)', catEn:'Other Supplements', cal:15,  prot:0,   carb:0,   fat:1.5},
-  {ar:'بروتين بار (100غ متوسط)',       cat:'مكملات أخرى', en:'بروتين بار (100غ متوسط)', catEn:'Other Supplements', cal:380, prot:30,  carb:38,  fat:10},
-  {ar:'حبة طاقة (Energy Gel 30غ)',    cat:'مكملات أخرى', en:'حبة طاقة (Energy Gel 30غ)', catEn:'Other Supplements', cal:80,  prot:0.5, carb:20,  fat:0.5},
-  {ar:'مشروب رياضي (250مل)',          cat:'مكملات أخرى', en:'مشروب رياضي (250مل)', catEn:'Other Supplements', cal:63,  prot:0,   carb:15,  fat:0},
-  {ar:'كولاجين بودرة (10غ)',          cat:'مكملات أخرى', en:'كولاجين بودرة (10غ)', catEn:'Other Supplements', cal:35,  prot:9,   carb:0,   fat:0},
+  {ar:'شوكولاتة داكنة (80% كاكاو)',   cat:'مكملات أخرى', en:'Dark Chocolate 80%', catEn:'Other Supplements', cal:598, prot:8,   carb:46,  fat:43},
+  {ar:'مسحوق الكاكاو الخالص',         cat:'مكملات أخرى', en:'Pure Cocoa Powder', catEn:'Other Supplements', cal:228, prot:20,  carb:58,  fat:14},
+  {ar:'ستيفيا (محلي طبيعي)',          cat:'مكملات أخرى', en:'Stevia (Natural Sweetener)', catEn:'Other Supplements', cal:0,   prot:0,   carb:0,   fat:0},
+  {ar:'إيريتريتول (محلي)',            cat:'مكملات أخرى', en:'Erythritol (Sweetener)', catEn:'Other Supplements', cal:20,  prot:0,   carb:5,   fat:0},
+  {ar:'حمض الأميني L-كارنيتين',      cat:'مكملات أخرى', en:'L-Carnitine (Amino Acid)', catEn:'Other Supplements', cal:0,   prot:0,   carb:0,   fat:0},
+  {ar:'كافيين (قرص 200مغ)',           cat:'مكملات أخرى', en:'Caffeine (200mg Tablet)', catEn:'Other Supplements', cal:0,   prot:0,   carb:0,   fat:0},
+  {ar:'سيترولين مالات (5غ)',          cat:'مكملات أخرى', en:'Citrulline Malate (5g)', catEn:'Other Supplements', cal:14,  prot:0,   carb:3.5, fat:0},
+  {ar:'بيتا ألانين (3غ)',             cat:'مكملات أخرى', en:'Beta-Alanine (3g)', catEn:'Other Supplements', cal:8,   prot:2,   carb:0,   fat:0},
+  {ar:'HMB (1.5غ)',                   cat:'مكملات أخرى', en:'HMB (1.5g)', catEn:'Other Supplements', cal:6,   prot:1.5, carb:0,   fat:0},
+  {ar:'أرجينين (3غ)',                 cat:'مكملات أخرى', en:'Arginine (3g)', catEn:'Other Supplements', cal:12,  prot:3,   carb:0,   fat:0},
+  {ar:'تريونين (2غ)',                 cat:'مكملات أخرى', en:'Threonine (2g)', catEn:'Other Supplements', cal:8,   prot:2,   carb:0,   fat:0},
+  {ar:'ZMA (زنك + مغنيسيوم)',         cat:'مكملات أخرى', en:'ZMA (Zinc + Magnesium)', catEn:'Other Supplements', cal:0,   prot:0,   carb:0,   fat:0},
+  {ar:'فيتامين D3 (كبسول)',           cat:'مكملات أخرى', en:'Vitamin D3 (Capsule)', catEn:'Other Supplements', cal:0,   prot:0,   carb:0,   fat:0},
+  {ar:'أوميجا 3 عالي التركيز (كبسول)',cat:'مكملات أخرى', en:'High-Potency Omega-3 (Capsule)', catEn:'Other Supplements', cal:15,  prot:0,   carb:0,   fat:1.5},
+  {ar:'بروتين بار (100غ متوسط)',       cat:'مكملات أخرى', en:'Protein Bar (100g Average)', catEn:'Other Supplements', cal:380, prot:30,  carb:38,  fat:10},
+  {ar:'حبة طاقة (Energy Gel 30غ)',    cat:'مكملات أخرى', en:'Energy Gel (30g)', catEn:'Other Supplements', cal:80,  prot:0.5, carb:20,  fat:0.5},
+  {ar:'مشروب رياضي (250مل)',          cat:'مكملات أخرى', en:'Sports Drink (250ml)', catEn:'Other Supplements', cal:63,  prot:0,   carb:15,  fat:0},
+  {ar:'كولاجين بودرة (10غ)',          cat:'مكملات أخرى', en:'Collagen Powder (10g)', catEn:'Other Supplements', cal:35,  prot:9,   carb:0,   fat:0},
 
   // ══════════════════════════════════════════════════════════
   // 🧃 مشروبات
   // ══════════════════════════════════════════════════════════
-  {ar:'قهوة سوداء (بدون سكر)',        cat:'مشروبات', en:'قهوة سوداء (بدون سكر)', catEn:'Beverages', cal:2,   prot:0.3, carb:0,   fat:0,  liq:1, liqBase:100},
-  {ar:'قهوة بالحليب خالي دسم (200مل)',cat:'مشروبات', en:'قهوة بالحليب خالي دسم (200مل)', catEn:'Beverages', cal:60,  prot:4,   carb:8,   fat:0.5,  liq:1, liqBase:200},
-  {ar:'شاي أخضر (كوب)',               cat:'مشروبات', en:'شاي أخضر (كوب)', catEn:'Beverages', cal:3,   prot:0,   carb:0.5, fat:0,  liq:1, liqBase:240},
-  {ar:'شاي أسود بدون سكر',            cat:'مشروبات', en:'شاي أسود بدون سكر', catEn:'Beverages', cal:2,   prot:0,   carb:0.4, fat:0,  liq:1, liqBase:100},
-  {ar:'عصير برتقال طازج (200مل)',     cat:'مشروبات', en:'عصير برتقال طازج (200مل)', catEn:'Beverages', cal:88,  prot:1.4, carb:21,  fat:0.4,  liq:1, liqBase:200},
-  {ar:'عصير تفاح (200مل)',            cat:'مشروبات', en:'عصير تفاح (200مل)', catEn:'Beverages', cal:95,  prot:0.1, carb:24,  fat:0.1,  liq:1, liqBase:200},
-  {ar:'حليب لوز غير محلى (200مل)',    cat:'مشروبات', en:'حليب لوز غير محلى (200مل)', catEn:'Beverages', cal:30,  prot:1.4, carb:0.3, fat:2.5,  liq:1, liqBase:200},
-  {ar:'حليب الشوفان (200مل)',          cat:'مشروبات', en:'حليب الشوفان (200مل)', catEn:'Beverages', cal:90,  prot:3,   carb:14,  fat:2.5,  liq:1, liqBase:200},
-  {ar:'حليب الصويا غير محلى (200مل)', cat:'مشروبات', en:'حليب الصويا غير محلى (200مل)', catEn:'Beverages', cal:54,  prot:5,   carb:3,   fat:2.5,  liq:1, liqBase:200},
-  {ar:'كومبوتشا (250مل)',              cat:'مشروبات', en:'كومبوتشا (250مل)', catEn:'Beverages', cal:30,  prot:0,   carb:7,   fat:0,  liq:1, liqBase:250},
-  {ar:'مياه جوز الهند (250مل)',        cat:'مشروبات', en:'مياه جوز الهند (250مل)', catEn:'Beverages', cal:48,  prot:1.8, carb:9,   fat:0.5,  liq:1, liqBase:250},
-  {ar:'بروتين شيك (مصل + ماء 350مل)', cat:'مشروبات', en:'بروتين شيك (مصل + ماء 350مل)', catEn:'Beverages', cal:130, prot:25,  carb:5,   fat:2,  liq:1, liqBase:350},
-  {ar:'لبن رائب (عيران 200مل)',        cat:'مشروبات', en:'لبن رائب (عيران 200مل)', catEn:'Beverages', cal:40,  prot:3.4, carb:4.8, fat:0.5,  liq:1, liqBase:200},
-  {ar:'مشروب طاقة (250مل)',            cat:'مشروبات', en:'مشروب طاقة (250مل)', catEn:'Beverages', cal:113, prot:1.1, carb:28,  fat:0,  liq:1, liqBase:250},
+  {ar:'قهوة سوداء (بدون سكر)',        cat:'مشروبات', en:'Black Coffee (No Sugar)', catEn:'Beverages', cal:2,   prot:0.3, carb:0,   fat:0,  liq:1, liqBase:100},
+  {ar:'قهوة بالحليب خالي دسم (200مل)',cat:'مشروبات', en:'Coffee with Skim Milk (200ml)', catEn:'Beverages', cal:60,  prot:4,   carb:8,   fat:0.5,  liq:1, liqBase:200},
+  {ar:'شاي أخضر (كوب)',               cat:'مشروبات', en:'Green Tea (Cup)', catEn:'Beverages', cal:3,   prot:0,   carb:0.5, fat:0,  liq:1, liqBase:240},
+  {ar:'شاي أسود بدون سكر',            cat:'مشروبات', en:'Black Tea (No Sugar)', catEn:'Beverages', cal:2,   prot:0,   carb:0.4, fat:0,  liq:1, liqBase:100},
+  {ar:'عصير برتقال طازج (200مل)',     cat:'مشروبات', en:'Fresh Orange Juice (200ml)', catEn:'Beverages', cal:88,  prot:1.4, carb:21,  fat:0.4,  liq:1, liqBase:200},
+  {ar:'عصير تفاح (200مل)',            cat:'مشروبات', en:'Apple Juice (200ml)', catEn:'Beverages', cal:95,  prot:0.1, carb:24,  fat:0.1,  liq:1, liqBase:200},
+  {ar:'حليب لوز غير محلى (200مل)',    cat:'مشروبات', en:'Unsweetened Almond Milk (200ml)', catEn:'Beverages', cal:30,  prot:1.4, carb:0.3, fat:2.5,  liq:1, liqBase:200},
+  {ar:'حليب الشوفان (200مل)',          cat:'مشروبات', en:'Oat Milk (200ml)', catEn:'Beverages', cal:90,  prot:3,   carb:14,  fat:2.5,  liq:1, liqBase:200},
+  {ar:'حليب الصويا غير محلى (200مل)', cat:'مشروبات', en:'Unsweetened Soy Milk (200ml)', catEn:'Beverages', cal:54,  prot:5,   carb:3,   fat:2.5,  liq:1, liqBase:200},
+  {ar:'كومبوتشا (250مل)',              cat:'مشروبات', en:'Kombucha (250ml)', catEn:'Beverages', cal:30,  prot:0,   carb:7,   fat:0,  liq:1, liqBase:250},
+  {ar:'مياه جوز الهند (250مل)',        cat:'مشروبات', en:'Coconut Water (250ml)', catEn:'Beverages', cal:48,  prot:1.8, carb:9,   fat:0.5,  liq:1, liqBase:250},
+  {ar:'بروتين شيك (مصل + ماء 350مل)', cat:'مشروبات', en:'Protein Shake (Whey + Water 350ml)', catEn:'Beverages', cal:130, prot:25,  carb:5,   fat:2,  liq:1, liqBase:350},
+  {ar:'لبن رائب (عيران 200مل)',        cat:'مشروبات', en:'Ayran (Salted Yogurt Drink 200ml)', catEn:'Beverages', cal:40,  prot:3.4, carb:4.8, fat:0.5,  liq:1, liqBase:200},
+  {ar:'مشروب طاقة (250مل)',            cat:'مشروبات', en:'Energy Drink (250ml)', catEn:'Beverages', cal:113, prot:1.1, carb:28,  fat:0,  liq:1, liqBase:250},
 
   // ══════════════════════════════════════════════════════════
   // 🧀 وجبات خفيفة صحية
   // ══════════════════════════════════════════════════════════
-  {ar:'تمر مدجول (حبة كبيرة 24غ)',    cat:'وجبات خفيفة', en:'تمر مدجول (حبة كبيرة 24غ)', catEn:'Snacks', cal:66,  prot:0.4, carb:18,  fat:0.1},
-  {ar:'صودا كراكر (قطعة 10غ)',        cat:'وجبات خفيفة', en:'صودا كراكر (قطعة 10غ)', catEn:'Snacks', cal:42,  prot:0.9, carb:7,   fat:1},
-  {ar:'كيك رز سادة (قطعة 9غ)',        cat:'وجبات خفيفة', en:'كيك رز سادة (قطعة 9غ)', catEn:'Snacks', cal:35,  prot:0.8, carb:7.4, fat:0.3},
-  {ar:'شيبس بطاطس مخبوز (30غ)',       cat:'وجبات خفيفة', en:'شيبس بطاطس مخبوز (30غ)', catEn:'Snacks', cal:130, prot:2,   carb:20,  fat:5},
-  {ar:'حلاوة طحينية (30غ)',           cat:'وجبات خفيفة', en:'حلاوة طحينية (30غ)', catEn:'Snacks', cal:165, prot:4,   carb:16,  fat:10},
-  {ar:'مقرمشات قمح كامل (30غ)',       cat:'وجبات خفيفة', en:'مقرمشات قمح كامل (30غ)', catEn:'Snacks', cal:115, prot:3,   carb:22,  fat:2},
-  {ar:'جرانولا بالمكسرات (50غ)',      cat:'وجبات خفيفة', en:'جرانولا بالمكسرات (50غ)', catEn:'Snacks', cal:220, prot:5,   carb:28,  fat:10},
-  {ar:'زبادي + فواكه (200غ)',          cat:'وجبات خفيفة', en:'زبادي + فواكه (200غ)', catEn:'Snacks', cal:135, prot:9,   carb:20,  fat:1.5},
+  {ar:'تمر مدجول (حبة كبيرة 24غ)',    cat:'وجبات خفيفة', en:'Medjool Date (Large, 24g)', catEn:'Snacks', cal:66,  prot:0.4, carb:18,  fat:0.1},
+  {ar:'صودا كراكر (قطعة 10غ)',        cat:'وجبات خفيفة', en:'Soda Cracker (10g)', catEn:'Snacks', cal:42,  prot:0.9, carb:7,   fat:1},
+  {ar:'كيك رز سادة (قطعة 9غ)',        cat:'وجبات خفيفة', en:'Plain Rice Cake (9g)', catEn:'Snacks', cal:35,  prot:0.8, carb:7.4, fat:0.3},
+  {ar:'شيبس بطاطس مخبوز (30غ)',       cat:'وجبات خفيفة', en:'Baked Potato Chips (30g)', catEn:'Snacks', cal:130, prot:2,   carb:20,  fat:5},
+  {ar:'حلاوة طحينية (30غ)',           cat:'وجبات خفيفة', en:'Halva (30g)', catEn:'Snacks', cal:165, prot:4,   carb:16,  fat:10},
+  {ar:'مقرمشات قمح كامل (30غ)',       cat:'وجبات خفيفة', en:'Whole-Wheat Crackers (30g)', catEn:'Snacks', cal:115, prot:3,   carb:22,  fat:2},
+  {ar:'جرانولا بالمكسرات (50غ)',      cat:'وجبات خفيفة', en:'Granola with Nuts (50g)', catEn:'Snacks', cal:220, prot:5,   carb:28,  fat:10},
+  {ar:'زبادي + فواكه (200غ)',          cat:'وجبات خفيفة', en:'Yogurt with Fruit (200g)', catEn:'Snacks', cal:135, prot:9,   carb:20,  fat:1.5},
   {ar:'موز + زبدة لوز (1 ملعقة)',     cat:'وجبات خفيفة', en:'Banana + Almond Butter (1 tbsp)', catEn:'Snacks', cal:185, prot:4,   carb:30,  fat:8, unit:'حصة', unitEn:'portion', unitG:135},
-  {ar:'تفاح + زبدة فول سوداني',       cat:'وجبات خفيفة', en:'تفاح + زبدة فول سوداني', catEn:'Snacks', cal:180, prot:5,   carb:26,  fat:8},
-  {ar:'بيض مسلوق + أفوكادو نصف',     cat:'وجبات خفيفة', en:'بيض مسلوق + أفوكادو نصف', catEn:'Snacks', cal:195, prot:9,   carb:4,   fat:16},
+  {ar:'تفاح + زبدة فول سوداني',       cat:'وجبات خفيفة', en:'Apple with Peanut Butter', catEn:'Snacks', cal:180, prot:5,   carb:26,  fat:8},
+  {ar:'بيض مسلوق + أفوكادو نصف',     cat:'وجبات خفيفة', en:'Boiled Egg + Half Avocado', catEn:'Snacks', cal:195, prot:9,   carb:4,   fat:16},
   {ar:'خيار + حمص بالطحينة (3 ملاعق)',cat:'وجبات خفيفة', en:'Cucumber + Hummus (3 tbsp)', catEn:'Snacks', cal:125, prot:6,   carb:13,  fat:5.5},
 
   // ══════════════════════════════════════════════════════════
   // 🌾 حبوب إضافية ومنتجات
   // ══════════════════════════════════════════════════════════
-  {ar:'نخالة القمح',                  cat:'حبوب وأرز', en:'نخالة القمح', catEn:'Grains & Rice', cal:216, prot:16,  carb:65,  fat:4},
-  {ar:'جنين القمح',                   cat:'حبوب وأرز', en:'جنين القمح', catEn:'Grains & Rice', cal:360, prot:27,  carb:52,  fat:10},
-  {ar:'دقيق كامل القمح',              cat:'حبوب وأرز', en:'دقيق كامل القمح', catEn:'Grains & Rice', cal:340, prot:13,  carb:72,  fat:2.5},
-  {ar:'دقيق شوفان',                   cat:'حبوب وأرز', en:'دقيق شوفان', catEn:'Grains & Rice', cal:375, prot:13,  carb:68,  fat:7},
-  {ar:'معكرونة من البقوليات مسلوقة', cat:'حبوب وأرز', en:'معكرونة من البقوليات مسلوقة', catEn:'Grains & Rice', cal:132, prot:9,   carb:22,  fat:1.5},
-  {ar:'نودلز شيراتاكي (100غ)',         cat:'حبوب وأرز', en:'نودلز شيراتاكي (100غ)', catEn:'Grains & Rice', cal:9,   prot:0.3, carb:2.4, fat:0.2},
-  {ar:'خبز العدس (بروتين عالي)',       cat:'خبز ومعجنات', en:'خبز العدس (بروتين عالي)', catEn:'Bread & Pasta', cal:180, prot:12,  carb:26,  fat:3},
-  {ar:'خبز البطاطا الحلوة',           cat:'خبز ومعجنات', en:'خبز البطاطا الحلوة', catEn:'Bread & Pasta', cal:195, prot:5,   carb:38,  fat:3},
-  {ar:'بانكيك الشوفان (بدون سكر)',    cat:'خبز ومعجنات', en:'بانكيك الشوفان (بدون سكر)', catEn:'Bread & Pasta', cal:230, prot:10,  carb:35,  fat:6},
-  {ar:'وافل البروتين',                cat:'خبز ومعجنات', en:'وافل البروتين', catEn:'Bread & Pasta', cal:280, prot:22,  carb:30,  fat:7},
+  {ar:'نخالة القمح',                  cat:'حبوب وأرز', en:'Wheat Bran', catEn:'Grains & Rice', cal:216, prot:16,  carb:65,  fat:4},
+  {ar:'جنين القمح',                   cat:'حبوب وأرز', en:'Wheat Germ', catEn:'Grains & Rice', cal:360, prot:27,  carb:52,  fat:10},
+  {ar:'دقيق كامل القمح',              cat:'حبوب وأرز', en:'Whole-Wheat Flour', catEn:'Grains & Rice', cal:340, prot:13,  carb:72,  fat:2.5},
+  {ar:'دقيق شوفان',                   cat:'حبوب وأرز', en:'Oat Flour', catEn:'Grains & Rice', cal:375, prot:13,  carb:68,  fat:7},
+  {ar:'معكرونة من البقوليات مسلوقة', cat:'حبوب وأرز', en:'Cooked Legume Pasta', catEn:'Grains & Rice', cal:132, prot:9,   carb:22,  fat:1.5},
+  {ar:'نودلز شيراتاكي (100غ)',         cat:'حبوب وأرز', en:'Shirataki Noodles (100g)', catEn:'Grains & Rice', cal:9,   prot:0.3, carb:2.4, fat:0.2},
+  {ar:'خبز العدس (بروتين عالي)',       cat:'خبز ومعجنات', en:'Lentil Bread (High Protein)', catEn:'Bread & Pasta', cal:180, prot:12,  carb:26,  fat:3},
+  {ar:'خبز البطاطا الحلوة',           cat:'خبز ومعجنات', en:'Sweet Potato Bread', catEn:'Bread & Pasta', cal:195, prot:5,   carb:38,  fat:3},
+  {ar:'بانكيك الشوفان (بدون سكر)',    cat:'خبز ومعجنات', en:'Oat Pancakes (No Sugar)', catEn:'Bread & Pasta', cal:230, prot:10,  carb:35,  fat:6},
+  {ar:'وافل البروتين',                cat:'خبز ومعجنات', en:'Protein Waffle', catEn:'Bread & Pasta', cal:280, prot:22,  carb:30,  fat:7},
 
   // ══════════════════════════════════════════════════════════
   // 🐟 أسماك وبحريات إضافية
   // ══════════════════════════════════════════════════════════
-  {ar:'سمك الكود (قد) مشوي',          cat:'أسماك وبحريات', en:'سمك الكود (قد) مشوي', catEn:'Fish & Seafood', cal:105, prot:23,  carb:0,   fat:0.9},
-  {ar:'سمك الباس المخطط مشوي',        cat:'أسماك وبحريات', en:'سمك الباس المخطط مشوي', catEn:'Fish & Seafood', cal:124, prot:23,  carb:0,   fat:3},
-  {ar:'سمك الفورال (تراوت) مشوي',    cat:'أسماك وبحريات', en:'سمك الفورال (تراوت) مشوي', catEn:'Fish & Seafood', cal:190, prot:26,  carb:0,   fat:9},
-  {ar:'سمك الزبيدي (بومفريت) مشوي',  cat:'أسماك وبحريات', en:'سمك الزبيدي (بومفريت) مشوي', catEn:'Fish & Seafood', cal:155, prot:25,  carb:0,   fat:6},
-  {ar:'سمك السنغاري مشوي',            cat:'أسماك وبحريات', en:'سمك السنغاري مشوي', catEn:'Fish & Seafood', cal:140, prot:27,  carb:0,   fat:3},
-  {ar:'سمك القاروص البحري',           cat:'أسماك وبحريات', en:'سمك القاروص البحري', catEn:'Fish & Seafood', cal:136, prot:28,  carb:0,   fat:2.5},
-  {ar:'لحم السمك المدخن (سلمون)',     cat:'أسماك وبحريات', en:'لحم السمك المدخن (سلمون)', catEn:'Fish & Seafood', cal:177, prot:19,  carb:0,   fat:11},
-  {ar:'كاويار (بيض سمك)',             cat:'أسماك وبحريات', en:'كاويار (بيض سمك)', catEn:'Fish & Seafood', cal:264, prot:25,  carb:4,   fat:18},
+  {ar:'سمك الكود (قد) مشوي',          cat:'أسماك وبحريات', en:'Grilled Cod', catEn:'Fish & Seafood', cal:105, prot:23,  carb:0,   fat:0.9},
+  {ar:'سمك الباس المخطط مشوي',        cat:'أسماك وبحريات', en:'Grilled Striped Bass', catEn:'Fish & Seafood', cal:124, prot:23,  carb:0,   fat:3},
+  {ar:'سمك الفورال (تراوت) مشوي',    cat:'أسماك وبحريات', en:'Grilled Trout', catEn:'Fish & Seafood', cal:190, prot:26,  carb:0,   fat:9},
+  {ar:'سمك الزبيدي (بومفريت) مشوي',  cat:'أسماك وبحريات', en:'Grilled Pomfret', catEn:'Fish & Seafood', cal:155, prot:25,  carb:0,   fat:6},
+  {ar:'سمك السنغاري مشوي',            cat:'أسماك وبحريات', en:'Grilled Rabbitfish (Siganus)', catEn:'Fish & Seafood', cal:140, prot:27,  carb:0,   fat:3},
+  {ar:'سمك القاروص البحري',           cat:'أسماك وبحريات', en:'Sea Bass', catEn:'Fish & Seafood', cal:136, prot:28,  carb:0,   fat:2.5},
+  {ar:'لحم السمك المدخن (سلمون)',     cat:'أسماك وبحريات', en:'Smoked Salmon', catEn:'Fish & Seafood', cal:177, prot:19,  carb:0,   fat:11},
+  {ar:'كاويار (بيض سمك)',             cat:'أسماك وبحريات', en:'Caviar (Fish Roe)', catEn:'Fish & Seafood', cal:264, prot:25,  carb:4,   fat:18},
 
   // ══════════════════════════════════════════════════════════
   // 🥚 بيض وألبان إضافية
   // ══════════════════════════════════════════════════════════
-  {ar:'جبن موزاريلا طازجة',           cat:'بيض وألبان', en:'جبن موزاريلا طازجة', catEn:'Eggs & Dairy', cal:280, prot:17,  carb:2,   fat:22},
-  {ar:'جبن الحلوم مشوية',             cat:'بيض وألبان', en:'جبن الحلوم مشوية', catEn:'Eggs & Dairy', cal:321, prot:21,  carb:0.5, fat:26},
-  {ar:'زبادي عالي البروتين (سكير)',   cat:'بيض وألبان', en:'زبادي عالي البروتين (سكير)', catEn:'Eggs & Dairy', cal:65,  prot:11,  carb:4,   fat:0.5},
-  {ar:'كيفير (لبن مخمر 200مل)',        cat:'بيض وألبان', en:'كيفير (لبن مخمر 200مل)', catEn:'Eggs & Dairy', cal:61,  prot:3.5, carb:7.5, fat:2},
-  {ar:'جبن قريش بالخيار والأعشاب',   cat:'بيض وألبان', en:'جبن قريش بالخيار والأعشاب', catEn:'Eggs & Dairy', cal:90,  prot:10,  carb:4,   fat:3.5},
-  {ar:'بيض كامل + بياض إضافي (3+2)',  cat:'بيض وألبان', en:'بيض كامل + بياض إضافي (3+2)', catEn:'Eggs & Dairy', cal:220, prot:26,  carb:1,   fat:11},
-  {ar:'أومليت بالخضروات (بدون زيت)',  cat:'بيض وألبان', en:'أومليت بالخضروات (بدون زيت)', catEn:'Eggs & Dairy', cal:145, prot:12,  carb:4,   fat:9},
-  {ar:'بيض مسلوق لين (5 دقائق)',      cat:'بيض وألبان', en:'بيض مسلوق لين (5 دقائق)', catEn:'Eggs & Dairy', cal:155, prot:13,  carb:1.1, fat:11},
+  {ar:'جبن موزاريلا طازجة',           cat:'بيض وألبان', en:'Fresh Mozzarella', catEn:'Eggs & Dairy', cal:280, prot:17,  carb:2,   fat:22},
+  {ar:'جبن الحلوم مشوية',             cat:'بيض وألبان', en:'Grilled Halloumi', catEn:'Eggs & Dairy', cal:321, prot:21,  carb:0.5, fat:26},
+  {ar:'زبادي عالي البروتين (سكير)',   cat:'بيض وألبان', en:'High-Protein Yogurt (Skyr)', catEn:'Eggs & Dairy', cal:65,  prot:11,  carb:4,   fat:0.5},
+  {ar:'كيفير (لبن مخمر 200مل)',        cat:'بيض وألبان', en:'Kefir (200ml)', catEn:'Eggs & Dairy', cal:61,  prot:3.5, carb:7.5, fat:2},
+  {ar:'جبن قريش بالخيار والأعشاب',   cat:'بيض وألبان', en:'Cottage Cheese with Cucumber & Herbs', catEn:'Eggs & Dairy', cal:90,  prot:10,  carb:4,   fat:3.5},
+  {ar:'بيض كامل + بياض إضافي (3+2)',  cat:'بيض وألبان', en:'Whole Eggs + Extra Whites (3+2)', catEn:'Eggs & Dairy', cal:220, prot:26,  carb:1,   fat:11},
+  {ar:'أومليت بالخضروات (بدون زيت)',  cat:'بيض وألبان', en:'Vegetable Omelette (No Oil)', catEn:'Eggs & Dairy', cal:145, prot:12,  carb:4,   fat:9},
+  {ar:'بيض مسلوق لين (5 دقائق)',      cat:'بيض وألبان', en:'Soft-Boiled Egg (5 Minutes)', catEn:'Eggs & Dairy', cal:155, prot:13,  carb:1.1, fat:11},
 
   // ══════════════════════════════════════════════════════════
   // 🌿 أعشاب وتوابل مشتركة في الرياضة
   // ══════════════════════════════════════════════════════════
-  {ar:'كركم (ملعقة 5غ)',              cat:'أعشاب وتوابل', en:'كركم (ملعقة 5غ)', catEn:'Herbs & Spices', cal:15,  prot:0.5, carb:3,   fat:0.4},
-  {ar:'زنجبيل طازج (10غ)',            cat:'أعشاب وتوابل', en:'زنجبيل طازج (10غ)', catEn:'Herbs & Spices', cal:8,   prot:0.2, carb:1.8, fat:0.1},
-  {ar:'قرفة (ملعقة صغيرة)',           cat:'أعشاب وتوابل', en:'قرفة (ملعقة صغيرة)', catEn:'Herbs & Spices', cal:6,   prot:0.1, carb:2,   fat:0.1},
-  {ar:'حبة البركة (نيجيلا 5غ)',        cat:'أعشاب وتوابل', en:'حبة البركة (نيجيلا 5غ)', catEn:'Herbs & Spices', cal:23,  prot:1,   carb:2.5, fat:1.5},
-  {ar:'الحلبة (بذور 5غ)',             cat:'أعشاب وتوابل', en:'الحلبة (بذور 5غ)', catEn:'Herbs & Spices', cal:12,  prot:0.9, carb:2.2, fat:0.4},
-  {ar:'فلفل أسود مطحون',              cat:'أعشاب وتوابل', en:'فلفل أسود مطحون', catEn:'Herbs & Spices', cal:251, prot:10,  carb:64,  fat:3},
-  {ar:'كمون مطحون',                   cat:'أعشاب وتوابل', en:'كمون مطحون', catEn:'Herbs & Spices', cal:375, prot:18,  carb:44,  fat:22},
+  {ar:'كركم (ملعقة 5غ)',              cat:'أعشاب وتوابل', en:'Turmeric (1 tsp, 5g)', catEn:'Herbs & Spices', cal:15,  prot:0.5, carb:3,   fat:0.4},
+  {ar:'زنجبيل طازج (10غ)',            cat:'أعشاب وتوابل', en:'Fresh Ginger (10g)', catEn:'Herbs & Spices', cal:8,   prot:0.2, carb:1.8, fat:0.1},
+  {ar:'قرفة (ملعقة صغيرة)',           cat:'أعشاب وتوابل', en:'Cinnamon (1 tsp)', catEn:'Herbs & Spices', cal:6,   prot:0.1, carb:2,   fat:0.1},
+  {ar:'حبة البركة (نيجيلا 5غ)',        cat:'أعشاب وتوابل', en:'Black Seed (Nigella, 5g)', catEn:'Herbs & Spices', cal:23,  prot:1,   carb:2.5, fat:1.5},
+  {ar:'الحلبة (بذور 5غ)',             cat:'أعشاب وتوابل', en:'Fenugreek Seeds (5g)', catEn:'Herbs & Spices', cal:12,  prot:0.9, carb:2.2, fat:0.4},
+  {ar:'فلفل أسود مطحون',              cat:'أعشاب وتوابل', en:'Ground Black Pepper', catEn:'Herbs & Spices', cal:251, prot:10,  carb:64,  fat:3},
+  {ar:'كمون مطحون',                   cat:'أعشاب وتوابل', en:'Ground Cumin', catEn:'Herbs & Spices', cal:375, prot:18,  carb:44,  fat:22},
   {ar:'إكليل الجبل (روزماري)',         cat:'أعشاب وتوابل', en:'Rosemary', catEn:'Herbs & Spices', cal:131, prot:3,   carb:21,  fat:5.9},
 
   // ══════════════════════════════════════════════════════════
@@ -950,6 +953,25 @@ const FOOD_DB=[
   // ══════════════════════════════════════════════════════════
   {ar:'كستناء محمصة',                 cat:'مكسرات وبذور', en:'Roasted Chestnuts', catEn:'Nuts & Seeds', cal:245, prot:3,   carb:53,  fat:2},
   {ar:'جوز برازيلي',                  cat:'مكسرات وبذور', en:'Brazil Nuts', catEn:'Nuts & Seeds', cal:656, prot:14,  carb:12,  fat:66},
+
+  // ══════════════════════════════════════════════════════════
+  // ➕ أطعمة يومية شائعة (لكل 100غ)
+  // ══════════════════════════════════════════════════════════
+  {ar:'عيش بلدي',              cat:'خبز ومعجنات', en:'Baladi Bread (Whole-Wheat Pita)', catEn:'Bread & Pastry',  cal:262, prot:9.8,  carb:56,   fat:1.7},
+  {ar:'فطير مشلتت',            cat:'خبز ومعجنات', en:'Feteer Meshaltet',                catEn:'Bread & Pastry',  cal:350, prot:6,    carb:45,   fat:16},
+  {ar:'حمام مشوي',             cat:'دواجن',       en:'Grilled Pigeon',                  catEn:'Poultry',         cal:217, prot:24,   carb:0,    fat:13},
+  {ar:'جبن شيدر',              cat:'بيض وألبان',  en:'Cheddar Cheese',                  catEn:'Eggs & Dairy',    cal:403, prot:24.9, carb:1.3,  fat:33.1},
+  {ar:'زبادي عادي كامل الدسم', cat:'بيض وألبان',  en:'Plain Whole Yogurt',              catEn:'Eggs & Dairy',    cal:61,  prot:3.5,  carb:4.7,  fat:3.3},
+  {ar:'بامية مطبوخة',          cat:'خضروات',      en:'Cooked Okra',                     catEn:'Vegetables',      cal:22,  prot:1.9,  carb:4.5,  fat:0.2},
+  {ar:'موسلي بدون سكر',        cat:'حبوب وأرز',   en:'Unsweetened Muesli',              catEn:'Grains & Rice',   cal:355, prot:10,   carb:60,   fat:8},
+  {ar:'مكرونة بالبشاميل',      cat:'أطباق عربية', en:'Pasta with Bechamel',             catEn:'Arab Dishes',     cal:180, prot:7,    carb:19,   fat:8},
+  {ar:'حواوشي لحم',            cat:'أطباق عربية', en:'Hawawshi (Meat Stuffed Bread)',   catEn:'Arab Dishes',     cal:278, prot:14,   carb:25,   fat:13.5},
+  {ar:'عسل نحل',               cat:'وجبات خفيفة', en:'Honey',                           catEn:'Snacks',          cal:304, prot:0.3,  carb:82.4, fat:0},
+  {ar:'مربى فواكه',            cat:'وجبات خفيفة', en:'Fruit Jam',                       catEn:'Snacks',          cal:278, prot:0.4,  carb:68.9, fat:0.1},
+  {ar:'بسكويت سادة',           cat:'وجبات خفيفة', en:'Plain Biscuits',                  catEn:'Snacks',          cal:450, prot:6,    carb:66,   fat:19},
+  {ar:'شوكولاتة بالحليب',      cat:'وجبات خفيفة', en:'Milk Chocolate',                  catEn:'Snacks',          cal:535, prot:7.7,  carb:59.4, fat:29.7},
+  {ar:'كولا (مشروب غازي)',     cat:'مشروبات',     en:'Cola (Soft Drink)',               catEn:'Drinks',          cal:42,  prot:0,    carb:10.6, fat:0,    liq:1, liqBase:100},
+  {ar:'شاي بالحليب (200مل)',   cat:'مشروبات',     en:'Tea with Milk (200ml)',           catEn:'Drinks',          cal:10,  prot:0.5,  carb:1.5,  fat:0.5,  liq:1, liqBase:100},
 ];
 
 const FOOD_DB_CATS=[...new Set(FOOD_DB.map(f=>f.cat))];
@@ -1969,19 +1991,19 @@ const SUPP_DB=[
   {i:'🩸',g:'perf',ar:'سيترولين مالات',       en:'Citrulline Malate',       d:'5g',               t:'Pre-workout'},
   {i:'🏃',g:'perf',ar:'بيتا ألانين',          en:'Beta-Alanine',            d:'3g',               t:'Daily'},
   {i:'🔥',g:'perf',ar:'إل-كارنيتين',          en:'L-Carnitine',             d:'2g',               t:'Pre-workout'},
-  {i:'🫀',g:'perf',ar:'أرجينين',              en:'Arginine',                d:'3g',               t:'Pre-workout'},
+  {i:'💪',g:'perf',ar:'أرجينين',              en:'Arginine',                d:'3g',               t:'Pre-workout'},
   // 🩺 Health & Vitamins
   {i:'🩺',g:'health',ar:'ملتي فيتامين',       en:'Multivitamin',            d:'1 tablet',         t:'With breakfast'},
-  {i:'🐟',g:'health',ar:'أوميجا 3 (سمك)',     en:'Omega-3 Fish Oil',        d:'2 capsules',       t:'With meal'},
+  {i:'🐟',g:'health',ar:'أوميجا 3 (سمك)',     en:'Omega-3 Fish Oil',        d:'2 capsules',       t:'With lunch'},
   {i:'☀️',g:'health',ar:'فيتامين D3',         en:'Vitamin D3',              d:'5000 IU',          t:'Morning'},
   {i:'🍊',g:'health',ar:'فيتامين C',          en:'Vitamin C',               d:'1000mg',           t:'With breakfast'},
   {i:'🧲',g:'health',ar:'مغنيسيوم',           en:'Magnesium',               d:'400mg',            t:'Before bed'},
   {i:'🛡',g:'health',ar:'زنك',                en:'Zinc',                    d:'25mg',             t:'Before bed'},
   {i:'🦴',g:'health',ar:'كالسيوم',            en:'Calcium',                 d:'500mg',            t:'With dinner'},
   {i:'🩸',g:'health',ar:'حديد (فريوسول)',     en:'Iron (Ferrous Sulfate)',  d:'18mg',             t:'Morning'},
-  {i:'🔄',g:'health',ar:'بروبيوتيك',          en:'Probiotic',               d:'1 capsule',        t:'With breakfast'},
-  {i:'🧹',g:'health',ar:'ألياف (سيلليوم)',    en:'Fiber (Psyllium Husk)',   d:'5g',               t:'Before bed'},
-  {i:'🕸',g:'health',ar:'كولاجين',            en:'Collagen Peptides',       d:'10g',              t:'Morning'},
+  {i:'🦠',g:'health',ar:'بروبيوتيك',          en:'Probiotic',               d:'1 capsule',        t:'With breakfast'},
+  {i:'🌾',g:'health',ar:'ألياف (سيلليوم)',    en:'Fiber (Psyllium Husk)',   d:'5g',               t:'Before bed'},
+  {i:'🧵',g:'health',ar:'كولاجين',            en:'Collagen Peptides',       d:'10g',              t:'Morning'},
   {i:'❤️‍🔥',g:'health',ar:'كو Q10',          en:'Coenzyme Q10',            d:'100mg',            t:'With breakfast'},
   // 🌙 Recovery & Sleep
   {i:'😴',g:'recov',ar:'ميلاتونين',           en:'Melatonin',               d:'1-3mg',            t:'Before bed'},
@@ -1992,7 +2014,7 @@ const SUPP_DB=[
   // 🔥 Fat Loss & Metabolism
   {i:'☕',g:'fat',ar:'كافيين (قرص)',          en:'Caffeine Tablet',         d:'200mg',            t:'Morning / Pre-workout'},
   {i:'🍵',g:'fat',ar:'مستخلص الشاي الأخضر',   en:'Green Tea Extract',       d:'500mg',            t:'Morning'},
-  {i:'✂️',g:'fat',ar:'CLA',                  en:'CLA (Conjugated Linoleic Acid)', d:'3g',         t:'With meals'},
+  {i:'✂️',g:'fat',ar:'CLA',                  en:'CLA (Conjugated Linoleic Acid)', d:'3g',         t:'With lunch'},
   {i:'💧',g:'fat',ar:'خل التفاح',             en:'Apple Cider Vinegar',     d:'1 tbsp in water',  t:'With breakfast'},
   {i:'⚡',g:'fat',ar:'كروم (بيكولينات)',      en:'Chromium Picolinate',     d:'200mcg',           t:'With breakfast'},
 
@@ -2003,12 +2025,12 @@ const SUPP_DB=[
   {i:'💠',g:'perf',ar:'كرياتين HCL',          en:'Creatine HCL',            d:'2g',               t:'Post-workout'},
   {i:'🥩',g:'perf',ar:'بروتين لحم البقر',     en:'Beef Protein Isolate',    d:'30g (scoop)',      t:'Post-workout'},
   // 🩺 Health
-  {i:'🅱',g:'health',ar:'مجموعة فيتامين B',    en:'Vitamin B-Complex',       d:'1 tablet',         t:'With breakfast'},
-  {i:'💉',g:'health',ar:'فيتامين B12',        en:'Vitamin B12',             d:'1000mcg',          t:'Morning'},
+  {i:'💊',g:'health',ar:'مجموعة فيتامين B',    en:'Vitamin B-Complex',       d:'1 tablet',         t:'With breakfast'},
+  {i:'💊',g:'health',ar:'فيتامين B12',        en:'Vitamin B12',             d:'1000mcg',          t:'Morning'},
   {i:'🥜',g:'health',ar:'فيتامين E',          en:'Vitamin E',               d:'400 IU',           t:'With breakfast'},
   {i:'💊',g:'health',ar:'كالسيوم K2 + D3',  en:'K2 + D3 Complex',         d:'1 capsule',        t:'With breakfast'},
   {i:'🧂',g:'health',ar:'إلكترولايت (أملاح البوتاسيوم)', en:'Electrolytes',   d:'1 sachet',         t:'During workout'},
-  {i:'🫁',g:'health',ar:'إنزيمات هضمية',      en:'Digestive Enzymes',       d:'1 capsule',        t:'With meal'},
+  {i:'🫁',g:'health',ar:'إنزيمات هضمية',      en:'Digestive Enzymes',       d:'1 capsule',        t:'With lunch'},
   {i:'🌿',g:'health',ar:'سبيرولينا',          en:'Spirulina',               d:'5g',               t:'Morning'},
   {i:'🔬',g:'health',ar:'سيلينيوم',           en:'Selenium',                d:'100mcg',           t:'With breakfast'},
   // 🌙 Recovery
@@ -2019,7 +2041,7 @@ const SUPP_DB=[
   // 🔥 Fat Loss
   {i:'🟢',g:'fat',ar:'حبوب البن الأخضر',      en:'Green Coffee Bean Extract', d:'400mg',          t:'Morning'},
   {i:'🍚',g:'fat',ar:'قرفة سيلانية',          en:'Ceylon Cinnamon',         d:'1g',               t:'With breakfast'},
-  {i:'⛔',g:'fat',ar:'يوهمبين (صائم)',        en:'Yohimbine (fasted)',      d:'5mg',              t:'Fasted / 30 min pre-workout'},
+  {i:'⚠️',g:'fat',ar:'يوهمبين (صائم)',        en:'Yohimbine (fasted)',      d:'5mg',              t:'Fasted / 30 min pre-workout'},
   {i:'🌀',g:'fat',ar:'كافيين + إل ثيانين',    en:'Caffeine + L-Theanine',   d:'200mg / 100mg',    t:'Morning'},
 ];
 
@@ -2028,10 +2050,26 @@ window._suppCat = 'all';
 const SUPP_GROUPS = [
   {id:'all',    ic:'📦', ar:'الكل',            en:'All'},
   {id:'perf',   ic:'💪', ar:'أداء وتمرين',     en:'Performance'},
-  {id:'health', ic:'🩺', ar:'صحة وفيتامينات',  en:'Health & Vitamins'},
+  {id:'health', ic:'💊', ar:'صحة وفيتامينات',  en:'Health & Vitamins'},
   {id:'recov',  ic:'🌙', ar:'استشفاء ونوم',    en:'Recovery & Sleep'},
+  {id:'cog',    ic:'🧠', ar:'تركيز وإدراك',    en:'Focus & Brain'},
   {id:'fat',    ic:'🔥', ar:'حرق الدهون',      en:'Fat Loss'},
 ];
+
+// ─── Extended catalog (nutrition/js/supplement-db.js) ─────────
+// Merged once at load. Items already in SUPP_DB are skipped.
+(function mergeSupplementDb(){
+  const extra  = (typeof SUPPLEMENT_DB === 'undefined') ? [] : SUPPLEMENT_DB;
+  const seen   = new Set(SUPP_DB.map(s => s.en.toLowerCase().trim()));
+  const groups = new Set(SUPP_GROUPS.map(g => g.id));
+  extra.forEach(s => {
+    if (!s || !s.en) return;
+    const key = s.en.toLowerCase().trim();
+    if (seen.has(key)) return;
+    seen.add(key);
+    SUPP_DB.push({ i:s.i||'💊', g:groups.has(s.g)?s.g:'health', ar:s.ar||s.en, en:s.en, d:s.d||'1 serving', t:s.t||'Morning', n:s.n||'' });
+  });
+})();
 
 function suppRenderCatalog(){
   const isEN = (window._lang === 'en');
@@ -2044,7 +2082,7 @@ function suppRenderCatalog(){
   tabsEl.innerHTML = SUPP_GROUPS.map(gr => {
     const cnt = gr.id==='all' ? SUPP_DB.length : SUPP_DB.filter(s=>s.g===gr.id).length;
     const lbl = isEN ? gr.en : gr.ar;
-    return `<button class="supp-cat-tab ${window._suppCat===gr.id?'active':''}" onclick="suppSetCat('${gr.id}')">${gr.ic} ${lbl} <span style="color:#444;">(${cnt})</span></button>`;
+    return `<button class="supp-cat-tab ${window._suppCat===gr.id?'active':''}" onclick="suppSetCat('${gr.id}')">${gr.ic} ${lbl} <span style="opacity:.6;">(${cnt})</span></button>`;
   }).join('');
 
   // Cards
@@ -2065,12 +2103,13 @@ function suppRenderCatalog(){
 
   gridEl.innerHTML = list.map(s => {
     const name = isEN ? s.en : s.ar;
-    const dose = isEN ? s.d : s.d;
-    return `<div class="supp-card" onclick="suppAddFromCatalog(${s._i})" title="${name} — ${dose} • ${s.t}">
-      <span class="supp-card-ic">${s.i}</span>
+    const dose = s.d;
+    const tip = `${name} — ${dose} • ${s.t}${s.n ? ' • ' + s.n : ''}`;
+    return `<div class="supp-card" onclick="suppAddFromCatalog(${s._i})" title="${tip}">
+      <span class="supp-card-ic" aria-hidden="true">${s.i}</span>
       <span style="min-width:0;">
         <span class="supp-card-name">${name}</span><br/>
-        <span class="supp-card-meta">💊 ${dose} &nbsp;•&nbsp; ⏰ ${s.t}</span>
+        <span class="supp-card-meta">${dose} &nbsp;•&nbsp; ${s.t}</span>
       </span>
       <span class="supp-card-add">＋</span>
     </div>`;
@@ -2158,7 +2197,7 @@ function _suppGroupColor(name){
     x.en.toLowerCase() === q || x.ar === name ||
     x.en.toLowerCase().includes(q) && q.length > 3 ||
     q.includes(x.en.toLowerCase().split(' ')[0]) && q.length > 2);
-  return s ? ({perf:'#F5FF00', health:'#00CFFF', recov:'#4ade80', fat:'#FF8C42'})[s.g] || '#888'
+  return s ? ({perf:'#F5FF00', health:'#00CFFF', recov:'#4ade80', cog:'#C084FC', fat:'#FF8C42'})[s.g] || '#888'
            : '#888';
 }
 
@@ -2762,7 +2801,9 @@ function buildPreview(){
         const rows=[...rowsEl.querySelectorAll('.food-row')];
         const items=[];
         rows.forEach(row=>{
-          const food=row.querySelector('.food-search')?.value?.trim();
+          // Food name must follow the UI language (Arabic name in AR, English in EN)
+          const foodInput=row.querySelector('.food-search')?.value?.trim()||'';
+          const food=isENlang ? (row.dataset.foodNameEn||foodInput) : (row.dataset.foodName||foodInput);
           if(!food)return;
           const unit=row.dataset.foodUnit||'';
           const unitEn=row.dataset.foodUnitEn||unit;
@@ -2892,7 +2933,7 @@ function buildPreview(){
     suppsHtml=`
       <div style="background:var(--card);border:1px solid var(--border2);margin-bottom:16px;overflow:hidden;">
         <div style="background:var(--card2);padding:10px 16px;border-bottom:1px solid var(--border2);">
-          <span style="font-family:'Bebas Neue',sans-serif;font-size:16px;letter-spacing:2px;color:#00CFFF;">💊 المكملات الغذائية</span>
+          <span style="font-family:'Bebas Neue',sans-serif;font-size:16px;letter-spacing:2px;color:#00CFFF;">${isENlang?'💊 Supplements':'💊 المكملات الغذائية'}</span>
         </div>
         <div style="padding:14px 16px;">
           <table style="width:100%;border-collapse:collapse;">
@@ -2910,8 +2951,8 @@ function buildPreview(){
   // ── Coach Notes ──────────────────────────────────────────
   const notesHtml=notes?`
     <div style="background:var(--card);border:1px solid var(--border2);margin-bottom:16px;padding:14px 16px;">
-      <div style="font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:11px;letter-spacing:3px;color:var(--y);text-transform:uppercase;margin-bottom:8px;">📝 ملاحظات المدرب</div>
-      <div style="font-size:13px;color:var(--muted);line-height:1.7;direction:rtl;white-space:pre-wrap;">${notes}</div>
+      <div style="font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:11px;letter-spacing:3px;color:var(--y);text-transform:uppercase;margin-bottom:8px;">📝 ${isENlang?'Coach Notes':'ملاحظات المدرب'}</div>
+      <div style="font-size:13px;color:var(--muted);line-height:1.7;direction:${isENlang?'ltr':'rtl'};white-space:pre-wrap;">${notes}</div>
     </div>`:'';
 
   previewEl.innerHTML=`

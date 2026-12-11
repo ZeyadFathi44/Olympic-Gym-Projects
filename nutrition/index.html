@@ -66,7 +66,7 @@
   <button class="btn btn-outline btn-sm" onclick="resetPlan()" style="color:#f87171;border-color:rgba(248,113,113,0.2);" title="Clear current plan and start fresh">🔄 Reset</button>
   <button class="btn btn-outline btn-sm" onclick="triggerDocxImport()" style="color:#FF8C42;border-color:rgba(255,140,66,0.35);">📂 Import .docx</button>
   <input type="file" id="docx-file-input" accept=".docx,application/vnd.openxmlformats-officedocument.wordprocessingml.document" style="display:none" onchange="handleDocxImport(this)"/>
-  <button class="btn btn-yellow btn-sm" onclick="openThemeModal()">⬇ Export .docx</button>
+  <button class="btn btn-yellow btn-sm" onclick="openThemeModal()">⬇️ Export .docx</button>
   <button class="btn btn-outline btn-sm" onclick="exportPDF(this)" style="color:#f87171;border-color:rgba(248,113,113,0.35);">📄 PDF</button>
 </div>
 
@@ -887,7 +887,7 @@
         <input id="supp-search" class="form-input" placeholder="🔍  Search supplements by name..." oninput="suppRenderCatalog()" style="margin-bottom:12px;"/>
         <div id="supp-cat-tabs" style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px;"></div>
         <div id="supp-grid" class="supp-grid"></div>
-        <div id="supp-catalog-empty" style="display:none;text-align:center;padding:24px;color:#333;font-size:13px;">No supplements match your search.</div>
+        <div id="supp-catalog-empty" style="display:none;text-align:center;padding:24px;color:var(--muted);font-size:13px;">No supplements match your search.</div>
       </div>
       <div class="card" id="supp-timeline-card">
         <div class="card-title" style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;">
@@ -901,7 +901,7 @@
           <svg id="supp-clock" class="supp-clock" viewBox="0 0 240 240" role="img" aria-label="24 hour supplement clock"></svg>
           <div id="supp-tl-legend" class="supp-tl-legend"></div>
         </div>
-        <div id="supp-tl-empty" style="text-align:center;padding:18px;color:#333;font-size:12px;">No supplements in the stack yet — add some from the catalog or the stack editor below.</div>
+        <div id="supp-tl-empty" style="text-align:center;padding:18px;color:var(--muted);font-size:12px;">No supplements in the stack yet — add some from the catalog or the stack editor below.</div>
         <div id="supp-tl-list" class="supp-tl-list"></div>
       </div>
       <div class="card">
@@ -955,7 +955,7 @@
           <span class="preview-title">Preview</span>
           <div style="display:flex;gap:8px;">
             <button class="btn btn-outline btn-sm" onclick="exportPDF(this)" style="color:#f87171;border-color:rgba(248,113,113,0.35);">📄 PDF</button>
-            <button class="btn btn-yellow btn-sm" onclick="openThemeModal()">⬇ Export .docx</button>
+            <button class="btn btn-yellow btn-sm" onclick="openThemeModal()">⬇️ Export .docx</button>
           </div>
         </div>
         <div class="preview-body" id="preview-body"></div>
@@ -1096,6 +1096,7 @@
 
 <script src="../vendor/docx.iife.js"></script>
 
+<script src="js/supplement-db.js"></script>
 <script src="js/app.js"></script>
 
 <!-- ═══════════════════════════════════════════════════════════════ -->
