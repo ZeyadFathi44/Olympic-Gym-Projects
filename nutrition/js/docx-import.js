@@ -868,8 +868,23 @@ function ibSetProgress(pct, text) {
   document.getElementById('ib-scan-status-text').textContent = text;
 }
 
-// ── Tesseract OCR scan — 100% offline, no API key ──────────
+// ── Tesseract OCR scan — engine + model fetched on first use ──────────
 let _tesseractWorker = null;
+let _tesseractLoading = null;
+const TESSERACT_URL = 'https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js';
+
+function ibLoadTesseract() {
+  if (typeof Tesseract !== 'undefined') return Promise.resolve();
+  if (_tesseractLoading) return _tesseractLoading;
+  _tesseractLoading = new Promise(function (resolve, reject) {
+    const s = document.createElement('script');
+    s.src = TESSERACT_URL;
+    s.onload = function () { resolve(); };
+    s.onerror = function () { _tesseractLoading = null; reject(new Error('offline')); };
+    document.head.appendChild(s);
+  });
+  return _tesseractLoading;
+}
 
 async function ibGetWorker() {
   if (_tesseractWorker) return _tesseractWorker;
@@ -1104,6 +1119,14 @@ function adaptiveThreshold(gray, W, H, window, k) {
 
 async function ibScanPhoto() {
   if (!_ibPhotoBase64) { toast('Please upload a photo first', 'error'); return; }
+  if (typeof Tesseract === 'undefined') {
+    try {
+      await ibLoadTesseract();
+    } catch (e) {
+      toast('Photo scan needs an internet connection to load the OCR engine once.', 'error');
+      return;
+    }
+  }
 
   document.getElementById('ib-scan-btn').disabled = true;
   document.getElementById('ib-scan-chips').style.display = 'none';

@@ -5154,12 +5154,13 @@ async function exportPDF(btn) {
     // Give the browser a frame to commit layout before capture (iOS-critical)
     await new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r)));
 
-    const [jsPDFModule, html2canvasModule] = await Promise.all([
-      import('https://cdn.jsdelivr.net/npm/jspdf@2.5.1/+esm'),
-      import('https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/+esm')
-    ]);
+    const jsPDFModule = window.jspdf;
+    const html2canvas = window.html2canvas;
+    if (!jsPDFModule || !html2canvas) {
+      toast('PDF export is unavailable — reload the page and try again.', 'error');
+      return;
+    }
     const { jsPDF } = jsPDFModule;
-    const html2canvas = html2canvasModule.default;
 
     // iOS Safari caps canvas at ~4096×4096px (or 16.7M total pixels).
     // Use scale 1 on iOS for tall plans; use 2 on desktop for sharper output.

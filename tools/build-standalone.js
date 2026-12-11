@@ -4,10 +4,10 @@
  *   node tools/build-standalone.js [outfile]
  *
  * Everything local (CSS, JS, vendor libraries, images, fonts) is inlined.
- * The two apps are embedded as escaped HTML strings and loaded through
- * iframe.srcdoc, which works from file:// with no server. Remote CDN
- * libraries (chart.js, mammoth, tesseract) stay as absolute https URLs;
- * the apps boot without them and only use them for optional imports.
+ * The two apps are embedded as escaped HTML strings and written into an
+ * about:blank iframe (same-origin on file://), which works with no server.
+ * Chart.js and Mammoth are inlined from vendor/; only the Tesseract OCR engine
+ * is fetched on demand, because its model data is too large to embed.
  */
 'use strict';
 
