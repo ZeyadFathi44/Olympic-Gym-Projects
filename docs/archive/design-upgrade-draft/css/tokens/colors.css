@@ -1,0 +1,120 @@
+/* ============================================================
+   SEMANTIC COLOR TOKENS — Olympic Gym Design System
+   ============================================================ */
+/* Brand */
+:root {
+  --color-brand: #F5FF00;           /* Olympic Gold */
+  --color-brand-dim: #C8D100;       /* Dimmed gold */
+  --color-brand-on: #080808;        /* On-brand text (black) */
+  
+  /* Semantic Actions */
+  --color-primary: var(--color-brand);
+  --color-primary-on: var(--color-brand-on);
+  --color-primary-hover: #fff;
+  --color-primary-active: #e6e600;
+  
+  --color-secondary: #00CFFF;       /* Cyan */
+  --color-secondary-on: #080808;
+  --color-secondary-hover: #33dfff;
+  --color-secondary-active: #00b3e6;
+  
+  --color-tertiary: #FF8C42;        /* Orange */
+  --color-tertiary-on: #080808;
+  --color-tertiary-hover: #ff9f66;
+  --color-tertiary-active: #e67300;
+  
+  /* Status */
+  --color-success: #4ade80;         /* Green */
+  --color-success-on: #080808;
+  --color-success-hover: #6ae699;
+  --color-success-active: #22c55e;
+  
+  --color-warning: #FFB800;         /* Amber */
+  --color-warning-on: #080808;
+  --color-warning-hover: #ffcc33;
+  --color-warning-active: #e6a500;
+  
+  --color-error: #f87171;           /* Red */
+  --color-error-on: #080808;
+  --color-error-hover: #fca5a5;
+  --color-error-active: #ef4444;
+  
+  /* Surfaces (Dark Mode First) */
+  --color-bg: #080808;              /* Base background */
+  --color-bg-elevated: #0f0f0f;     /* Elevated background */
+  --color-surface: #141414;         /* Card surface */
+  --color-surface-elevated: #1a1a1a; /* Elevated card */
+  --color-surface-hover: rgba(245,255,0,0.04);
+  --color-surface-active: rgba(245,255,0,0.08);
+  --color-surface-pressed: rgba(245,255,0,0.12);
+  
+  /* Text */
+  --color-text-primary: #d0d0d0;    /* Primary body text */
+  --color-text-secondary: #888;     /* Secondary/muted */
+  --color-text-muted: #555;         /* Disabled/placeholder */
+  --color-text-inverse: #080808;    /* On dark surfaces */
+  --color-text-on-brand: #080808;   /* On brand color */
+  
+  /* Borders */
+  --color-border: rgba(245,255,0,0.15);
+  --color-border-subtle: rgba(245,255,0,0.08);
+  --color-border-focus: rgba(245,255,0,0.45);
+  --color-border-error: rgba(248,113,113,0.35);
+  --color-border-success: rgba(74,222,128,0.3);
+  --color-border-warning: rgba(255,184,0,0.3);
+  
+  /* Glass Morphism */
+  --glass-bg: rgba(20, 20, 20, 0.6);
+  --glass-border: rgba(255, 255, 255, 0.08);
+  --glass-blur: blur(22px) saturate(1.4);
+  --glass-shadow: 0 12px 34px rgba(0,0,0,0.38), inset 0 1px 0 rgba(255,255,255,0.06);
+  
+  /* Focus Ring */
+  --focus-ring: 2px solid var(--color-brand);
+  --focus-ring-offset: 2px;
+  --focus-ring-error: 2px solid var(--color-error);
+  
+  /* Legacy Aliases (for gradual migration) */
+  --y: var(--color-brand);
+  --y2: var(--color-brand-dim);
+  --blue: var(--color-secondary);
+  --green: var(--color-success);
+  --orange: var(--color-tertiary);
+  --red: var(--color-error);
+  --opt1: var(--color-brand);
+  --opt2: var(--color-secondary);
+  --opt3: var(--color-tertiary);
+  --black: var(--color-bg);
+  --dark: var(--color-bg-elevated);
+  --card: var(--color-surface);
+  --card2: var(--color-surface-elevated);
+  --text: var(--color-text-primary);
+  --muted: var(--color-text-muted);
+  --muted2: var(--color-text-secondary);
+  --border: var(--color-border);
+  --border2: var(--color-border-subtle);
+  --b2: var(--color-border-subtle);
+  --c1: var(--color-surface);
+  --c2: var(--color-surface-elevated);
+  --bk: var(--color-bg);
+  --dk: var(--color-bg-elevated);
+}
+
+/* High Contrast Mode Support */
+@media (prefers-contrast: high) {
+  :root {
+    --color-border: var(--color-brand);
+    --color-border-subtle: rgba(245,255,0,0.3);
+    --color-text-secondary: #aaa;
+    --color-text-muted: #888;
+  }
+}
+
+/* Reduced Motion */
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --duration-fast: 0ms;
+    --duration-normal: 0ms;
+    --duration-slow: 0ms;
+  }
+}

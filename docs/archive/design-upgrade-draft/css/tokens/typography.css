@@ -1,0 +1,80 @@
+/* ============================================================
+   TYPOGRAPHY TOKENS — Olympic Gym
+   ============================================================ */
+:root {
+  /* Font Families */
+  --font-display: 'Bebas Neue', 'Impact', 'Arial Black', sans-serif;
+  --font-heading: 'Barlow Condensed', 'Arial Narrow', sans-serif;
+  --font-body: 'Barlow', system-ui, -apple-system, sans-serif;
+  --font-mono: 'JetBrains Mono', 'Fira Mono', monospace;
+  --font-ui: var(--font-heading);  /* Buttons, labels, tabs */
+  
+  /* Font Weights */
+  --weight-light: 300;
+  --weight-regular: 400;
+  --weight-medium: 500;
+  --weight-semibold: 600;
+  --weight-bold: 700;
+  --weight-extrabold: 800;
+  --weight-black: 900;
+  
+  /* Font Sizes (Fluid/Clamp where appropriate) */
+  --text-xs: 10px;      /* Labels, captions */
+  --text-sm: 11px;      /* Small UI text */
+  --text-base: 13px;    /* Body small */
+  --text-md: 14px;      /* Body default */
+  --text-lg: 15px;      /* Body large */
+  --text-xl: 16px;      /* Large body */
+  --text-2xl: 18px;     /* Small heading */
+  --text-3xl: 20px;     /* Medium heading */
+  --text-4xl: 24px;     /* Large heading */
+  --text-5xl: 28px;     /* Section title */
+  --text-6xl: 32px;     /* Page title */
+  --text-7xl: 36px;     /* Hero title */
+  --text-8xl: clamp(28px, 5vw, 48px); /* Display */
+  
+  /* Display Sizes (Bebas Neue) */
+  --display-sm: clamp(24px, 4vw, 32px);
+  --display-md: clamp(32px, 5vw, 44px);
+  --display-lg: clamp(40px, 6vw, 56px);
+  --display-xl: clamp(48px, 7vw, 72px);
+  
+  /* Line Heights */
+  --leading-none: 1;
+  --leading-tight: 1.1;
+  --leading-snug: 1.25;
+  --leading-normal: 1.5;
+  --leading-relaxed: 1.625;
+  --leading-loose: 2;
+  
+  /* Letter Spacing */
+  --tracking-tight: -0.02em;
+  --tracking-normal: 0;
+  --tracking-wide: 0.02em;
+  --tracking-wider: 0.04em;
+  --tracking-widest: 0.1em;
+  --tracking-ui: 0.08em;  /* For uppercase UI text */
+  
+  /* Semantic Type Styles */
+  --style-display: var(--font-display) var(--display-md) / var(--leading-tight);
+  --style-h1: var(--font-display) var(--text-6xl) / var(--leading-tight);
+  --style-h2: var(--font-display) var(--text-5xl) / var(--leading-tight);
+  --style-h3: var(--font-heading) var(--weight-bold) var(--text-4xl) / var(--leading-snug);
+  --style-h4: var(--font-heading) var(--weight-semibold) var(--text-3xl) / var(--leading-snug);
+  --style-body-lg: var(--font-body) var(--weight-regular) var(--text-lg) / var(--leading-normal);
+  --style-body: var(--font-body) var(--weight-regular) var(--text-md) / var(--leading-normal);
+  --style-body-sm: var(--font-body) var(--weight-regular) var(--text-sm) / var(--leading-normal);
+  --style-label: var(--font-ui) var(--weight-semibold) var(--text-xs) / var(--leading-none);
+  --style-button: var(--font-ui) var(--weight-bold) var(--text-sm) / var(--leading-none);
+  --style-caption: var(--font-body) var(--weight-regular) var(--text-xs) / var(--leading-normal);
+  --style-overline: var(--font-ui) var(--weight-bold) var(--text-xs) / var(--leading-none);
+  
+  /* Responsive Adjustments */
+  @media (max-width: 640px) {
+    :root {
+      --text-5xl: 22px;
+      --text-6xl: 26px;
+      --display-md: clamp(28px, 6vw, 36px);
+    }
+  }
+}

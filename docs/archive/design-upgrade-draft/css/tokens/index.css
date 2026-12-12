@@ -1,0 +1,256 @@
+/* ============================================================
+   OLYMPIC GYM DESIGN TOKENS — Main Entry Point
+   Import this file to get all design tokens
+   ============================================================ */
+@import './colors.css';
+@import './spacing.css';
+@import './typography.css';
+@import './shadows.css';
+@import './radius.css';
+@import './motion.css';
+
+/* ============================================================
+   GLASS MORPHISM UTILITY CLASSES
+   ============================================================ */
+.glass {
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-glass);
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
+  box-shadow: var(--glass-shadow);
+}
+
+.glass-sm {
+  border-radius: var(--radius-glass-sm);
+}
+
+.glass-lg {
+  border-radius: var(--radius-glass-lg);
+}
+
+.glass-hover:hover {
+  background: var(--color-surface-hover);
+  border-color: var(--color-border);
+}
+
+.glass-active:active {
+  background: var(--color-surface-active);
+  transform: scale(0.99);
+}
+
+/* ============================================================
+   FOCUS VISIBLE UTILITY
+   ============================================================ */
+.focus-ring:focus-visible {
+  outline: var(--focus-ring);
+  outline-offset: var(--focus-ring-offset);
+}
+
+.focus-ring-error:focus-visible {
+  outline: var(--focus-ring-error);
+  outline-offset: var(--focus-ring-offset);
+}
+
+.focus-ring-inset:focus-visible {
+  outline: var(--focus-ring);
+  outline-offset: calc(var(--focus-ring-offset) * -1);
+}
+
+/* Remove focus for mouse users */
+:focus:not(:focus-visible) {
+  outline: none;
+}
+
+/* ============================================================
+   ACTIVE/PRESSED STATE UTILITY
+   ============================================================ */
+.press-scale:active {
+  transform: scale(0.97);
+}
+
+.press-scale-lg:active {
+  transform: scale(0.98);
+}
+
+.press-scale-sm:active {
+  transform: scale(0.99);
+}
+
+/* Card press */
+.card-press:active {
+  transform: scale(0.99);
+  box-shadow: var(--shadow-2);
+}
+
+/* ============================================================
+   SKELETON LOADER
+   ============================================================ */
+.skeleton {
+  background: linear-gradient(
+    90deg,
+    var(--color-surface) 25%,
+    var(--color-surface-elevated) 50%,
+    var(--color-surface) 75%
+  );
+  background-size: 200% 100%;
+  animation: skeleton-shimmer var(--duration-very-slow) var(--ease-linear) infinite;
+  border-radius: var(--radius-md);
+}
+
+@keyframes skeleton-shimmer {
+  0% { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
+}
+
+.skeleton-text {
+  height: 1em;
+  border-radius: var(--radius-xs);
+}
+
+.skeleton-avatar {
+  border-radius: var(--radius-avatar);
+}
+
+.skeleton-button {
+  height: 40px;
+  border-radius: var(--radius-button);
+}
+
+.skeleton-card {
+  border-radius: var(--radius-card);
+}
+
+/* ============================================================
+   SKIP LINK (Accessibility)
+   ============================================================ */
+.skip-link {
+  position: absolute;
+  top: -100%;
+  left: var(--space-4);
+  background: var(--color-brand);
+  color: var(--color-brand-on);
+  padding: var(--space-3) var(--space-4);
+  border-radius: var(--radius-md);
+  font: var(--style-button);
+  z-index: 10000;
+  text-decoration: none;
+  transition: top var(--transition-fast);
+}
+
+.skip-link:focus {
+  top: var(--space-4);
+}
+
+/* ============================================================
+   VISUALLY HIDDEN (Screen Reader Only)
+   ============================================================ */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* ============================================================
+   CONTAINER UTILITIES
+   ============================================================ */
+.container {
+  width: 100%;
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 0 var(--page-padding-mobile);
+}
+
+@media (min-width: 768px) {
+  .container {
+    padding: 0 var(--page-padding-tablet);
+  }
+}
+
+@media (min-width: 1024px) {
+  .container {
+    padding: 0 var(--page-padding-desktop);
+  }
+}
+
+/* ============================================================
+   TEXT UTILITIES
+   ============================================================ */
+.text-balance {
+  text-wrap: balance;
+}
+
+.text-pretty {
+  text-wrap: pretty;
+}
+
+.truncate {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.truncate-2 {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.truncate-3 {
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+/* ============================================================
+   TOUCH TARGET UTILITY
+   ============================================================ */
+.touch-target {
+  min-height: 44px;
+  min-width: 44px;
+}
+
+@media (pointer: coarse) {
+  .touch-target {
+    min-height: 48px;
+    min-width: 48px;
+  }
+}
+
+/* Expand hit area for icon buttons */
+.icon-btn {
+  position: relative;
+}
+
+.icon-btn::before {
+  content: '';
+  position: absolute;
+  inset: -8px;
+  border-radius: inherit;
+}
+
+/* ============================================================
+   Z-INDEX SCALE
+   ============================================================ */
+:root {
+  --z-base: 0;
+  --z-dropdown: 100;
+  --z-sticky: 200;
+  --z-fixed: 300;
+  --z-modal-backdrop: 400;
+  --z-modal: 500;
+  --z-popover: 600;
+  --z-tooltip: 700;
+  --z-toast: 800;
+  --z-fab: 900;
+  --z-loading: 1000;
+  --z-max: 9999;
+}
