@@ -494,17 +494,24 @@ document.addEventListener('change', function(){ scheduleSave(); }, true);
 window.addEventListener('beforeunload', function(){ try { saveState(true); } catch(e){} });
 
 /* Backup card on the Athlete page */
+function v2Ico(paths, sz){
+  sz = sz || 15;
+  return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" ' +
+    'stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" ' +
+    'style="width:' + sz + 'px;height:' + sz + 'px;display:inline-block;vertical-align:-2px;margin-right:6px">' +
+    paths + '</svg>';
+}
 var clientPage = document.getElementById('page-client');
 if (clientPage) {
   clientPage.insertAdjacentHTML('beforeend',
     '<div class="card">' +
-      '<div class="ct">\uD83D\uDCBE Save &amp; Backup</div>' +
+      '<div class="ct">' + v2Ico('<path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/>') + 'Save &amp; Backup</div>' +
       '<div style="font-size:11px;color:var(--muted);margin-bottom:12px;line-height:1.6">' +
         '<span style="color:var(--y);font-weight:700">\u2713 AUTO-SAVE V2:</span> This program is now saved automatically in your browser as you type \u2014 closing or refreshing the page will not lose your work anymore. Use the buttons below for extra backups or to move the program between devices.</div>' +
       '<div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center">' +
-        '<button class="btn btn-y btn-sm" onclick="v2ExportJSON()">\u2B07 Backup JSON</button>' +
-        '<button class="btn btn-o btn-sm" onclick="document.getElementById(\'v2-import-file\').click()">\uD83D\uDCE5 Import Backup</button>' +
-        '<button class="btn btn-red btn-sm" onclick="v2ResetAll()">\u26D4 Reset All</button>' +
+        '<button class="btn btn-y btn-sm" onclick="v2ExportJSON()">' + v2Ico('<path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/>') + 'Backup JSON</button>' +
+        '<button class="btn btn-o btn-sm" onclick="document.getElementById(\'v2-import-file\').click()">' + v2Ico('<path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/>') + 'Import Backup</button>' +
+        '<button class="btn btn-red btn-sm" onclick="v2ResetAll()">' + v2Ico('<circle cx="12" cy="12" r="10"/><line x1="4.9" y1="4.9" x2="19.1" y2="19.1"/>') + 'Reset All</button>' +
         '<span id="save-indicator" style="font-size:10px;color:var(--green);letter-spacing:1px;font-weight:700;opacity:.45;transition:opacity .3s"></span>' +
       '</div>' +
       '<input type="file" id="v2-import-file" accept=".json,application/json" style="display:none" onchange="v2ImportJSON(this)">' +

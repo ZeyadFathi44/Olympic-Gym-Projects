@@ -10,6 +10,24 @@
 @import './motion.css';
 
 /* ============================================================
+   SIDEBAR LABEL — the shell wraps each nav label in .nl so the
+   icon rail can fade it out smoothly instead of cutting it.
+   ============================================================ */
+.nl {
+  display: inline-block;
+  overflow: hidden;
+  white-space: nowrap;
+  vertical-align: middle;
+  max-width: 220px;
+  opacity: 1;
+  transform: translateX(0);
+  transition:
+    max-width 300ms var(--ease-in-out),
+    opacity 160ms var(--ease-out),
+    transform 300ms var(--ease-in-out);
+}
+
+/* ============================================================
    GLASS MORPHISM UTILITY CLASSES
    ============================================================ */
 .glass {

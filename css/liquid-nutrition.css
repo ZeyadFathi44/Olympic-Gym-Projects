@@ -46,7 +46,31 @@
   #clai-fab{bottom:calc(76px + env(safe-area-inset-bottom,0px)) !important;}
 }
 
+/* Chat bubble: line icon instead of an emoji */
+#clai-fab svg{width:22px;height:22px;display:block;}
+#clai-head .clai-avatar svg{width:22px;height:22px;}
+.clai-mini-avatar svg{width:15px;height:15px;}
+#clai-close svg{width:16px;height:16px;display:block;}
+#clai-send svg{width:17px;height:17px;}
+#clai-head .clai-status svg{width:12px;height:12px;}
+#clai-panel.open{animation:ogPopIn var(--duration-slow) var(--ease-spring) both;}
+
+/* ── One smooth motion language ──────────────────────────────────
+   Every control answers in the same time, so the page feels calm. */
+a,.btn,.nav-item,.bi,.quick-chip,.tab,.card,.meal-block,.form-input,
+.supp-card,.food-item,.roster-card,.preview-topbar,.icon-btn,
+.grocery-opt-chip,.macro-chip,#clai-fab{
+  transition-property:background-color,border-color,color,box-shadow,transform,opacity,filter;
+  transition-duration:var(--duration-normal);
+  transition-timing-function:var(--ease-out);
+}
+.btn:active,.quick-chip:active,.tab:active,.hamburger:active,.icon-btn:active{transform:scale(0.97);}
+.card:hover,.supp-card:hover,.roster-card:hover{transform:translateY(-1px);}
+
+/* Panels and sheets arrive with the same soft pop */
+.grocery-empty,.tpl-empty,.pv-empty{animation:ogFadeIn var(--duration-slow) var(--ease-out) both;}
+
 /* Reduced Motion */
 @media (prefers-reduced-motion: reduce){
-  .og-bnav .bi,#clai-fab{transition-duration:0ms !important;}
+  .og-bnav .bi,#clai-fab,.btn,.card,.page.active{transition-duration:0ms !important;animation-duration:0ms !important;}
 }

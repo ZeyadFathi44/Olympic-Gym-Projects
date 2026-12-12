@@ -107,7 +107,7 @@ body{
 .app{display:block;min-height:calc(100vh - 52px);}
 .main{padding:16px 14px 20px;}
 .page{display:none;}
-.page.active{display:block;animation:fadeIn .2s ease;}
+.page.active{display:block;animation:ogPageIn var(--duration-slow) var(--ease-decelerate) both;}
 .sec-title{font-family:var(--font-display);font-size:24px;color:var(--color-brand);letter-spacing:2px;margin-bottom:2px;}
 .sec-sub{font:var(--style-overline);color:var(--color-text-muted);margin-bottom:16px;}
 .divider{height:1px;background:linear-gradient(to right,var(--color-brand),transparent);margin-bottom:18px;opacity:.3;}

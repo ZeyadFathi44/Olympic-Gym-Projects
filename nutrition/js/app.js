@@ -5152,8 +5152,8 @@ async function exportPDF(btn) {
   // iOS Safari clears `event` across awaits, so falling back to `event?.target`
   // silently loses the button ref and breaks the finally{} UI restore.
   btn = btn || (typeof event !== 'undefined' ? event.target : null);
-  const originalText = btn ? btn.textContent : null;
-  if (btn) { btn.textContent = '⏳ PDF...'; btn.disabled = true; }
+  const originalHTML = btn ? btn.innerHTML : null;   /* keep the line icon, not only the text */
+  if (btn) { btn.textContent = 'Working...'; btn.disabled = true; }
 
   try {
     // Make sure Preview is built and visible (html2canvas can't render hidden elements well)
@@ -5256,7 +5256,7 @@ async function exportPDF(btn) {
     toast('PDF failed: ' + (err.message || 'unknown').slice(0,60), 'error');
   } finally {
     if (btn) {
-      btn.textContent = originalText || '📄 PDF';
+      btn.innerHTML = originalHTML || 'PDF';
       btn.disabled = false;
     }
   }

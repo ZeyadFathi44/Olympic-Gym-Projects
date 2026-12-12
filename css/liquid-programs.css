@@ -91,10 +91,12 @@ body::before{
 /* Hamburger Button */
 .og-burger{
   display:inline-flex;align-items:center;justify-content:center;
+  width:34px;height:34px;flex-shrink:0;
   background:transparent;border:1px solid var(--color-border);
-  color:var(--color-brand);padding:7px 12px;font-size:17px;
+  color:var(--color-brand);padding:0;
   cursor:pointer;line-height:1;border-radius:var(--radius-button);margin-right:2px;
 }
+.og-burger svg{display:block;}
 .og-burger:hover{background:rgba(245,255,0,.08);}
 .og-sb-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.65);z-index:299;}
 .og-sb-overlay.show{display:block;}
@@ -124,17 +126,30 @@ body::before{
   body.sb-open .sidebar{left:0 !important;box-shadow:8px 0 32px rgba(0,0,0,.8) !important;}
 }
 
+/* Sidebar motion + collapsed icon rail (desktop) */
 @media(min-width:1020px){
-  body.sb-collapsed .sidebar{display:none !important;}
-  body.sb-collapsed .app{grid-template-columns:1fr !important;}
+  /* the rail slides, it never jumps — width must be a number, not auto,
+     or the transition cannot run */
+  .app{transition:grid-template-columns var(--duration-slow-plus) var(--ease-in-out);}
+  .sidebar{width:210px;transition:width var(--duration-slow-plus) var(--ease-in-out),padding var(--duration-slow-plus) var(--ease-in-out);}
+  .ni{transition:padding var(--duration-slow-plus) var(--ease-in-out),gap var(--duration-slow-plus) var(--ease-in-out),color var(--transition-fast),background-color var(--transition-fast),border-color var(--transition-fast);}
+  .ns{transition:height var(--duration-slow-plus) var(--ease-in-out),margin var(--duration-slow-plus) var(--ease-in-out),padding var(--duration-slow-plus) var(--ease-in-out),background-color var(--duration-normal) var(--ease-out);}
+
+  body.sb-collapsed .app{grid-template-columns:70px 1fr !important;}
+  body.sb-collapsed .sidebar{width:70px !important;overflow-x:hidden !important;}
+  body.sb-collapsed .ni{justify-content:center;padding-left:0;padding-right:0;gap:0;}
+  body.sb-collapsed .ni .ic{width:20px;}
+  body.sb-collapsed .ni .nl{max-width:0;opacity:0;transform:translateX(-6px);}
+  body.sb-collapsed .ns{height:1px;margin:14px 12px;padding:0;background:rgba(255,255,255,.08);overflow:hidden;}
+  body.sb-collapsed .ns .nl{opacity:0;}
+  body.sb-collapsed .og-exp{display:none !important;}
   body.sb-collapsed .main{min-width:0 !important;width:100% !important;}
 }
 
 /* App Switcher + Export Submenu (Sidebar Items) */
 .ni.og-switch{margin-top:6px;}
-.ni.og-switch .ic{filter:grayscale(1) brightness(1.5);}
 .ni.og-switch.active{color:var(--color-brand);border-left-color:var(--color-brand);background:rgba(245,255,0,.08);}
-.ni.og-switch.active .ic{filter:none;}
+.ni.og-switch .ic{display:inline-flex;align-items:center;justify-content:center;}
 .og-exp{display:none;padding:2px 0 6px 44px;flex-direction:column;gap:2px;}
 .og-exp.show{display:flex;}
 .og-exp-opt{
@@ -146,7 +161,24 @@ body::before{
 .og-exp-opt:hover{color:var(--color-brand);background:rgba(245,255,0,.07);}
 .og-exp-opt .oi{font-size:13px;width:18px;text-align:center;}
 
+/* ── One smooth motion language ──────────────────────────────────
+   Every control answers in the same time, so the page feels calm. */
+a,.btn,.ni,.nav-item,.bi,.og-exp-opt,.og-burger,.hamburger,.card,.ct,.fi,.fi-ex,
+.quick-chip,.tab,.supp-card,.food-row,.meal-block,.modal-box,.gif-box,.exdb-box,
+.tpl-card,.roster-card,.dl-box,.exdb-close,.dl-x{
+  transition-property:background-color,border-color,color,box-shadow,transform,opacity,filter;
+  transition-duration:var(--duration-normal);
+  transition-timing-function:var(--ease-out);
+}
+.btn:active,.quick-chip:active,.tab:active,.og-burger:active,.hamburger:active{transform:scale(0.97);}
+.card:hover,.supp-card:hover,.tpl-card:hover,.roster-card:hover{transform:translateY(-1px);}
+
+/* Panels and sheets arrive with the same soft pop */
+.modal-box,.gif-box,.exdb-box,.dl-box{
+  animation:ogPopIn var(--duration-slow) var(--ease-spring) both;
+}
+
 /* Reduced Motion */
 @media (prefers-reduced-motion: reduce){
-  .ni,.og-burger,.og-exp-opt{transition-duration:0ms !important;}
+  .ni,.og-burger,.og-exp-opt,.btn,.card,.page.active{transition-duration:0ms !important;animation-duration:0ms !important;}
 }

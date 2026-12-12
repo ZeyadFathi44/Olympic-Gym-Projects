@@ -2210,7 +2210,9 @@ function claiAddMsg(role, text) {
 
   const avatar = document.createElement('div');
   avatar.className = 'clai-mini-avatar';
-  avatar.textContent = role === 'bot' ? '🏋️' : '👤';
+  avatar.innerHTML = role === 'bot'
+    ? '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="8" width="18" height="12" rx="3"/><circle cx="9" cy="14" r="1"/><circle cx="15" cy="14" r="1"/><path d="M12 8V4"/><circle cx="12" cy="3" r="1"/></svg>'
+    : '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>';
 
   const bubble = document.createElement('div');
   bubble.className = 'clai-bubble';

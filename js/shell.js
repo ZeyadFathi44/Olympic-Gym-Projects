@@ -146,10 +146,16 @@ function ogInjectIntoFrame(frameEl, which){
     wrap.id = 'og-switch-wrap';
     var cls = which === 'programs' ? 'ni' : 'nav-item';
     var ic  = which === 'programs' ? 'ic'  : 'icon';
+    /* line icons that match the app sidebars (15px, 1.5 stroke, currentColor) */
+    var svg = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="width:15px;height:15px;">';
+    var icoTrain = svg + '<path d="M4 9v6"/><path d="M7 6v12"/><path d="M17 6v12"/><path d="M20 9v6"/><path d="M7 12h10"/></svg>';
+    var icoFood  = svg + '<path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/><path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/></svg>';
+    var icoExport = svg + '<path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>';
+    var svgSmall = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="width:13px;height:13px;">';
     wrap.innerHTML =
       '<div class="' + (which === 'programs' ? 'ns' : 'nav-section') + '" style="margin-top:0">Olympic Projects</div>' +
-      '<div class="' + cls + ' og-switch' + (which === 'programs' ? ' active' : '') + '" id="og-sw-programs" onclick="parent.ogShowApp && parent.ogShowApp(\'programs\')"><span class="' + ic + '">\u{1F3CB}\uFE0F</span> Programs</div>' +
-      '<div class="' + cls + ' og-switch' + (which === 'nutrition' ? ' active' : '') + '" id="og-sw-nutrition" onclick="parent.ogShowApp && parent.ogShowApp(\'nutrition\')"><span class="' + ic + '">\u{1F957}</span> Nutrition</div>';
+      '<div class="' + cls + ' og-switch' + (which === 'programs' ? ' active' : '') + '" id="og-sw-programs" onclick="parent.ogShowApp && parent.ogShowApp(\'programs\')"><span class="' + ic + '" aria-hidden="true">' + icoTrain + '</span> Programs</div>' +
+      '<div class="' + cls + ' og-switch' + (which === 'nutrition' ? ' active' : '') + '" id="og-sw-nutrition" onclick="parent.ogShowApp && parent.ogShowApp(\'nutrition\')"><span class="' + ic + '" aria-hidden="true">' + icoFood + '</span> Nutrition</div>';
     sb.insertBefore(wrap, sb.firstChild);
   }
 
@@ -166,10 +172,10 @@ function ogInjectIntoFrame(frameEl, which){
       var ref = dN.nextSibling;
       var exp = doc.createElement('div');
       exp.innerHTML =
-        '<div class="ni" id="og-export" onclick="ogToggleExport()"><span class="ic">\u{1F4E4}</span> Export</div>' +
+        '<div class="ni" id="og-export" onclick="ogToggleExport()"><span class="ic" aria-hidden="true">' + icoExport + '</span> Export</div>' +
         '<div class="og-exp" id="og-exp-menu">' +
-          '<div class="og-exp-opt" onclick="exportDocx && exportDocx()"><span class="oi">\u{1F4C4}</span> Word File (.docx)</div>' +
-          '<div class="og-exp-opt" onclick="exportXlsx && exportXlsx()"><span class="oi">\u{1F4CA}</span> Excel Sheet (.xlsx)</div>' +
+          '<div class="og-exp-opt" onclick="exportDocx && exportDocx()"><span class="oi" aria-hidden="true">' + svgSmall + '<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg></span> Word File (.docx)</div>' +
+          '<div class="og-exp-opt" onclick="exportXlsx && exportXlsx()"><span class="oi" aria-hidden="true">' + svgSmall + '<rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18"/><path d="M9 21V9"/></svg></span> Excel Sheet (.xlsx)</div>' +
         '</div>';
       xN.parentNode.insertBefore(exp, ref);
       xN.remove(); dN.remove();
@@ -185,7 +191,8 @@ function ogInjectIntoFrame(frameEl, which){
     var tb = doc.querySelector('.topbar');
     if (tb && !doc.querySelector('.og-burger')) {
       var b = doc.createElement('button');
-      b.className = 'og-burger'; b.textContent = '\u2630'; b.setAttribute('aria-label','Menu');
+      b.className = 'og-burger'; b.setAttribute('aria-label','Menu');
+      b.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="width:18px;height:18px;"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>';
       b.onclick = function(){ ogToggleSb(); };
       tb.insertBefore(b, tb.firstChild);
     }
@@ -230,6 +237,15 @@ function ogInjectIntoFrame(frameEl, which){
       if (n && n.hasAttribute('data-page')) setTimeout(function(){ ogCloseSb(); }, 60);
     });
   } else {
+    /* the Nutrition hamburger: collapse to icon rail on desktop, drawer on phone */
+    var hb = doc.querySelector('.hamburger');
+    if (hb) {
+      hb.removeAttribute('onclick');
+      hb.onclick = function(){
+        if (doc.defaultView.innerWidth >= 901) doc.body.classList.toggle('sb-collapsed');
+        else if (typeof doc.defaultView.toggleSidebar === 'function') doc.defaultView.toggleSidebar();
+      };
+    }
     /* 📱 bottom bar for the Nutrition app — mirrors its sidebar pages, builder-style */
     var bar = doc.createElement('div');
     bar.className = 'og-bnav'; bar.id = 'og-bnav';
@@ -239,7 +255,7 @@ function ogInjectIntoFrame(frameEl, which){
       var dp = it.getAttribute('data-page');
       if (dp === '__new') return;               /* modal flow, not a page */
       var ic = it.querySelector('.icon');
-      var ico = ic ? ic.textContent : '\u2022';
+      var ico = ic ? (ic.querySelector('svg') ? ic.innerHTML : ic.textContent) : '\u2022';
       var label = ic ? it.textContent.slice(ic.textContent.length).trim() : it.textContent.trim();
       var oc = it.getAttribute('onclick') || '';
       bh += '<div class="bi" data-page="' + dp + '" onclick="' + oc.replace(/"/g,'&quot;') + '"><span class="ic">' + ico + '</span><span class="lb">' + label + '</span></div>';
@@ -255,7 +271,32 @@ function ogInjectIntoFrame(frameEl, which){
       });
     }, 400);
   }
+  /* wrap every nav label in a span, so the icon rail fades it smoothly */
+  ogWrapNavLabels(doc);
+  /* native hover tooltips, so the icon rail stays readable */
+  doc.querySelectorAll('.ni, .nav-item').forEach(function(n){
+    if (!n.title) n.title = (n.textContent || '').trim();
+  });
   return true;
+}
+
+/* Put the plain text of each sidebar item in <span class="nl">. The rail CSS
+   then shrinks and fades that span instead of cutting the text off. */
+function ogWrapNavLabels(doc){
+  if (!doc || !doc.documentElement) return;
+  if (doc.documentElement.getAttribute('data-og-lbl') === '1') return;
+  doc.documentElement.setAttribute('data-og-lbl', '1');
+  doc.querySelectorAll('.ni, .nav-item, .ns, .nav-section').forEach(function(n){
+    for (var i = n.childNodes.length - 1; i >= 0; i--) {
+      var c = n.childNodes[i];
+      if (c.nodeType === 3 && c.textContent.trim()) {
+        var s = doc.createElement('span');
+        s.className = 'nl';
+        s.textContent = c.textContent.trim();
+        n.replaceChild(s, c);
+      }
+    }
+  });
 }
 
 
