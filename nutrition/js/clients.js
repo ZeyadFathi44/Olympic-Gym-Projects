@@ -4,9 +4,12 @@ const CLIENT_ACTIVE_KEY = 'og_active_client_id';
 function chGetAll() {
   try { return JSON.parse(localStorage.getItem(CLIENT_STORE_KEY) || '{}'); } catch(e) { return {}; }
 }
-function chSaveAll(db) { localStorage.setItem(CLIENT_STORE_KEY, JSON.stringify(db)); }
+function chSaveAll(db) {
+  try { localStorage.setItem(CLIENT_STORE_KEY, JSON.stringify(db)); }
+  catch(e) { if (typeof toast === 'function') toast('Storage full — delete an old client', 'error'); }
+}
 function chGetActive() { return localStorage.getItem(CLIENT_ACTIVE_KEY) || null; }
-function chSetActive(id) { localStorage.setItem(CLIENT_ACTIVE_KEY, id); }
+function chSetActive(id) { try { localStorage.setItem(CLIENT_ACTIVE_KEY, id); } catch(e) {} }
 
 const _CH_IDS = [
   'c-name','c-name-ar','c-coach-name','c-age','c-gender','c-goal','c-phase',

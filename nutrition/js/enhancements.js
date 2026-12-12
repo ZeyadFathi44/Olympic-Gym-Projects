@@ -15,7 +15,7 @@ function getSlotCount() {
   return n;
 }
 function setSlotCount(n) {
-  localStorage.setItem('og_slot_count', String(Math.max(SAVE_SLOTS_MIN, Math.min(SAVE_SLOTS_MAX, n))));
+  try { localStorage.setItem('og_slot_count', String(Math.max(SAVE_SLOTS_MIN, Math.min(SAVE_SLOTS_MAX, n)))); } catch(e) {}
 }
 // Highest slot currently holding a saved plan (0 = none used)
 function getHighestUsedSlot() {
@@ -254,7 +254,8 @@ function savePlan(slot) {
   const data = collectPlanData();
   const name = document.getElementById('c-name')?.value || 'Unnamed Plan';
   data._name = name;
-  localStorage.setItem(SAVE_KEY_PREFIX + slot, JSON.stringify(data));
+  try { localStorage.setItem(SAVE_KEY_PREFIX + slot, JSON.stringify(data)); }
+  catch(e) { if (typeof toast === 'function') toast('Storage full — delete an old saved plan', 'error'); return; }
   toast('✅ Plan saved to slot ' + slot + ' — ' + name, 'success');
   renderSaveModal();
 }

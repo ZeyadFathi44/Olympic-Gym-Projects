@@ -4876,12 +4876,15 @@ function saveInBodyHistory() {
     bf:     parseFloat(document.getElementById('ib-bf')?.value)     || 0
   };
   if (!entry.weight) { toast('Enter weight before saving history', 'info'); return; }
-  let history = JSON.parse(localStorage.getItem('og-inbody-history') || '[]');
+  let history;
+  try { history = JSON.parse(localStorage.getItem('og-inbody-history') || '[]'); }
+  catch(e) { history = []; }
   // Avoid exact duplicates on same date
   history = history.filter(h => h.date !== entry.date);
   history.push(entry);
   history.sort((a,b) => a.date.localeCompare(b.date));
-  localStorage.setItem('og-inbody-history', JSON.stringify(history));
+  try { localStorage.setItem('og-inbody-history', JSON.stringify(history)); }
+  catch(e) { toast('Storage full — could not save the snapshot', 'error'); return; }
   renderInBodyChart();
   toast('✅ InBody snapshot saved', 'success');
 }
@@ -4894,7 +4897,9 @@ function clearInBodyHistory() {
 }
 
 function renderInBodyChart() {
-  const history = JSON.parse(localStorage.getItem('og-inbody-history') || '[]');
+  let history;
+  try { history = JSON.parse(localStorage.getItem('og-inbody-history') || '[]'); }
+  catch(e) { history = []; }
   const card = document.getElementById('progress-chart-card');
   const listEl = document.getElementById('inbody-history-list');
   if (!card) return;

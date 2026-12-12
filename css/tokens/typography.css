@@ -68,6 +68,7 @@
   --style-button: var(--font-ui) var(--weight-bold) var(--text-sm) / var(--leading-none);
   --style-caption: var(--font-body) var(--weight-regular) var(--text-xs) / var(--leading-normal);
   --style-overline: var(--font-ui) var(--weight-bold) var(--text-xs) / var(--leading-none);
+  --style-badge: var(--font-ui) var(--weight-bold) var(--text-xs) / var(--leading-none);
   
   /* Responsive Adjustments */
   @media (max-width: 640px) {
