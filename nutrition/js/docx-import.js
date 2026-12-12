@@ -874,14 +874,20 @@ let _tesseractWorker = null;
 async function ibGetWorker() {
   if (_tesseractWorker) return _tesseractWorker;
   ibSetProgress(10, 'Loading OCR engine (first time only)...');
-  _tesseractWorker = await Tesseract.createWorker(['eng', 'ara'], 1, {
-    logger: m => {
-      if (m.status === 'recognizing text') {
-        // Show progress during each of the two OCR passes
-        ibSetProgress(25 + Math.round(m.progress * 55), 'Reading text off photo...');
+  try {
+    _tesseractWorker = await Tesseract.createWorker(['eng', 'ara'], 1, {
+      logger: m => {
+        if (m.status === 'recognizing text') {
+          // Show progress during each of the two OCR passes
+          ibSetProgress(25 + Math.round(m.progress * 55), 'Reading text off photo...');
+        }
       }
-    }
-  });
+    });
+  } catch (e) {
+    // Usually a blocked/slow download of the language data (~10 MB, once).
+    _tesseractWorker = null;
+    throw new Error('OCR engine could not start. Check the internet connection and try again.');
+  }
   // Tune Tesseract for InBody sheets: expect dense tabular text with
   // numbers and mixed English/Arabic. PSM 6 = "Assume a single uniform
   // block of text" — gives Tesseract more context than the default PSM 3.
@@ -1102,8 +1108,27 @@ function adaptiveThreshold(gray, W, H, window, k) {
   return out;
 }
 
+// tesseract.js v5+/v6+ removes the flat `data.words` list: words live inside
+// data.blocks[].paragraphs[].lines[].words. Without them the bbox-based label
+// matching is skipped and the parse falls back to plain text lines (much
+// weaker). Always flatten the block tree before parsing.
+function ibFlattenWords(data) {
+  if (!data) return [];
+  if (Array.isArray(data.words) && data.words.length) return data.words;
+  const out = [];
+  for (const b of data.blocks || [])
+    for (const p of b.paragraphs || [])
+      for (const l of p.lines || [])
+        for (const w of l.words || []) out.push(w);
+  return out;
+}
+
 async function ibScanPhoto() {
   if (!_ibPhotoBase64) { toast('Please upload a photo first', 'error'); return; }
+  if (typeof Tesseract === 'undefined') {
+    toast('OCR engine not loaded — connect to the internet once, then try again', 'error');
+    return;
+  }
 
   document.getElementById('ib-scan-btn').disabled = true;
   document.getElementById('ib-scan-chips').style.display = 'none';
@@ -1119,10 +1144,12 @@ async function ibScanPhoto() {
     // ─── 2. First pass: grayscale variant (best for most photos) ───
     ibSetProgress(25, 'Pass 1/2 — Reading text...');
     const grayBlob = ibB64ToBlob(variants.grayscale, 'image/png');
-    const r1 = await worker.recognize(grayBlob);
+    // Ask for `blocks` explicitly so word bboxes are always returned
+    // (tesseract.js v5/v6 no longer fill `data.words`).
+    const r1 = await worker.recognize(grayBlob, {}, { text: true, blocks: true });
     const text1 = r1.data.text || '';
     const conf1 = r1.data.confidence || 0;
-    const words1 = r1.data.words || [];
+    const words1 = ibFlattenWords(r1.data);
 
     // ─── 3. Second pass: binary variant (better for low-contrast / uneven light) ──
     // FAST PATH: if pass 1 landed with very high confidence, skip pass 2 —
@@ -1132,10 +1159,10 @@ async function ibScanPhoto() {
       ibSetProgress(75, 'High confidence — cross-check skipped ⚡');
     } else try {
       const binBlob = ibB64ToBlob(variants.binary, 'image/png');
-      const r2 = await worker.recognize(binBlob);
+      const r2 = await worker.recognize(binBlob, {}, { text: true, blocks: true });
       text2 = r2.data.text || '';
       conf2 = r2.data.confidence || 0;
-      words2 = r2.data.words || [];
+      words2 = ibFlattenWords(r2.data);
     } catch (e) { /* non-fatal — pass 2 is just a fallback */ }
 
     ibSetProgress(85, 'Parsing InBody values...');
@@ -1153,8 +1180,8 @@ async function ibScanPhoto() {
         ibSetProgress(88, 'Few fields read — retrying rotated 90°...');
         const rotB64   = await ibRotateImage(_ibPhotoBase64, _ibPhotoType, 90);
         const rotVar   = await ibPreprocessImage(rotB64, _ibPhotoType);
-        const rotRes   = await worker.recognize(ibB64ToBlob(rotVar.grayscale, 'image/png'));
-        const rotParse = ibParseOcrText(rotRes.data.text || '', rotRes.data.words || []);
+        const rotRes   = await worker.recognize(ibB64ToBlob(rotVar.grayscale, 'image/png'), {}, { text: true, blocks: true });
+        const rotParse = ibParseOcrText(rotRes.data.text || '', ibFlattenWords(rotRes.data));
         if (ibCountFields(rotParse) > ibCountFields(merged)) merged = rotParse;
       } catch(e) { console.warn('Rotation retry failed:', e); }
     }
