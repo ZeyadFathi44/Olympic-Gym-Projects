@@ -3170,7 +3170,7 @@ CLAI_KB.push(
 `📈 **Peaking for a meet:**\n\n• **10–12 days out:** last heavy session at 85–92%\n• **8–5 days out:** high intensity, low volume (2–3 sets × 1–3 reps)\n• **4–2 days out:** rest or very light work at 50–60%\n• **Day before:** full rest\n\n**Important:** nothing new near the meet. Volume drops, intensity stays.\n\n💡 Strength shows up from rest, not from extra sessions.`]
 },
 {
-  kw:['برنامج مبتدئ','beginner program','5x5','starting strength','خطة للمبتدئ','novice'],
+  kw:['برنامج مبتدئ','beginner program','5x5','starting strength','خطة للمبتدئ','novice','beginner powerlifting','powerlifting program for beginner'],
   cat:'beginner-plan',
   ans:[
 `🌱 **برنامج قوة للمبتدئ (3 أيام/أسبوع):**\n\n**يوم A:** سكوات 5×5، بنش 5×5، تجديف بالبار 5×5\n**يوم B:** سكوات 5×5، ضغط عسكري 5×5، ديدليفت 1×5\n\n**التقدم:** زوّد 2.5 كجم في السكوات والبنش كل جلسة، و5 كجم في الديدليفت، لحد ما تتوقف.\n\n**بعد التوقف:** انزل لـ 3×5 وزوّد أسبوعيًا، وبعدها انتقل لبرنامج دوري.\n\n⚠️ أول 8–12 أسبوع هي أسرع فترة تقدم في حياتك — استغلها بالتقنية الصح.`],
@@ -3194,7 +3194,7 @@ CLAI_KB.push(
 `📊 **RPE and RIR:**\n\n• **RIR** = reps left in the tank. RIR 2 means you could have done two more.\n• **RPE 8** = RIR 2. **RPE 9** = RIR 1. **RPE 10** = true failure.\n\n**How to use it:**\n• Strength work: RPE 7–8 on most sets (RIR 2–3)\n• Hypertrophy: RPE 8–9 (RIR 1–2)\n• Failure (RPE 10) only on isolation work and the last set\n\n💡 Log the RPE after each set — it stops you from doing too much or too little.`]
 },
 {
-  kw:['حجم التدريب','volume','sets per muscle','سيتات للعضلة','mev','mrv','ضخامة حجم','كم سيت','كام سيت','عدد السيتات','سيتات في الاسبوع','مجموعات لكل عضلة'],
+  kw:['حجم التدريب','volume','sets per muscle','سيتات للعضلة','mev','mrv','ضخامة حجم','كم سيت','كام سيت','عدد السيتات','سيتات في الاسبوع','مجموعات لكل عضلة','how many sets','weekly sets','sets per week','volume landmarks','how much volume'],
   cat:'volume',
   ans:[
 `📦 **حجم التدريب للضخامة (سيت/عضلة/أسبوع):**\n\n• **MEV** (أقل حجم يفيد): 6–8 سيت\n• **MAV** (أفضل نمو): 12–20 سيت\n• **MRV** (أقصى حجم تتحمله): 20–25 سيت\n\n**الطريقة:** ابدأ من 10 سيت، وزوّد 1–2 سيت أسبوعيًا لحد ما الأداء يقل، وبعدها ارجع 50% أسبوع واحد.\n\n**ملاحظة:** السيت الفعّال = قريب من الفشل (RIR 1–3). السيتات البعيدة مش بتحسب.\n\n💡 عضلات كبيرة زي الظهر والفخذين بتتحمل حجم أكتر من الباي والسمانة.`],
@@ -3202,7 +3202,7 @@ CLAI_KB.push(
 `📦 **Weekly volume for hypertrophy (sets per muscle):**\n\n• **MEV** (least that grows): 6–8 sets\n• **MAV** (best growth zone): 12–20 sets\n• **MRV** (most you can recover from): 20–25 sets\n\n**How to run it:** start at 10 sets, add 1–2 sets a week until performance drops, then cut back 50% for one week.\n\n**Remember:** only sets close to failure (RIR 1–3) count.\n\n💡 Big muscles like the back and quads handle more sets than biceps or calves.`]
 },
 {
-  kw:['ضخامة','hypertrophy','تكرارات للضخامة','rep range','مجموعات','to failure','فشل عضلي','كام تكرار','افضل تكرارات','تكرارات للعضلة'],
+  kw:['ضخامة','hypertrophy','تكرارات للضخامة','rep range','مجموعات','to failure','فشل عضلي','كام تكرار','افضل تكرارات','تكرارات للعضلة','how many reps','best rep range','reps to build muscle'],
   cat:'hypertrophy',
   ans:[
 `💪 **الضخامة — اللي بيفرق فعلاً:**\n\n• **التكرارات:** 5–30 تكرار بتكبر العضلة لو السيت قريب من الفشل. 6–12 هو الأسهل.\n• **الحجم:** 10–20 سيت للعضلة/أسبوع.\n• **التردد:** مرتين في الأسبوع أفضل من مرة.\n• **الفشل:** RIR 1–2 كفاية. الفشل الدائم بيزود التعب مش النمو.\n• **التقدم:** زوّد وزن أو تكرارات كل أسبوع.\n\n**ترتيب التمارين:** المركب الأول (سكوات، بنش، سحب)، والعزل في الآخر.\n\n💡 العضلة بتكبر من التمرين المتكرر بشدة كافية، مش من التنويع.`],
@@ -3242,7 +3242,7 @@ CLAI_KB.push(
 `🔋 **Deload week:**\n\n**Signs you need one:**\n• Weights stuck for 2–3 weeks\n• Bad sleep, joint aches, no drive to train\n\n**How to do it:**\n• Same lifts, 60–70% of your usual weight\n• Or same weight with half the sets\n• One week is enough\n\n💡 A deload is not full rest — you keep moving and let the body catch up.`]
 },
 {
-  kw:['كارديو','cardio','zone 2','hiit','conditioning','شرطية','interference effect'],
+  kw:['كارديو','cardio','zone 2','hiit','conditioning','شرطية','interference effect','zone 2 cardio','cardio for lifters','cardio for strength','cardio and lifting'],
   cat:'conditioning',
   ans:[
 `🏃 **الكارديو للاعب القوة:**\n\n• **Zone 2:** 2–3 مرات × 25–40 دقيقة، نبض 60–70%. يبني قاعدة القلب من غير ما يضر القوة.\n• **HIIT:** مرة–مرتين × 8–10 جولات (20 ث شدة / 90 ث راحة).\n• **الأفضل:** بعد تمرين الأثقال أو في يوم منفصل، مش قبله.\n\n⚠️ الكارديو الطويل قبل الأثقال بيقلل قوتك في الجلسة.\n\n💡 لو هدفك قوة قصوى، 2 جلسات كارديو في الأسبوع كفاية للصحة.`],
