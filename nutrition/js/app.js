@@ -2572,12 +2572,16 @@ function smgCalc(){
 
 // ─── SIDEBAR TOGGLE ──────────────────────────────────────────
 function toggleSidebar(){
+  // Desktop: collapse to the icon rail. Phone: slide the drawer in.
+  if(window.innerWidth>=901){ document.body.classList.toggle('sb-collapsed'); return; }
   const sb=document.getElementById('sidebar');
   const ov=document.getElementById('sidebar-overlay');
   if(!sb||!ov)return;
   const isOpen=sb.classList.contains('open');
   sb.classList.toggle('open',!isOpen);
   ov.classList.toggle('show',!isOpen);
+  const hb=document.querySelector('.hamburger');
+  if(hb)hb.setAttribute('aria-expanded',isOpen?'false':'true');
 }
 
 // ─── TOAST NOTIFICATION ──────────────────────────────────────

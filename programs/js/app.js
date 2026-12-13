@@ -1884,7 +1884,28 @@ function showPage(id) {
   document.querySelectorAll('[data-page="'+id+'"]').forEach(function(n){ n.classList.add('active'); });
   if(id==='analytics') buildAnalytics();
   if(id==='builder') renderDays();
+  closeSidebar();
   window.scrollTo({top:0,behavior:'smooth'});
+}
+
+/* ── Sidebar ───────────────────────────────────────────────── */
+/* Desktop: collapse to the icon rail. Phone: slide the drawer in.
+   Same motion as the Nutrition app. */
+function toggleSidebar(){
+  if(window.innerWidth>=1020){ document.body.classList.toggle('sb-collapsed'); return; }
+  var open=document.body.classList.toggle('sb-open');
+  var o=document.querySelector('.og-sb-overlay');
+  if(o) o.classList.toggle('show',open);
+  var b=document.querySelector('.og-burger');
+  if(b) b.setAttribute('aria-expanded', open?'true':'false');
+}
+function closeSidebar(){
+  if(window.innerWidth>=1020 || !document.body.classList.contains('sb-open')) return;
+  document.body.classList.remove('sb-open');
+  var o=document.querySelector('.og-sb-overlay');
+  if(o) o.classList.remove('show');
+  var b=document.querySelector('.og-burger');
+  if(b) b.setAttribute('aria-expanded','false');
 }
 
 /* ── Smart Fill ────────────────────────────────────────────── */

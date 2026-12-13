@@ -241,9 +241,15 @@ function ogInjectIntoFrame(frameEl, which){
     var hb = doc.querySelector('.hamburger');
     if (hb) {
       hb.removeAttribute('onclick');
+      hb.setAttribute('aria-expanded', doc.defaultView.innerWidth >= 901 ? 'true' : 'false');
       hb.onclick = function(){
-        if (doc.defaultView.innerWidth >= 901) doc.body.classList.toggle('sb-collapsed');
-        else if (typeof doc.defaultView.toggleSidebar === 'function') doc.defaultView.toggleSidebar();
+        if (doc.defaultView.innerWidth >= 901) {
+          doc.body.classList.toggle('sb-collapsed');
+          hb.setAttribute('aria-expanded', doc.body.classList.contains('sb-collapsed') ? 'false' : 'true');
+        } else {
+          if (typeof doc.defaultView.toggleSidebar === 'function') doc.defaultView.toggleSidebar();
+          hb.setAttribute('aria-expanded', doc.getElementById('sidebar').classList.contains('open') ? 'true' : 'false');
+        }
       };
     }
     /* 📱 bottom bar for the Nutrition app — mirrors its sidebar pages, builder-style */
@@ -344,11 +350,15 @@ function ogShowApp(key){
       if (el) el.classList.toggle('active', kv[0] === key);
     });
   });
-  /* close any open mobile drawer */
+  /* close any open mobile drawer (Nutrition uses .open + .sidebar-overlay) */
   ['programs','nutrition'].forEach(function(f){
     var doc = EL[f].contentDocument; if (!doc) return;
     doc.body.classList.remove('sb-open');
-    var o = doc.querySelector('.og-sb-overlay'); if (o) o.classList.remove('show');
+    var sbx = doc.querySelector('nav.sidebar, #sidebar');
+    if (sbx) sbx.classList.remove('open');
+    doc.querySelectorAll('.og-sb-overlay, .sidebar-overlay').forEach(function(o){ o.classList.remove('show'); });
+    var hbf = doc.querySelector('.hamburger');
+    if (hbf) hbf.setAttribute('aria-expanded', doc.defaultView.innerWidth >= 901 ? 'true' : 'false');
   });
 }
 window.ogShowApp = ogShowApp;

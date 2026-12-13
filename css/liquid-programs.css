@@ -140,6 +140,7 @@ body::before{
   body.sb-collapsed .ni{justify-content:center;padding-left:0;padding-right:0;gap:0;}
   body.sb-collapsed .ni .ic{width:20px;}
   body.sb-collapsed .ni .nl{max-width:0;opacity:0;transform:translateX(-6px);}
+  body.sb-collapsed .ni{font-size:0;}   /* plain text labels hide with the rail */
   body.sb-collapsed .ns{height:1px;margin:14px 12px;padding:0;background:rgba(255,255,255,.08);overflow:hidden;}
   body.sb-collapsed .ns .nl{opacity:0;}
   body.sb-collapsed .og-exp{display:none !important;}
