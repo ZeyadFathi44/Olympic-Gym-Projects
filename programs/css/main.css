@@ -45,6 +45,7 @@ body{
 /* Mobile Responsive — No Zoom Hack */
 @media(max-width:1019px){
   body{zoom:1;} /* Remove zoom hack - use proper constraints */
+  html,body{max-width:100%;}
   html,body{overflow-x:hidden;overflow-x:clip;}
   .topbar{overflow-x:auto;scrollbar-width:none;}
   .topbar::-webkit-scrollbar{display:none;}
@@ -315,6 +316,24 @@ select.fi{
   .ex-row{display:grid!important;grid-template-columns:36px 1fr 110px 60px 90px 80px 60px 1fr 90px!important;gap:6px!important;align-items:center!important;padding:8px 14px!important;flex-direction:row!important;}
   .ec0{justify-content:center;color:var(--color-text-muted);font-size:12px;font-variant-numeric:tabular-nums;}
   .ec3,.ec5,.ec6{justify-content:center;}
+}
+
+/* Compact phone layout — fits the screen, no zoom-out needed */
+@media(max-width:640px){
+  .topbar{padding:0 8px;gap:6px;height:46px;}
+  .tlogo{font-size:16px;letter-spacing:1.5px;}
+  /* Icon-only topbar buttons: the svg keeps its size, the label text is hidden */
+  .topbar .btn{gap:0;padding:7px 9px;font-size:0;}
+  .topbar .btn .ic svg{width:16px;height:16px;margin-right:0 !important;}
+  #exp-theme{max-width:86px;height:30px !important;font-size:11px !important;padding:4px !important;margin-right:0 !important;}
+  .main{padding:14px 10px 18px;}
+  .sec-title{font-size:21px;letter-spacing:1px;}
+  .sec-sub{font-size:10px;margin-bottom:12px;}
+  .divider{margin-bottom:14px;}
+  .card{padding:14px 12px;margin-bottom:12px;}
+  /* Bottom bar: share the width so every item is visible */
+  .bnav .bi{flex:1 1 0;min-width:0;padding:0 2px;}
+  .bnav .bi .lb{font-size:8px;letter-spacing:0;overflow:hidden;text-overflow:ellipsis;max-width:100%;}
 }
 
 /* Animations */
