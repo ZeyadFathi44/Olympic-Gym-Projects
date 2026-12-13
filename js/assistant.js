@@ -2127,8 +2127,281 @@ function claiPlanAnswer(input) {
   return null;
 }
 
+/* ═══════════════════════════════════════════════════════════════
+   📖 OPEN PROGRAM READER — the plan that is open in the builder
+   Reads the live STATE (client, program, days, exercises) so the bot
+   answers with the real days, exercises, sets, reps, rest and notes.
+   ═══════════════════════════════════════════════════════════════ */
+
+function _claiProgram() {
+  let st = null;
+  try { if (typeof STATE !== 'undefined' && STATE && Array.isArray(STATE.days) && STATE.days.length) st = STATE; } catch (e) {}
+  if (!st) {
+    try {
+      const raw = localStorage.getItem('olympic_gym_program_v2');
+      const saved = raw ? JSON.parse(raw) : null;
+      if (saved && Array.isArray(saved.days) && saved.days.length) st = saved;
+    } catch (e) {}
+  }
+  return st;
+}
+
+const CLAI_MUSCLE_AR = {
+  'صدر':'Chest','ظهر':'Back','كتف':'Shoulders','أكتاف':'Shoulders','كتاف':'Shoulders',
+  'فخذ':'Quads','أرجل':'Quads','ارجل':'Quads','كواد':'Quads','هامسترينج':'Hamstrings',
+  'خلفية الفخذ':'Hamstrings','جلوت':'Glutes','سمانة':'Calves','ساق':'Calves',
+  'باي':'Biceps','بايسبس':'Biceps','تراي':'Triceps','ترايسبس':'Triceps',
+  'بطن':'Core','كور':'Core','ترابيز':'Traps','ترابيس':'Traps','سواعد':'Forearms'
+};
+
+function _claiProgramData() {
+  const st = _claiProgram();
+  if (!st) return null;
+  const days = [];
+  const setsByMuscle = {};
+  let totalSets = 0, totalEx = 0;
+  (st.days || []).forEach((d, i) => {
+    const ex = (d.exercises || []).map(e => ({
+      name: (e.name || '').trim() || '—',
+      muscle: e.muscle || '',
+      sets: parseInt(e.sets) || 0,
+      reps: (e.reps || '—') + '',
+      rest: (e.rest || '—') + '',
+      rpe: (e.rpe || '—') + '',
+      note: (e.note || '') + ''
+    }));
+    ex.forEach(e => {
+      totalSets += e.sets; totalEx++;
+      if (e.muscle) setsByMuscle[e.muscle] = (setsByMuscle[e.muscle] || 0) + e.sets;
+    });
+    days.push({ no: i + 1, label: d.label || ('Day ' + (i + 1)), muscle: d.muscle || '', load: d.loadStatus || '', ex });
+  });
+  return { st, days, setsByMuscle, totalSets, totalEx };
+}
+
+function _claiGoalLabel(g, isAr) {
+  const m = {
+    hypertrophy: ['تضخيم', 'hypertrophy'],
+    strength: ['قوة', 'strength'],
+    endurance: ['تحمل', 'endurance'],
+    fatloss: ['تنشيف', 'fat loss'], fat_loss: ['تنشيف', 'fat loss'],
+    general: ['لياقة عامة', 'general fitness']
+  };
+  const row = m[g];
+  return row ? (isAr ? row[0] : row[1]) : (g || (isAr ? 'مش محدد' : 'not set'));
+}
+
+function claiProgramAnswer(input) {
+  if (typeof CLAI_TRAIN !== 'undefined' && !CLAI_TRAIN) return null;
+  const isAr = _claiIsAr(input);
+  const low = (input || '').toLowerCase();
+  const ni = (typeof _claiNorm === 'function' ? _claiNorm(input) : low) || low;
+  const num = x => Math.round(x).toLocaleString('en-US');
+
+  const asksPlan =
+    /\b(my|our|this|current|open|the)\s+(program|plan|workout|session|routine|split)\b/.test(low) ||
+    /\bin the builder\b/.test(low) ||
+    /(برنامجي|برنامجى|خطتي|البرنامج|الخطة|الجلسة|الجلسه|التمارين اللي|البيلدر)/.test(input);
+
+  // day reference: day 2 / اليوم 3 — also a plan question
+  const dayM = low.match(/\bday\s*([0-9]+)/) || input.match(/(?:اليوم|يوم)\s*([0-9]+)/);
+  const dayNo = dayM ? parseInt(dayM[1], 10) : 0;
+
+  const data = _claiProgramData();
+  if (!asksPlan && !dayNo) return null;
+  if (!data) {
+    return isAr
+      ? '📋 ما فيش برنامج مفتوح في البيلدر دلوقتي. ابنِ الأيام والتمارين الأول، وبعدها اسألني وأنا أقرا الأرقام كلها.'
+      : '📋 No program is open in the builder yet. Build the days and exercises first, then ask me and I will read the real numbers.';
+  }
+
+  const { st, days, setsByMuscle, totalSets, totalEx } = data;
+  const client = st.client || {};
+  const prog = st.program || {};
+  const goal = _claiGoalLabel(client.goal, isAr);
+  const splitTxt = (window.splitNames && window.splitNames[prog.split]) || prog.split || (isAr ? 'مش محدد' : 'not set');
+  const who = client.name || (isAr ? 'العميل' : 'the client');
+
+  // exercise in the plan named in the question (longest match wins)
+  let exHit = null;
+  days.forEach(d => d.ex.forEach(e => {
+    const n = e.name.toLowerCase();
+    if (n.length > 3 && low.indexOf(n) >= 0 && (!exHit || n.length > exHit.e.name.length)) exHit = { e, d };
+  }));
+
+  // muscle in the plan named in the question
+  let muscleHit = '';
+  Object.keys(setsByMuscle).forEach(m => { if (low.indexOf(m.toLowerCase()) >= 0) muscleHit = m; });
+  Object.keys(CLAI_MUSCLE_AR).forEach(ar => {
+    const m = CLAI_MUSCLE_AR[ar];
+    if (setsByMuscle[m] && (input.indexOf(ar) >= 0 || ni.indexOf(ar) >= 0)) muscleHit = m;
+  });
+
+  // ── weights ──
+  if (/\bweight|weights|kg\b|1rm|\bmax\b|اوزان|أوزان|وزن|كجم|ماكس/.test(low) || /اوزان|أوزان|وزن|كجم|ماكس/.test(input)) {
+    const found = [];
+    days.forEach(d => d.ex.forEach(e => {
+      const m = (e.name + ' ' + e.note).match(/(\d+(?:\.\d+)?)\s*kg/gi);
+      if (m) found.push(`${e.name}: ${m.join(' / ')}`);
+    }));
+    const rmM = (/1rm|\bmax\b|ماكس|اقصى|أقصى|\bkg|كجم/.test(low + ' ' + input))
+      ? (low + ' ' + input).match(/(\d{2,3}(?:\.\d)?)/) : null;
+    const rm = rmM ? parseFloat(rmM[1]) : 0;
+    // pick the lift the user gave the max for, else the exercise asked about
+    const liftKey = /squat|سكوات/.test(low + ' ' + input) ? 'squat'
+      : /bench|بنش/.test(low + ' ' + input) ? 'bench'
+      : /deadlift|ديدليفت/.test(low + ' ' + input) ? 'deadlift'
+      : /overhead press|\bohp\b|ضغط عسكري/.test(low + ' ' + input) ? 'overhead press' : '';
+    let rmRows = [];
+    if (rm) {
+      if (exHit) rmRows = [exHit];
+      else if (liftKey) rmRows = days.reduce((a, d) => a.concat(d.ex.map(e => ({ e, d }))), [])
+        .filter(x => x.e.name.toLowerCase().indexOf(liftKey) >= 0);
+      rmRows = rmRows.map(({ e }) => {
+        const repN = parseInt((e.reps.match(/\d+/) || [])[0]) || 8;
+        const rpeN = parseInt(e.rpe);
+        const rir = isNaN(rpeN) ? 2 : Math.max(0, 10 - rpeN);
+        const pct = 100 / (1 + (repN + rir) / 30);
+        return {
+          name: e.name, sets: e.sets, reps: e.reps, rpe: isNaN(rpeN) ? '' : rpeN,
+          load: Math.round(rm * pct / 100 / 2.5) * 2.5,
+          pct: Math.round(pct)
+        };
+      });
+    }
+    const L = [];
+    if (isAr) {
+      L.push('⚖️ **أوزان البرنامج المفتوح:**');
+      if (found.length) L.push('• ' + found.join('\n• '));
+      else L.push('• البيلدر مافيهوش خانة وزن لكل تمرين — الأرقام المحفوظة هي الستات والتكرارات والـ RPE.');
+      if (rmRows.length) {
+        L.push(`\n🎯 على ماكس **${num(rm)} كجم** (1RM):`);
+        rmRows.forEach(r => L.push(`• ${r.name} (${r.sets}×${r.reps}${r.rpe ? ' @RPE' + r.rpe : ''}) ≈ **${r.load} كجم** (~${r.pct}%)`));
+      } else if (rm) {
+        L.push(`\n🎯 على ماكس **${num(rm)} كجم**:`);
+        [100, 90, 85, 80, 75, 70].forEach(p => L.push(`• ${p}% = **${Math.round(rm * p / 10) / 10} كجم**`));
+      } else {
+        L.push('\n💡 قوللي الوزن الأقصى (مثال: "1RM سكوات 140") وأنا أحسبلك أوزان السيتات في البرنامج.');
+      }
+    } else {
+      L.push('⚖️ **Weights in the open program:**');
+      if (found.length) L.push('• ' + found.join('\n• '));
+      else L.push('• The builder has no weight column per exercise — the saved numbers are sets, reps and RPE.');
+      if (rmRows.length) {
+        L.push(`\n🎯 From a 1RM of **${num(rm)} kg**:`);
+        rmRows.forEach(r => L.push(`• ${r.name} (${r.sets}×${r.reps}${r.rpe ? ' @RPE' + r.rpe : ''}) ≈ **${r.load} kg** (~${r.pct}%)`));
+      } else if (rm) {
+        L.push(`\n🎯 From a 1RM of **${num(rm)} kg**:`);
+        [100, 90, 85, 80, 75, 70].forEach(p => L.push(`• ${p}% = **${Math.round(rm * p / 10) / 10} kg**`));
+      } else {
+        L.push('\n💡 Tell me the max (e.g. "1RM squat 140") and I will fill in the working weights.');
+      }
+    }
+    return L.join('\n');
+  }
+
+  // ── one day ──
+  const wantsDay = dayNo > 0 || /which exercises|what exercises|exercises in|ايه التمارين|إيه التمارين|تمارين اليوم/.test(low) || /ايه التمارين|إيه التمارين|تمارين اليوم/.test(input);
+  if (wantsDay) {
+    const d = days[(dayNo > 0 ? dayNo : (st.activeDay || 0) + 1) - 1] || days[0];
+    if (d) {
+      const L = [];
+      L.push(isAr
+        ? `📅 **اليوم ${d.no} — ${d.label}**${d.load ? ` (${d.load})` : ''}`
+        : `📅 **Day ${d.no} — ${d.label}**${d.load ? ` (${d.load})` : ''}`);
+      L.push('');
+      d.ex.forEach(e => {
+        L.push(`• **${e.name}** — ${e.sets} × ${e.reps}` + (e.rpe !== '—' ? ` @RPE ${e.rpe}` : '') + (e.rest !== '—' ? (isAr ? ` · راحة ${e.rest}` : ` · rest ${e.rest}`) : ''));
+        if (e.note) L.push(`  ${e.note}`);
+      });
+      const daySets = d.ex.reduce((a, e) => a + e.sets, 0);
+      L.push('');
+      L.push(isAr ? `🔢 مجموع اليوم: **${daySets} سيت** على ${d.ex.length} تمرين.` : `🔢 Day total: **${daySets} sets** across ${d.ex.length} exercises.`);
+      return L.join('\n');
+    }
+  }
+
+  // ── volume for one muscle ──
+  if (muscleHit) {
+    const sets = setsByMuscle[muscleHit] || 0;
+    const exCount = days.reduce((a, d) => a + d.ex.filter(e => e.muscle === muscleHit).length, 0);
+    const tgt = (st.coachVol && st.coachVol[muscleHit]) || null;
+    const lowBand = (client.goal === 'strength') ? 8 : 10;
+    const highBand = (client.goal === 'strength') ? 14 : 20;
+    const L = [];
+    if (isAr) {
+      L.push(`📦 **${muscleHit} في البرنامج المفتوح:**`);
+      L.push(`• المجموع: **${sets} سيت/أسبوع** على ${exCount} تمرين`);
+      if (tgt) L.push(`• هدف الكوتش: ${tgt[0]}–${tgt[1]} سيت`);
+      L.push(`• النطاق المفيد: ${lowBand}–${highBand} سيت`);
+      L.push(sets < lowBand
+        ? `⚠️ ناقص ${lowBand - sets} سيت على الأقل — زوّد تمرين أو سيتين للعضلة دي.`
+        : sets > highBand
+          ? `⚠️ فوق النطاق — شيل ${sets - highBand} سيت أو قسّمها على أسبوع أهدى.`
+          : '✅ داخل النطاق المفيد — كمل كده وزوّد بس لو الأداء ثابت.');
+    } else {
+      L.push(`📦 **${muscleHit} in the open program:**`);
+      L.push(`• Total: **${sets} sets/week** across ${exCount} exercises`);
+      if (tgt) L.push(`• Coach target: ${tgt[0]}–${tgt[1]} sets`);
+      L.push(`• Useful range: ${lowBand}–${highBand} sets`);
+      L.push(sets < lowBand
+        ? `⚠️ ${lowBand - sets} sets short — add an exercise or a set or two.`
+        : sets > highBand
+          ? `⚠️ Above the range — remove ${sets - highBand} sets or spread them over a lighter week.`
+          : '✅ Inside the useful range — hold it and only add when performance stays flat.');
+    }
+    return L.join('\n');
+  }
+
+  // ── one exercise ──
+  if (exHit) {
+    const e = exHit.e, d = exHit.d;
+    const L = [];
+    L.push(isAr ? `🏋️ **${e.name}** — من برنامج ${who} (اليوم ${d.no}):` : `🏋️ **${e.name}** — from ${who}'s plan (day ${d.no}):`);
+    L.push(isAr
+      ? `• **${e.sets} سيت × ${e.reps}**` + (e.rpe !== '—' ? ` @RPE ${e.rpe}` : '') + (e.rest !== '—' ? ` · راحة ${e.rest}` : '')
+      : `• **${e.sets} sets × ${e.reps}**` + (e.rpe !== '—' ? ` @RPE ${e.rpe}` : '') + (e.rest !== '—' ? ` · rest ${e.rest}` : ''));
+    if (e.muscle) L.push(isAr ? `• العضلة: ${e.muscle}` : `• Muscle: ${e.muscle}`);
+    if (e.note) L.push(isAr ? `• ملاحظة الكوتش: ${e.note}` : `• Coach note: ${e.note}`);
+    const weekly = days.reduce((a, day) => a + day.ex.filter(x => x.name === e.name).reduce((b, x) => b + x.sets, 0), 0);
+    L.push(isAr ? `\n🔁 نفس التمرين في الأسبوع: **${weekly} سيت**` : `\n🔁 Weekly sets of this lift: **${weekly}**`);
+    return L.join('\n');
+  }
+
+  // ── full plan summary ──
+  const L = [];
+  if (isAr) {
+    L.push(`📋 **البرنامج المفتوح في البيلدر:**`);
+    L.push(`• العميل: ${who} — هدف ${goal}${client.level ? ` · مستوى ${client.level}` : ''}`);
+    L.push(`• البرنامج: ${prog.name || 'بدون اسم'} — ${splitTxt}`);
+    L.push(`• المدة: ${prog.weeks || '—'} أسبوع × ${prog.daysPerWeek || days.length} يوم`);
+    L.push(`• المكتوب: **${days.length} يوم، ${totalEx} تمرين، ${totalSets} سيت**`);
+    const vols = Object.keys(setsByMuscle).sort((a, b) => setsByMuscle[b] - setsByMuscle[a]);
+    if (vols.length) L.push('• أكبر حجم: ' + vols.slice(0, 4).map(m => `${m} ${setsByMuscle[m]}`).join(' · '));
+    if (vols.length) L.push('• أقل حجم: ' + vols.slice(-2).reverse().map(m => `${m} ${setsByMuscle[m]}`).join(' · '));
+    L.push(`\nاسألني عن أي يوم، أي تمرين، أو أي عضلة — وأنا أرد بأرقام البرنامج نفسه.`);
+  } else {
+    L.push(`📋 **The program open in the builder:**`);
+    L.push(`• Client: ${who} — goal ${goal}${client.level ? ` · level ${client.level}` : ''}`);
+    L.push(`• Program: ${prog.name || 'no name'} — ${splitTxt}`);
+    L.push(`• Length: ${prog.weeks || '—'} weeks × ${prog.daysPerWeek || days.length} days`);
+    L.push(`• Built: **${days.length} days, ${totalEx} exercises, ${totalSets} sets**`);
+    const vols = Object.keys(setsByMuscle).sort((a, b) => setsByMuscle[b] - setsByMuscle[a]);
+    if (vols.length) L.push('• Most volume: ' + vols.slice(0, 4).map(m => `${m} ${setsByMuscle[m]}`).join(' · '));
+    if (vols.length) L.push('• Least volume: ' + vols.slice(-2).reverse().map(m => `${m} ${setsByMuscle[m]}`).join(' · '));
+    L.push('\nAsk me about any day, exercise or muscle — I answer with the plan\'s own numbers.');
+  }
+  return L.join('\n');
+}
+
 function claiGetResponse(input) {
   const isAr = _claiIsAr(input);
+  if (typeof claiProgramAnswer === 'function') {
+    try {
+      const planReply = claiProgramAnswer(input);
+      if (planReply) return planReply;
+    } catch (e) {}
+  }
   let best = null, bestScore = 0;
 
   for (const entry of CLAI_KB) {
@@ -2194,6 +2467,13 @@ function claiToggle() {
       _claiFirstOpen = false;
       setTimeout(() => {
         claiAddMsg('bot', CLAI_HELLO);
+        // Programs: read the plan that is open in the builder
+        const pd = (typeof _claiProgramData === 'function') ? _claiProgramData() : null;
+        if (pd) {
+          claiAddMsg('bot', CLAI_TRAIN
+            ? `📖 قريت البرنامج المفتوح: **${pd.st.program.name || 'بدون اسم'}** — ${pd.days.length} أيام، ${pd.totalEx} تمرين، ${pd.totalSets} سيت. اسألني عن أي يوم أو تمرين بأرقامه.`
+            : `📖 Plan read: ${pd.days.length} days · ${pd.totalEx} exercises · ${pd.totalSets} sets.`);
+        }
         claiShowSuggestions(0);
       }, 400);
     }
@@ -2266,6 +2546,12 @@ function _claiGetPlanContext() {
   if (hCal || mCal || lCal) lines.push(`Carb Cycling — High: ${hCal||'—'} kcal | Med: ${mCal||'—'} kcal | Low: ${lCal||'—'} kcal`);
   if (g('c-injuries')) lines.push(`Health/Injuries: ${g('c-injuries')}`);
   if (g('c-allergies')) lines.push(`Allergies: ${g('c-allergies')}`);
+  // open builder program — real days, exercises, sets and reps
+  const pd = (typeof _claiProgramData === 'function') ? _claiProgramData() : null;
+  if (pd) {
+    lines.push(`Open builder program: ${pd.st.program.name || '(no name)'} | Split: ${pd.st.program.split || '—'} | Days built: ${pd.days.length} | Weekly sets: ${pd.totalSets}`);
+    pd.days.forEach(d => lines.push(`Day ${d.no} (${d.label}): ` + d.ex.map(e => `${e.name} ${e.sets}x${e.reps}${e.rpe !== '—' ? ' @RPE' + e.rpe : ''}`).join(', ')));
+  }
   // Supplements
   const supps = [];
   document.querySelectorAll('#supp-rows .supp-row').forEach(r => {
@@ -3112,8 +3398,8 @@ document.addEventListener('DOMContentLoaded',()=>{
 const CLAI_TRAIN = !document.getElementById('page-meals');
 
 const CLAI_TRAIN_SUGGESTIONS = [
-  ['برنامج باورليفتنج للمبتدئ','السكوات بتاعي واقف','كم سيت للضخامة؟','RPE يعني إيه؟'],
-  ['Best beginner powerlifting plan','How to break a strength plateau','Zone 2 for lifters','How to peak for a meet']
+  ['راجع برنامجي الحالي','برنامج باورليفتنج للمبتدئ','السكوات بتاعي واقف','كم سيت للضخامة؟'],
+  ['Review my current program','Best beginner powerlifting plan','How to break a strength plateau','Zone 2 for lifters']
 ];
 
 const CLAI_HELLO = CLAI_TRAIN
