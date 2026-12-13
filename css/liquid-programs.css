@@ -99,6 +99,12 @@ body::before{
 .og-burger svg{display:block;}
 .og-burger:hover{background:rgba(245,255,0,.08);}
 .og-sb-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.65);z-index:299;}
+
+/* Assistant button: keep it clear of the 62px bottom bar, same as Nutrition */
+@media(max-width:1019px){
+  #clai-fab{bottom:calc(76px + env(safe-area-inset-bottom,0px)) !important;}
+  #clai-panel{bottom:calc(123px + env(safe-area-inset-bottom,0px)) !important;}
+}
 .og-sb-overlay.show{display:block;}
 
 /* Mobile: Collapsible Sidebar (Nutrition-style drawer) */

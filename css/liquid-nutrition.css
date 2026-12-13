@@ -29,30 +29,17 @@
 .og-bnav .bi.active .lb{color:var(--color-brand);}
 .og-bnav .bi:active{transform:scale(0.98);}
 
-/* AI Helper FAB — Compact */
-#clai-fab{
-  width:35px !important;height:35px !important;font-size:20px !important;
-  bottom:calc(14px + env(safe-area-inset-bottom,0px)) !important;
-  right:calc(14px + env(safe-area-inset-right,0px)) !important;
-}
-#clai-fab:hover{transform:scale(1.15);}
-#clai-badge{top:-3px !important;right:-3px !important;width:12px !important;height:12px !important;font-size:7px !important;}
+/* AI Helper FAB — size and position live in css/assistant.css, shared by both apps */
 
 /* Mobile: Show Bottom Nav */
 @media(max-width:900px){
   .og-bnav{display:flex;}
   body{padding-bottom:calc(70px + env(safe-area-inset-bottom,0px)) !important;}
-  /* Keep the FAB clear of the 62px bottom bar */
+  /* Keep the FAB and its panel clear of the 62px bottom bar */
   #clai-fab{bottom:calc(76px + env(safe-area-inset-bottom,0px)) !important;}
+  #clai-panel{bottom:calc(123px + env(safe-area-inset-bottom,0px)) !important;}
 }
 
-/* Chat bubble: line icon instead of an emoji */
-#clai-fab svg{width:22px;height:22px;display:block;}
-#clai-head .clai-avatar svg{width:22px;height:22px;}
-.clai-mini-avatar svg{width:15px;height:15px;}
-#clai-close svg{width:16px;height:16px;display:block;}
-#clai-send svg{width:17px;height:17px;}
-#clai-head .clai-status svg{width:12px;height:12px;}
 #clai-panel.open{animation:ogPopIn var(--duration-slow) var(--ease-spring) both;}
 
 /* ── One smooth motion language ──────────────────────────────────

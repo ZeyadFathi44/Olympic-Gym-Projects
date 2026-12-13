@@ -2193,7 +2193,7 @@ function claiToggle() {
     if (_claiFirstOpen) {
       _claiFirstOpen = false;
       setTimeout(() => {
-        claiAddMsg('bot', `أهلاً وسهلاً! 🏋️💛\n\nأنا **مساعد كوتش لؤي الذكي** 💪\n\nخبيرك في التغذية الرياضية — اسألني أي سؤال، وبأي لغة: **مصري أو إنجليزي**!\n\n**مميزاتي الجديدة:**\n🧠 قاعدة معرفة تتغذية ضخمة — من المكملات للنواقص لأكلات مصري شعبية\n🤯 بيفكر ويحسب: بيقرأ أرقام خطتك الحالية ويحسبها معاك (عجز، TDEE، بروتين وزنك)\n\nاسألني أي حاجة! 👇`);
+        claiAddMsg('bot', CLAI_HELLO);
         claiShowSuggestions(0);
       }, 400);
     }
@@ -2216,6 +2216,10 @@ function claiAddMsg(role, text) {
 
   const bubble = document.createElement('div');
   bubble.className = 'clai-bubble';
+  // follow the language of the message, so English punctuation and words stay in order
+  const isAr = /[\u0600-\u06FF]/.test(text);
+  bubble.style.direction = isAr ? 'rtl' : 'ltr';
+  bubble.style.textAlign = isAr ? 'right' : 'left';
   // Convert **bold** and line breaks
   bubble.innerHTML = text
     .replace(/\*\*(.*?)\*\*/g, '<strong style="color:#F5FF00">$1</strong>')
@@ -2234,10 +2238,14 @@ function claiShowTyping(show) {
 
 function claiShowSuggestions(pool) {
   const el = document.getElementById('clai-suggestions');
-  const chips = CLAI_SUGGESTIONS[pool % CLAI_SUGGESTIONS.length];
+  const src = (CLAI_TRAIN && CLAI_TRAIN_SUGGESTIONS.length) ? CLAI_TRAIN_SUGGESTIONS : CLAI_SUGGESTIONS;
+  const chips = src[pool % src.length];
   el.innerHTML = chips.map(c =>
     `<div class="clai-chip" onclick="claiAsk('${c.replace(/'/g,"\\\'")}')">${c}</div>`
   ).join('');
+  // the chips change the list height — keep the newest message in view
+  const list = document.getElementById('clai-msgs');
+  if (list) list.scrollTop = list.scrollHeight;
 }
 
 function claiAsk(q) {
@@ -2279,8 +2287,10 @@ async function claiSend() {
   claiShowTyping(true);
   document.getElementById('clai-suggestions').innerHTML = '';
 
-  // Try real Claude API first
+  // Try the real Claude API first. Only the Nutrition app stores a key;
+  // the Programs app answers from the offline brain below.
   try {
+    if (typeof ibGetKey !== 'function' || !ibGetKey()) throw new Error('no api key');
     const planCtx = _claiGetPlanContext();
     const systemPrompt = `أنت "مساعد كوتش لؤي الذكي" — خبير تغذية رياضية محترف يعمل داخل تطبيق Olympic Gym Nutrition Plan Maker.
 
@@ -3092,3 +3102,207 @@ window.claiToggle=function(){
 document.addEventListener('DOMContentLoaded',()=>{
   setTimeout(_wdInjectBanner,600);
 });
+/* ═══════════════════════════════════════════════════════════════
+   🏋️ TRAINING BRAIN — powerlifting, strength & conditioning, hypertrophy
+   The same assistant runs in both apps. In Programs it also answers
+   training questions; the nutrition entries stay for Nutrition.
+   ═══════════════════════════════════════════════════════════════ */
+
+/* Programs has no meals page: use it to pick the right greeting and chips. */
+const CLAI_TRAIN = !document.getElementById('page-meals');
+
+const CLAI_TRAIN_SUGGESTIONS = [
+  ['برنامج باورليفتنج للمبتدئ','السكوات بتاعي واقف','كم سيت للضخامة؟','RPE يعني إيه؟'],
+  ['Best beginner powerlifting plan','How to break a strength plateau','Zone 2 for lifters','How to peak for a meet']
+];
+
+const CLAI_HELLO = CLAI_TRAIN
+  ? `أهلاً! 🏋️💛\n\nأنا **مساعد كوتش لؤي الذكي** 💪\n\nشريكك في **القوة والباورليفتنج والتضخيم** — اسألني بالعربي أو بالإنجليزي.\n\n**بعرف أعمل إيه:**\n🏋️ برامج باورليفتنج (سكوات، بنش، ديدليفت) واختيار أوزان البطولة\n📈 دورية التدريب، التقدم، الـ RPE، والدي لود\n💪 حجم التدريب للضخامة، التكرارات، والقرب من الفشل\n🏃 الكارديو والشرطية من غير ما تأثر على القوة\n\nاسألني عن أي حاجة في التدريب 👇`
+  : `أهلاً وسهلاً! 🏋️💛\n\nأنا **مساعد كوتش لؤي الذكي** 💪\n\nخبيرك في التغذية الرياضية — اسألني أي سؤال، وبأي لغة: **مصري أو إنجليزي**!\n\n**مميزاتي:**\n🧠 قاعدة معرفة ضخمة — مكملات، نواقص، وأكلات مصرية\n🤯 بيفكر ويحسب: بيقرأ أرقام خطتك الحالية ويحسبها معاك (عجز، TDEE، بروتين وزنك)\n\nاسألني أي حاجة! 👇`;
+
+CLAI_KB.push(
+{
+  kw:['powerlifting','باورليفتنج','باور ليفت','رفع الأثقال','قوة قصوى','max strength','الرقم الكلي','total'],
+  cat:'training-basics',
+  ans:[
+`🏋️ **الباورليفتنج = 3 رفعات: السكوات، البنش، الديدليفت.**\n\n**أساسيات البرنامج:**\n• 3–5 جلسات في الأسبوع، والرفعة الأساسية 2–3 مرات\n• شدة 80–90% من أقصى وزن (1RM) للقوة، 65–75% للتضخيم\n• 3–6 تكرارات للقوة، 6–12 للضخامة، 1–3 للبطولة\n• زوّد الوزن أو التكرارات كل أسبوع — التقدم هو المحرك\n• دي لود كل 4–6 أسابيع (أسبوع بحجم أقل 40–50%)\n\n💡 الوزن الكلي = مجموع أفضل سكوات + بنش + ديدليفت صحيحين في مسابقة.`],
+  aen:[
+`🏋️ **Powerlifting is three lifts: squat, bench press, deadlift.**\n\n**Program basics:**\n• 3–5 sessions a week, each main lift 2–3 times\n• Intensity 80–90% of 1RM for strength, 65–75% for size\n• 3–6 reps for strength, 6–12 for hypertrophy, 1–3 near a meet\n• Add weight or reps every week — progression is the engine\n• Deload every 4–6 weeks (40–50% less volume for one week)\n\n💡 Your total = best valid squat + bench + deadlift in competition.`]
+},
+{
+  kw:['سكوات','squat','قرفصاء','squat depth','عمق السكوات','back squat','سكوات خلفي'],
+  cat:'squat',
+  ans:[
+`🦵 **السكوات — أهم رفعة للقوة:**\n\n**التقنية:**\n• البار على أعلى الظهر (High-bar) أو تحت الكتف (Low-bar)\n• القدمين بعرض الكتف أو أوسع شوية، الأصابع للخارج 15–30 درجة\n• خد نفس عميق، شد البطن، وانزل بين الرجلين\n• العمق: الورك تحت الركبة (تحت الموازاة) لو مسموح بالمفاصل\n\n**الأخطاء الشائعة:** الركبة تدخل للداخل، الكعب يرفع، والظهر يلوي.\n\n💡 للسكوات العميقة: اشتغل على الكاحل والورك، وزوّد الوزن 2.5 كجم في الأسبوع.`],
+  aen:[
+`🦵 **The squat — your biggest strength lift.**\n\n**Technique:**\n• Bar on the upper back (high-bar) or below the shoulder blades (low-bar)\n• Feet shoulder-width or slightly wider, toes out 15–30 degrees\n• Big breath, brace hard, sit down between your legs\n• Depth: hip crease below the knee if your joints allow it\n\n**Common faults:** knees caving in, heels lifting, lower back rounding.\n\n💡 For depth, train ankle and hip mobility, and add 2.5 kg a week.`]
+},
+{
+  kw:['بنش','بنش برس','bench press','ضغط البار','bench','grip width','قبضة البنش'],
+  cat:'bench',
+  ans:[
+`💪 **البنش برس — القوة والضخامة:**\n\n**التقنية:**\n• القبضة أوسع من الكتف بـ 1.5–2 مرة عرض الكتف\n• شد لوح الكتف للخلف وللأسفل، صدر مرفوع، قدم ثابتة\n• البار ينزل على الجزء السفلي من الصدر، والكوع 45–75 درجة\n• ادفع الأرض بالقدمين وانزل البار بتحكم\n\n**للضخامة:** 6–12 تكرار، 3–4 سيت، راحة 2–3 دقائق.\n**للقوة:** 3–5 تكرارات على 80–87%.\n\n⚠️ وجع الكتف؟ قلل العمق أو ضيّق القبضة شوية، وزوّد شغل عضلات الظهر.`],
+  aen:[
+`💪 **Bench press — strength and size.**\n\n**Technique:**\n• Grip 1.5–2 shoulder widths\n• Pin the shoulder blades back and down, chest up, feet planted\n• Bar touches the lower chest, elbows 45–75 degrees from the body\n• Push the floor away and lower the bar under control\n\n**For size:** 6–12 reps, 3–4 sets, 2–3 min rest.\n**For strength:** 3–5 reps at 80–87%.\n\n⚠️ Shoulder pain? Reduce the range or grip slightly narrower, and add more upper-back work.`]
+},
+{
+  kw:['ديدليفت','deadlift','رفعة ميتة','سومو','sumo','mixed grip','قبضة مختلطة','conventional deadlift'],
+  cat:'deadlift',
+  ans:[
+`🏋️ **الديدليفت — الرفعة الأقوى:**\n\n**التقنية:**\n• البار فوق منتصف القدم، الساق قريبة من البار\n• اقبض، شد الظهر، خد نفس، وادفع الأرض بالرجلين\n• البار يمشي قريب من الساق طول الحركة\n• اقفل الورك في الآخر — من غير ما ترجع لورا\n\n**القبضة:** مزدوجة فوق (Double overhand) للأوزان الخفيفة، ومختلطة للأثقل، أو Straps.\n**التكرارات:** 1–5 للقوة، 3–5 سيت.\n\n⚠️ لو ظهرك بيلوي، نزّل الوزن واشتغل على البطن والقبضة.`],
+  aen:[
+`🏋️ **The deadlift — your strongest lift.**\n\n**Technique:**\n• Bar over mid-foot, shins close to the bar\n• Grip, set your back, take a breath, push the floor away\n• Keep the bar close to the legs the whole way\n• Lock the hips at the top — do not lean back\n\n**Grip:** double overhand for lighter work, mixed grip or straps for heavy sets.\n**Reps:** 1–5 for strength, 3–5 sets.\n\n⚠️ If your back rounds, lower the weight and build the core and grip.`]
+},
+{
+  kw:['محاولات','attempts','opening weight','opener','اوزان البطولة','اول محاولة','meet day'],
+  cat:'meet',
+  ans:[
+`🎯 **اختيار محاولات البطولة:**\n\n• **الأولى:** وزن تقدر تعمله 3 تكرارات في الجيم (حوالي 90% من أقصى وزن) — مضمونة 100%\n• **الثانية:** +2.5 إلى 5 كجم فوق رقمك الشخصي\n• **الثالثة:** +2.5 إلى 5 كجم فوق الثانية، لو الثانية كانت سهلة\n\n**القاعدة:** محاولة واحدة ناجحة أفضل من صفر. الأولوية للرقم.\n\n**قبل البطولة:** راحة 5–7 أيام، آخر تمرين تقيل قبلها بـ 10 أيام، ونام كويس.`],
+  aen:[
+`🎯 **Choosing meet attempts:**\n\n• **Opener:** a weight you can triple in the gym (about 90% of max) — a guaranteed lift\n• **Second:** +2.5 to 5 kg over your personal best\n• **Third:** +2.5 to 5 kg over the second, if the second moved well\n\n**Rule:** one good lift beats zero. The total comes first.\n\n**Before the meet:** deload 5–7 days, last heavy session about 10 days out, and sleep well.`]
+},
+{
+  kw:['peaking','تبويب','الاسبوع الاخير','taper','peak for a meet','تحضير البطولة'],
+  cat:'peaking',
+  ans:[
+`📈 **التبويب (Peaking) قبل البطولة:**\n\n• **10–12 يوم قبل:** آخر تمرين تقيل على 85–92%\n• **8–5 أيام:** شدّة عالية وحجم قليل (2–3 سيت × 1–3 تكرار)\n• **4–2 أيام:** راحة أو تمرين خفيف جدًا 50–60%\n• **آخر يوم:** راحة كاملة\n\n**مهم:** متجربش حاجة جديدة قبل البطولة. الحجم بينزل، الشدة بتفضل.\n\n💡 الوزن بيزيد مع الراحة — مش مع التمرين الزيادة.`],
+  aen:[
+`📈 **Peaking for a meet:**\n\n• **10–12 days out:** last heavy session at 85–92%\n• **8–5 days out:** high intensity, low volume (2–3 sets × 1–3 reps)\n• **4–2 days out:** rest or very light work at 50–60%\n• **Day before:** full rest\n\n**Important:** nothing new near the meet. Volume drops, intensity stays.\n\n💡 Strength shows up from rest, not from extra sessions.`]
+},
+{
+  kw:['برنامج مبتدئ','beginner program','5x5','starting strength','خطة للمبتدئ','novice'],
+  cat:'beginner-plan',
+  ans:[
+`🌱 **برنامج قوة للمبتدئ (3 أيام/أسبوع):**\n\n**يوم A:** سكوات 5×5، بنش 5×5، تجديف بالبار 5×5\n**يوم B:** سكوات 5×5، ضغط عسكري 5×5، ديدليفت 1×5\n\n**التقدم:** زوّد 2.5 كجم في السكوات والبنش كل جلسة، و5 كجم في الديدليفت، لحد ما تتوقف.\n\n**بعد التوقف:** انزل لـ 3×5 وزوّد أسبوعيًا، وبعدها انتقل لبرنامج دوري.\n\n⚠️ أول 8–12 أسبوع هي أسرع فترة تقدم في حياتك — استغلها بالتقنية الصح.`],
+  aen:[
+`🌱 **Novice strength plan (3 days a week):**\n\n**Day A:** squat 5×5, bench 5×5, barbell row 5×5\n**Day B:** squat 5×5, overhead press 5×5, deadlift 1×5\n\n**Progression:** add 2.5 kg to squat and bench each session, 5 kg to the deadlift, until it stalls.\n\n**When it stalls:** drop to 3×5 and add weight weekly, then move to a periodized plan.\n\n⚠️ The first 8–12 weeks are the fastest progress you will ever make — spend them on technique.`]
+},
+{
+  kw:['periodization','دورية','block periodization','linear progression','dup','تخطيط التدريب','دورة تدريبية'],
+  cat:'periodization',
+  ans:[
+`🗓 **دورية التدريب (Periodization):**\n\n• **خطية:** حجم عالي → شدة عالية على 8–12 أسبوع. مناسبة للمبتدئ.\n• **بلوكات:** 3–6 أسابيع لكل بلوك — تراكم، ثم شدة، ثم تبويب.\n• **DUP:** الشدة تتغير خلال الأسبوع (تقيل/متوسط/خفيف). مناسبة للمتقدم.\n\n**مثال أسبوع DUP:**\nالاثنين 85% × 5، الأربعاء 72% × 8، الجمعة 78% × 6.\n\n💡 القاعدة: الحجم يبني، والشدة بتظهر — لازم الاتنين.`],
+  aen:[
+`🗓 **Periodization:**\n\n• **Linear:** high volume → high intensity over 8–12 weeks. Best for beginners.\n• **Block:** 3–6 weeks per block — accumulation, then intensity, then peak.\n• **DUP:** intensity changes within the week (heavy/medium/light). Good for advanced lifters.\n\n**Sample DUP week:**\nMon 85% × 5, Wed 72% × 8, Fri 78% × 6.\n\n💡 Volume builds it, intensity shows it — you need both.`]
+},
+{
+  kw:['rpe','rir','احساس الجهد','تكرارات محفوظة','rate of perceived exertion'],
+  cat:'rpe',
+  ans:[
+`📊 **RPE و RIR:**\n\n• **RIR** = كام تكرار كان فاضل في التانك. RIR 2 يعني كنت تقدر تعمل 2 زيادة.\n• **RPE 8** = RIR 2. **RPE 9** = RIR 1. **RPE 10** = فشل تام.\n\n**الاستخدام:**\n• القوة: RPE 7–8 في معظم السيتات (RIR 2–3)\n• الضخامة: RPE 8–9 (RIR 1–2)\n• الفشل (RPE 10) للعزل وآخر سيت بس\n\n💡 اكتب الـ RPE بعد كل سيت — بيمنعك من التمرين الزيادة أو القليلة.`],
+  aen:[
+`📊 **RPE and RIR:**\n\n• **RIR** = reps left in the tank. RIR 2 means you could have done two more.\n• **RPE 8** = RIR 2. **RPE 9** = RIR 1. **RPE 10** = true failure.\n\n**How to use it:**\n• Strength work: RPE 7–8 on most sets (RIR 2–3)\n• Hypertrophy: RPE 8–9 (RIR 1–2)\n• Failure (RPE 10) only on isolation work and the last set\n\n💡 Log the RPE after each set — it stops you from doing too much or too little.`]
+},
+{
+  kw:['حجم التدريب','volume','sets per muscle','سيتات للعضلة','mev','mrv','ضخامة حجم','كم سيت','كام سيت','عدد السيتات','سيتات في الاسبوع','مجموعات لكل عضلة'],
+  cat:'volume',
+  ans:[
+`📦 **حجم التدريب للضخامة (سيت/عضلة/أسبوع):**\n\n• **MEV** (أقل حجم يفيد): 6–8 سيت\n• **MAV** (أفضل نمو): 12–20 سيت\n• **MRV** (أقصى حجم تتحمله): 20–25 سيت\n\n**الطريقة:** ابدأ من 10 سيت، وزوّد 1–2 سيت أسبوعيًا لحد ما الأداء يقل، وبعدها ارجع 50% أسبوع واحد.\n\n**ملاحظة:** السيت الفعّال = قريب من الفشل (RIR 1–3). السيتات البعيدة مش بتحسب.\n\n💡 عضلات كبيرة زي الظهر والفخذين بتتحمل حجم أكتر من الباي والسمانة.`],
+  aen:[
+`📦 **Weekly volume for hypertrophy (sets per muscle):**\n\n• **MEV** (least that grows): 6–8 sets\n• **MAV** (best growth zone): 12–20 sets\n• **MRV** (most you can recover from): 20–25 sets\n\n**How to run it:** start at 10 sets, add 1–2 sets a week until performance drops, then cut back 50% for one week.\n\n**Remember:** only sets close to failure (RIR 1–3) count.\n\n💡 Big muscles like the back and quads handle more sets than biceps or calves.`]
+},
+{
+  kw:['ضخامة','hypertrophy','تكرارات للضخامة','rep range','مجموعات','to failure','فشل عضلي','كام تكرار','افضل تكرارات','تكرارات للعضلة'],
+  cat:'hypertrophy',
+  ans:[
+`💪 **الضخامة — اللي بيفرق فعلاً:**\n\n• **التكرارات:** 5–30 تكرار بتكبر العضلة لو السيت قريب من الفشل. 6–12 هو الأسهل.\n• **الحجم:** 10–20 سيت للعضلة/أسبوع.\n• **التردد:** مرتين في الأسبوع أفضل من مرة.\n• **الفشل:** RIR 1–2 كفاية. الفشل الدائم بيزود التعب مش النمو.\n• **التقدم:** زوّد وزن أو تكرارات كل أسبوع.\n\n**ترتيب التمارين:** المركب الأول (سكوات، بنش، سحب)، والعزل في الآخر.\n\n💡 العضلة بتكبر من التمرين المتكرر بشدة كافية، مش من التنويع.`],
+  aen:[
+`💪 **Hypertrophy — what actually drives growth:**\n\n• **Reps:** 5–30 reps build muscle when the set is close to failure. 6–12 is easiest to program.\n• **Volume:** 10–20 sets per muscle per week.\n• **Frequency:** twice a week beats once.\n• **Failure:** RIR 1–2 is enough. Constant failure adds fatigue, not size.\n• **Progression:** add weight or reps every week.\n\n**Exercise order:** compounds first (squat, bench, row), isolation last.\n\n💡 Muscle grows from repeated hard training, not from variety.`]
+},
+{
+  kw:['progressive overload','تقدم تدريجي','ازود الوزن','زود الوزن','overload','تقدم في التمارين'],
+  cat:'progression',
+  ans:[
+`📈 **التقدم التدريجي — 5 طرق:**\n\n1. زوّد الوزن (2.5 كجم للجزء العلوي، 5 كجم للجزء السفلي)\n2. زوّد تكرار (5 → 6 → 7 على نفس الوزن)\n3. زوّد سيت (لحد سقف الحجم)\n4. زوّد المدى الحركي (عمق أكتر)\n5. قلل الراحة شوية أو حسّن التقنية\n\n**قاعدة:** تقدم واحد بس في المرة. لو التكرارات بتزيد كل أسبوع، أنت ماشي صح.\n\n⚠️ التقدم مش خط مستقيم — ثبات 3 أسابيع يعني تحتاج دي لود مش برنامج جديد.`],
+  aen:[
+`📈 **Progressive overload — five ways:**\n\n1. Add weight (2.5 kg upper body, 5 kg lower body)\n2. Add reps (5 → 6 → 7 on the same weight)\n3. Add a set (until you hit your volume ceiling)\n4. Add range of motion (deeper squat, fuller stretch)\n5. Cut rest slightly or improve technique\n\n**Rule:** one change at a time. If reps climb every week, you are on track.\n\n⚠️ Progress is not a straight line — three flat weeks means you need a deload, not a new program.`]
+},
+{
+  kw:['راحة بين المجموعات','rest between sets','كم راحة','rest time','راحة بين السيتات'],
+  cat:'rest',
+  ans:[
+`⏱ **الراحة بين السيتات:**\n\n• **قوة قصوى (1–5 تكرار):** 3–5 دقائق\n• **ضخامة (6–12):** 2–3 دقائق للمركب، 60–90 ثانية للعزل\n• **تحمل عضلي (15+):** 30–60 ثانية\n\n**ليه؟** الراحة القصيرة في الرفعات التقيلة بتقلل التكرارات والتقنية.\n\n💡 لو نفسك لسه عالي، خد الراحة كاملة. التمرين مش مسابقة سرعة.`],
+  aen:[
+`⏱ **Rest between sets:**\n\n• **Max strength (1–5 reps):** 3–5 min\n• **Hypertrophy (6–12):** 2–3 min on compounds, 60–90 s on isolation\n• **Muscular endurance (15+):** 30–60 s\n\n**Why:** short rest on heavy lifts cuts reps and technique.\n\n💡 If you are still breathing hard, take the full rest. Training is not a race.`]
+},
+{
+  kw:['تقسيم','split','push pull legs','upper lower','full body','كم مرة','frequency'],
+  cat:'split',
+  ans:[
+`🗂 **التقسيم حسب أيامك:**\n\n• **3 أيام:** Full body — أفضل للمبتدئ\n• **4 أيام:** Upper / Lower مرتين\n• **5–6 أيام:** Push / Pull / Legs\n\n**القاعدة:** كل عضلة مرتين في الأسبوع على الأقل.\n\n• صدر + كتف + ترايسبس = Push\n• ظهر + بايسبس = Pull\n• فخذ + سمانة + بطن = Legs\n\n💡 التقسيم الأفضل هو اللي تقدر تلتزم بيه. 3 أيام منتظمة أحسن من 6 أيام على الورق.`],
+  aen:[
+`🗂 **Pick a split by the days you really have:**\n\n• **3 days:** full body — best for beginners\n• **4 days:** upper / lower twice each\n• **5–6 days:** push / pull / legs\n\n**Rule:** train every muscle at least twice a week.\n\n• Chest + shoulders + triceps = push\n• Back + biceps = pull\n• Quads + hamstrings + calves + abs = legs\n\n💡 The best split is the one you stick to. Three consistent days beat six on paper.`]
+},
+{
+  kw:['deload','دي لود','اسبوع خفيف','راحة من التدريب','تعافي تدريب'],
+  cat:'deload',
+  ans:[
+`🔋 **الدي لود (أسبوع خفيف):**\n\n**علامات إنك محتاجه:**\n• الأوزان واقفة 2–3 أسابيع\n• نوم وحش، وجع مفاصل، ونفسك مش عايز تتمرن\n\n**إزاي:**\n• نفس التمارين، الوزن 60–70% من المعتاد\n• أو نفس الوزن ونصف السيتات\n• أسبوع واحد كفاية\n\n💡 الدي لود مش راحة سلبية — بتحافظ على الحركة وتستعيد.`],
+  aen:[
+`🔋 **Deload week:**\n\n**Signs you need one:**\n• Weights stuck for 2–3 weeks\n• Bad sleep, joint aches, no drive to train\n\n**How to do it:**\n• Same lifts, 60–70% of your usual weight\n• Or same weight with half the sets\n• One week is enough\n\n💡 A deload is not full rest — you keep moving and let the body catch up.`]
+},
+{
+  kw:['كارديو','cardio','zone 2','hiit','conditioning','شرطية','interference effect'],
+  cat:'conditioning',
+  ans:[
+`🏃 **الكارديو للاعب القوة:**\n\n• **Zone 2:** 2–3 مرات × 25–40 دقيقة، نبض 60–70%. يبني قاعدة القلب من غير ما يضر القوة.\n• **HIIT:** مرة–مرتين × 8–10 جولات (20 ث شدة / 90 ث راحة).\n• **الأفضل:** بعد تمرين الأثقال أو في يوم منفصل، مش قبله.\n\n⚠️ الكارديو الطويل قبل الأثقال بيقلل قوتك في الجلسة.\n\n💡 لو هدفك قوة قصوى، 2 جلسات كارديو في الأسبوع كفاية للصحة.`],
+  aen:[
+`🏃 **Cardio for strength athletes:**\n\n• **Zone 2:** 2–3 times × 25–40 min at 60–70% heart rate. Builds the engine without hurting strength.\n• **HIIT:** 1–2 times × 8–10 rounds (20 s hard / 90 s easy).\n• **Best timing:** after lifting or on a separate day, never before.\n\n⚠️ Long cardio right before lifting cuts your session strength.\n\n💡 For pure strength, two cardio sessions a week cover health needs.`]
+},
+{
+  kw:['احماء','warm up','تسخين','اطالة','mobility','تمدد'],
+  cat:'warmup',
+  ans:[
+`🔥 **الإحماء الصح (10–12 دقيقة):**\n\n1. 3–5 دقائق حركة خفيفة (مشي، دراجة)\n2. تحريك المفاصل (كتف، ورك، كاحل)\n3. سيت خفيف من التمرين نفسه بـ 40–50% ثم 60% ثم 75% من وزن الشغل\n\n**الإطالة:** بعد التمرين أو في يوم منفصل. الإطالة الساكنة الطويلة قبل الرفع التقيل بتقلل القوة.\n\n💡 الإحماء مش تمرين — هدفه تجهيز الحركة والجهاز العصبي.`],
+  aen:[
+`🔥 **A warm-up that works (10–12 min):**\n\n1. 3–5 min easy movement (walk, bike)\n2. Joint circles (shoulders, hips, ankles)\n3. Ramp-up sets of the lift itself at 40–50%, 60%, then 75% of your working weight\n\n**Stretching:** after training or on a rest day. Long static stretches before heavy lifting reduce force.\n\n💡 A warm-up is not a workout — it prepares the movement and the nervous system.`]
+},
+{
+  kw:['حزام','belt','straps','knee sleeves','معدات الرفع','equipment'],
+  cat:'gear',
+  ans:[
+`🧰 **معدات الرفع:**\n\n• **الحزام:** يزيد الضغط داخل البطن وبيحمي الظهر في 85%+ — البسه في السيتات التقيلة بس.\n• **Straps:** للديدليفت والتجديف لما القبضة تكون أضعف من الظهر.\n• **Knee sleeves:** دفء ودعم، مش بتزود الوزن زي اللفافة.\n• **أحذية مسطحة:** للديدليفت والسكوات (أو حذاء رفع بكعب).\n\n⚠️ متعتمدش على المعدات في كل السيتات — العضلات والقبضة لازم تشتغل.`],
+  aen:[
+`🧰 **Lifting gear:**\n\n• **Belt:** increases intra-abdominal pressure and protects the back above 85% — wear it for heavy sets only.\n• **Straps:** for deadlifts and rows when grip is weaker than your back.\n• **Knee sleeves:** warmth and support, not extra kilos like wraps.\n• **Flat shoes:** for deadlifts and squats (or a heeled lifting shoe).\n\n⚠️ Do not use gear on every set — your muscles and grip must work too.`]
+},
+{
+  kw:['ثبات في القوة','plateau','الاوزان مش بتزيد','stuck','توقف التقدم','strength plateau','واقف','مش بتزيد','مش بزود','الاوزان واقفة','الرقم واقف'],
+  cat:'plateau',
+  ans:[
+`🧱 **الوزن واقف؟ اعمل كده بالترتيب:**\n\n1. راجع النوم والأكل (أنت بتاكل بروتين كفاية؟)\n2. دي لود أسبوع واحد\n3. نزّل الوزن 10% وارجع بزيادة أسبوعية تانية\n4. غيّر الحجم: سيت أقل بشدة أعلى، أو العكس\n5. راجع التقنية — فيديو جانبي يقولك الحقيقة\n6. غيّر التمرين المساعد، مش الأساسي\n\n💡 الثبات غالبًا مشكلة تعافي، مش مشكلة برنامج.`],
+  aen:[
+`🧱 **Weights stuck? Go in this order:**\n\n1. Check sleep and food (are you eating enough protein?)\n2. Take one deload week\n3. Drop 10% and build back with weekly jumps\n4. Change volume: fewer sets at higher intensity, or the reverse\n5. Film a side view and check technique\n6. Swap an accessory, not the main lift\n\n💡 A plateau is usually a recovery problem, not a program problem.`]
+},
+{
+  kw:['بطن','abs','core','بلانك','plank','تمارين البطن'],
+  cat:'core',
+  ans:[
+`🧱 **تمرين البطن للقوة:**\n\n• **البلانك:** 3 × 30–60 ثانية مع شد البطن\n• **Dead bug:** 3 × 8 لكل ناحية\n• **رفع الرجلين معلق:** 3 × 8–12\n• **Carry:** مشي Farmer 3 × 30 متر\n\n**ملاحظة:** تمرين البطن مش بيحرق دهون البطن — العجز السعري هو اللي بيعمل كده.\n\n💡 البطن القوي = ثبات أفضل في السكوات والديدليفت.`],
+  aen:[
+`🧱 **Core training for strength:**\n\n• **Plank:** 3 × 30–60 s with a hard brace\n• **Dead bug:** 3 × 8 per side\n• **Hanging leg raise:** 3 × 8–12\n• **Loaded carry:** farmer walk 3 × 30 m\n\n**Note:** ab work does not burn belly fat — a calorie deficit does.\n\n💡 A strong trunk means better bracing on squats and deadlifts.`]
+},
+{
+  kw:['clean','snatch','power clean','اولمبي','قوة انفجارية','plyometric','jump','نط'],
+  cat:'power',
+  ans:[
+`⚡ **القوة الانفجارية (S&C):**\n\n• **Power clean:** 3–5 × 2–3 على 70–80% — اتعلمها مع مدرب الأول\n• **Box jump:** 4 × 3–5، نزول هادي\n• **Medicine ball throw:** 4 × 5\n• **Sprint:** 6–8 × 20 متر براحة كاملة\n\n**قبلها:** إحماء كامل وتقنية نظيفة. الجودة أهم من الوزن.\n\n💡 الانفجارية بتتعب الجهاز العصبي بسرعة — اعملها في أول الجلسة.`],
+  aen:[
+`⚡ **Explosive power (S&C):**\n\n• **Power clean:** 3–5 × 2–3 at 70–80% — learn it with a coach first\n• **Box jump:** 4 × 3–5, land softly\n• **Medicine-ball throw:** 4 × 5\n• **Sprint:** 6–8 × 20 m with full rest\n\n**Before any of it:** full warm-up and clean technique. Quality over load.\n\n💡 Power work drains the nervous system fast — do it first in the session.`]
+},
+{
+  kw:['ترتيب التمارين','exercise order','برنامج تدريبي','how many days','كم يوم تمرين','برمجة'],
+  cat:'program-design',
+  ans:[
+`📋 **بناء برنامج من الصفر:**\n\n1. حدد الهدف (قوة / ضخامة) والأيام المتاحة\n2. اختار 1–2 رفعة أساسية لكل جلسة\n3. ضيف 2–4 تمارين مساعدة\n4. حدد السيتات والتكرارات (قوة 3–5×3–5، ضخامة 3–4×6–12)\n5. اكتب تقدم أسبوعي واضح\n6. دي لود كل 4–6 أسابيع\n\n**الترتيب:** مركب تقيل → مركب متوسط → عزل.\n\n💡 برنامج بسيط بتلتزم بيه أحسن من برنامج مثالي على الورق.`],
+  aen:[
+`📋 **Build a program from zero:**\n\n1. Set the goal (strength or size) and the days you really have\n2. Pick 1–2 main lifts per session\n3. Add 2–4 accessory lifts\n4. Set sets and reps (strength 3–5 × 3–5, size 3–4 × 6–12)\n5. Write one clear weekly progression\n6. Deload every 4–6 weeks\n\n**Order:** heavy compound → lighter compound → isolation.\n\n💡 A simple plan you follow beats a perfect plan on paper.`]
+},
+{
+  kw:['اصابة','injury','وجع','pain','الم في المفصل','prehab','تجنب الاصابة'],
+  cat:'injury',
+  ans:[
+`🩹 **وجع أثناء التمرين:**\n\n• **وجع عضلي متأخر (DOMS):** طبيعي 24–72 ساعة بعد تمرين جديد أو تقيل.\n• **وجع حاد في مفصل أو وتر:** وقّف التمرين، وقلل المدى والوزن.\n• **وجع مستمر أكتر من أسبوع:** كشف طبي قبل ما ترجع.\n\n**للوقاية:** إحماء كامل، تقنية نظيفة، تقدم تدريجي، ونوم 7–9 ساعات.\n\n⚠️ الألم الحاد مش بطولة — الرجوع بدري بيطوّل الغياب.`],
+  aen:[
+`🩹 **Pain during training:**\n\n• **Muscle soreness (DOMS):** normal 24–72 h after new or heavy work.\n• **Sharp joint or tendon pain:** stop the lift, reduce range and load.\n• **Pain lasting more than a week:** get it checked before you push again.\n\n**Prevention:** full warm-up, clean technique, gradual progression, 7–9 h sleep.\n\n⚠️ Training through sharp pain is not toughness — it makes the layoff longer.`]
+}
+);
