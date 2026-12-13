@@ -478,7 +478,7 @@ window.exportDocx = async function() {
         var nSets = Math.max(1, parseInt(e.sets) || 1);
         var firstInfo = [
           nameChild(num, e),
-          P([ R((e.sets||'')+' sets • rest '+(e.rest||'—')+' • '+(e.rpe?'RPE '+e.rpe:''), { size:15, color:THM.muted2 }) ], { before:30 }),
+          P([ R((e.sets||'')+' sets • rest '+(e.rest||'—')+' • '+(e.rpe?'RPE '+e.rpe:'')+(e.weight?' • '+e.weight+' kg':''), { size:15, color:THM.muted2 }) ], { before:30 }),
           e.note ? P([ R(e.note, { size:16, color:THM.muted, italics:true }) ], { before:20 }) : null,
           e.muscle ? P([ R(e.muscle, { size:15, color:Y }) ], { before:20 }) : null,
           ytRow,

@@ -2166,6 +2166,7 @@ function _claiProgramData() {
       muscle: e.muscle || '',
       sets: parseInt(e.sets) || 0,
       reps: (e.reps || '—') + '',
+      weight: (e.weight === undefined || e.weight === null) ? '' : (e.weight + ''),
       rest: (e.rest || '—') + '',
       rpe: (e.rpe || '—') + '',
       note: (e.note || '') + ''
@@ -2241,6 +2242,7 @@ function claiProgramAnswer(input) {
   if (/\bweight|weights|kg\b|1rm|\bmax\b|اوزان|أوزان|وزن|كجم|ماكس/.test(low) || /اوزان|أوزان|وزن|كجم|ماكس/.test(input)) {
     const found = [];
     days.forEach(d => d.ex.forEach(e => {
+      if (e.weight) { found.push(`${e.name}: ${e.weight} kg`); return; }
       const m = (e.name + ' ' + e.note).match(/(\d+(?:\.\d+)?)\s*kg/gi);
       if (m) found.push(`${e.name}: ${m.join(' / ')}`);
     }));
@@ -2273,7 +2275,7 @@ function claiProgramAnswer(input) {
     if (isAr) {
       L.push('⚖️ **أوزان البرنامج المفتوح:**');
       if (found.length) L.push('• ' + found.join('\n• '));
-      else L.push('• البيلدر مافيهوش خانة وزن لكل تمرين — الأرقام المحفوظة هي الستات والتكرارات والـ RPE.');
+      else L.push('• مفيش أوزان مكتوبة في تمرينات البرنامج — اكتب الوزن في خانة Weight في البيلدر، أو قوللي الـ 1RM وأنا أحسبلك.');
       if (rmRows.length) {
         L.push(`\n🎯 على ماكس **${num(rm)} كجم** (1RM):`);
         rmRows.forEach(r => L.push(`• ${r.name} (${r.sets}×${r.reps}${r.rpe ? ' @RPE' + r.rpe : ''}) ≈ **${r.load} كجم** (~${r.pct}%)`));
@@ -2286,7 +2288,7 @@ function claiProgramAnswer(input) {
     } else {
       L.push('⚖️ **Weights in the open program:**');
       if (found.length) L.push('• ' + found.join('\n• '));
-      else L.push('• The builder has no weight column per exercise — the saved numbers are sets, reps and RPE.');
+      else L.push('• No weights are filled in the plan — type them in the Weight box in the builder, or tell me a 1RM and I will work them out.');
       if (rmRows.length) {
         L.push(`\n🎯 From a 1RM of **${num(rm)} kg**:`);
         rmRows.forEach(r => L.push(`• ${r.name} (${r.sets}×${r.reps}${r.rpe ? ' @RPE' + r.rpe : ''}) ≈ **${r.load} kg** (~${r.pct}%)`));
@@ -2311,7 +2313,7 @@ function claiProgramAnswer(input) {
         : `📅 **Day ${d.no} — ${d.label}**${d.load ? ` (${d.load})` : ''}`);
       L.push('');
       d.ex.forEach(e => {
-        L.push(`• **${e.name}** — ${e.sets} × ${e.reps}` + (e.rpe !== '—' ? ` @RPE ${e.rpe}` : '') + (e.rest !== '—' ? (isAr ? ` · راحة ${e.rest}` : ` · rest ${e.rest}`) : ''));
+        L.push(`• **${e.name}** — ${e.sets} × ${e.reps}` + (e.rpe !== '—' ? ` @RPE ${e.rpe}` : '') + (e.weight ? (isAr ? ` · ${e.weight} كجم` : ` · ${e.weight} kg`) : '') + (e.rest !== '—' ? (isAr ? ` · راحة ${e.rest}` : ` · rest ${e.rest}`) : ''));
         if (e.note) L.push(`  ${e.note}`);
       });
       const daySets = d.ex.reduce((a, e) => a + e.sets, 0);
@@ -2361,6 +2363,7 @@ function claiProgramAnswer(input) {
     L.push(isAr
       ? `• **${e.sets} سيت × ${e.reps}**` + (e.rpe !== '—' ? ` @RPE ${e.rpe}` : '') + (e.rest !== '—' ? ` · راحة ${e.rest}` : '')
       : `• **${e.sets} sets × ${e.reps}**` + (e.rpe !== '—' ? ` @RPE ${e.rpe}` : '') + (e.rest !== '—' ? ` · rest ${e.rest}` : ''));
+    if (e.weight) L.push(isAr ? `• الوزن: **${e.weight} كجم**` : `• Weight: **${e.weight} kg**`);
     if (e.muscle) L.push(isAr ? `• العضلة: ${e.muscle}` : `• Muscle: ${e.muscle}`);
     if (e.note) L.push(isAr ? `• ملاحظة الكوتش: ${e.note}` : `• Coach note: ${e.note}`);
     const weekly = days.reduce((a, day) => a + day.ex.filter(x => x.name === e.name).reduce((b, x) => b + x.sets, 0), 0);
@@ -2550,7 +2553,7 @@ function _claiGetPlanContext() {
   const pd = (typeof _claiProgramData === 'function') ? _claiProgramData() : null;
   if (pd) {
     lines.push(`Open builder program: ${pd.st.program.name || '(no name)'} | Split: ${pd.st.program.split || '—'} | Days built: ${pd.days.length} | Weekly sets: ${pd.totalSets}`);
-    pd.days.forEach(d => lines.push(`Day ${d.no} (${d.label}): ` + d.ex.map(e => `${e.name} ${e.sets}x${e.reps}${e.rpe !== '—' ? ' @RPE' + e.rpe : ''}`).join(', ')));
+    pd.days.forEach(d => lines.push(`Day ${d.no} (${d.label}): ` + d.ex.map(e => `${e.name} ${e.sets}x${e.reps}${e.rpe !== '—' ? ' @RPE' + e.rpe : ''}${e.weight ? ' @' + e.weight + 'kg' : ''}`).join(', ')));
   }
   // Supplements
   const supps = [];

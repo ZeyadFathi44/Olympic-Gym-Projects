@@ -224,7 +224,7 @@ select.fi{
   border-bottom:1px solid var(--color-border-subtle);background:var(--color-surface);
 }
 .ex-row:nth-child(even){background:var(--color-surface-elevated);}
-.ec0,.ec1,.ec2,.ec3,.ec4,.ec5,.ec6,.ec7,.ec8{display:flex;align-items:center;}
+.ec0,.ec1,.ec2,.ec3,.ec4,.ec5,.ec6,.ec7,.ec8,.ecw{display:flex;align-items:center;}
 .fi-ex{
   background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.06);
   color:var(--color-text-primary);padding:7px 10px;font-size:13px;outline:none;
@@ -232,6 +232,7 @@ select.fi{
 }
 .fi-ex:focus{border-color:rgba(245,255,0,.4);}
 .fi-ex::placeholder{color:#222;}
+.fi-w::placeholder{color:#666;}
 .fi-ex.num-in{text-align:center;}
 .mg-badge{display:inline-block;font-size:10px;font-weight:700;padding:2px 8px;border-radius:var(--radius-badge);white-space:nowrap;}
 .mg-sel{font-family:var(--font-ui);font-size:11px;font-weight:700;letter-spacing:1px;outline:none;width:100%;min-width:90px;transition:all var(--transition-fast);}
@@ -312,10 +313,10 @@ select.fi{
   .ni.active{color:var(--color-brand);border-left-color:var(--color-brand);background:rgba(245,255,0,.06);}
   .ni:active{transform:scale(0.98);}
   .ni .ic{font-size:15px;width:20px;text-align:center;}
-  .ex-header{display:grid;grid-template-columns:36px 1fr 110px 60px 90px 80px 60px 1fr 90px;gap:6px;padding:8px 14px;background:rgba(245,255,0,.06);border-bottom:1px solid var(--color-border);font:var(--style-overline);color:var(--color-text-muted);}
-  .ex-row{display:grid!important;grid-template-columns:36px 1fr 110px 60px 90px 80px 60px 1fr 90px!important;gap:6px!important;align-items:center!important;padding:8px 14px!important;flex-direction:row!important;}
+  .ex-header{display:grid;grid-template-columns:36px 1fr 100px 56px 84px 88px 76px 56px 1fr 84px;gap:6px;padding:8px 14px;background:rgba(245,255,0,.06);border-bottom:1px solid var(--color-border);font:var(--style-overline);color:var(--color-text-muted);}
+  .ex-row{display:grid!important;grid-template-columns:36px 1fr 100px 56px 84px 88px 76px 56px 1fr 84px!important;gap:6px!important;align-items:center!important;padding:8px 14px!important;flex-direction:row!important;}
   .ec0{justify-content:center;color:var(--color-text-muted);font-size:12px;font-variant-numeric:tabular-nums;}
-  .ec3,.ec5,.ec6{justify-content:center;}
+  .ec3,.ecw,.ec5,.ec6{justify-content:center;}
 }
 
 /* Compact phone layout — fits the screen, no zoom-out needed */

@@ -576,7 +576,7 @@ window.duplicateDay = function(dayId){
     id: uid(), label: src.label + ' (Copy)', muscle: src.muscle,
     loadStatus: src.loadStatus, loadNote: src.loadNote,
     exercises: src.exercises.map(function(e){
-      return { id: uid(), name:e.name, muscle:e.muscle, sets:e.sets, reps:e.reps, rest:e.rest, rpe:e.rpe, note:e.note, ytLink:e.ytLink||'' };
+      return { id: uid(), name:e.name, muscle:e.muscle, sets:e.sets, reps:e.reps, weight:e.weight||'', rest:e.rest, rpe:e.rpe, note:e.note, ytLink:e.ytLink||'' };
     })
   };
   var idx = STATE.days.indexOf(src);

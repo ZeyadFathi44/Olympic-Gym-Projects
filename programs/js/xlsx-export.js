@@ -127,7 +127,7 @@ window.exportXlsx = async function() {
         day.exercises.forEach(function(e, ei) {
           var bg   = ei % 2 === 0 ? D2 : D3;
           var nSets = Math.max(1, parseInt(e.sets) || 1);
-          var infoStr = (nSets) + ' sets \u2022 rest ' + (e.rest || '\u2014') + (e.rpe ? (' \u2022 RPE ' + e.rpe) : '');
+          var infoStr = (nSets) + ' sets \u2022 rest ' + (e.rest || '\u2014') + (e.rpe ? (' \u2022 RPE ' + e.rpe) : '') + (e.weight ? (' \u2022 ' + e.weight + ' kg') : '');
           var link = (typeof getExerciseLink === 'function') ? getExerciseLink(e.name || '') : null;
           for (var s = 1; s <= nSets; s++) {
             var first = s === 1;

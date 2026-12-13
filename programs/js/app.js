@@ -1919,7 +1919,7 @@ function applySplit() {
       label: d.label,
       muscle: d.muscle,
       exercises: d.exercises.map(function(e) {
-        return { id:uid(), name:e.name, muscle:e.muscle, sets:e.sets, reps:e.reps, rest:e.rest, rpe:e.rpe, note:e.note, ytLink:e.ytLink||'' };
+        return { id:uid(), name:e.name, muscle:e.muscle, sets:e.sets, reps:e.reps, weight:e.weight||'', rest:e.rest, rpe:e.rpe, note:e.note, ytLink:e.ytLink||'' };
       })
     };
   });
@@ -1953,7 +1953,7 @@ function selectDay(idx) {
 function addExercise(dayId) {
   var d = STATE.days.find(function(d){ return d.id===dayId; });
   if(!d) return;
-  d.exercises.push({ id:uid(), name:'', muscle:'', sets:3, reps:'8-12', rest:'90s', rpe:'8', note:'', ytLink:'' });
+  d.exercises.push({ id:uid(), name:'', muscle:'', sets:3, reps:'8-12', weight:'', rest:'90s', rpe:'8', note:'', ytLink:'' });
   renderDays();
 }
 
@@ -2170,7 +2170,7 @@ function renderDays() {
   // Column headers
   html += '<div class="ex-header">';
   html += '<span class="ec0">#</span><span class="ec1">Exercise</span><span class="ec2">Muscle</span>';
-  html += '<span class="ec3">Sets</span><span class="ec4">Reps</span><span class="ec5">Rest</span>';
+  html += '<span class="ec3">Sets</span><span class="ec4">Reps</span><span class="ecw">Weight</span><span class="ec5">Rest</span>';
   html += '<span class="ec6">RPE</span><span class="ec7">Notes + YouTube Link</span><span class="ec8"></span>';
   html += '</div>';
 
@@ -2200,6 +2200,7 @@ function renderDays() {
 
     html += '<span class="ec3"><input class="fi-ex num-in" type="number" value="'+e.sets+'" min="1" max="20" oninput="updateEx('+d.id+','+e.id+',\'sets\',this.value)" /></span>';
     html += '<span class="ec4"><input class="fi-ex" value="'+escHtml(e.reps)+'" placeholder="8-12" oninput="updateEx('+d.id+','+e.id+',\'reps\',this.value)" /></span>';
+    html += '<span class="ecw"><input class="fi-ex num-in fi-w" id="exw-'+e.id+'" type="number" step="2.5" min="0" value="'+escHtml(e.weight || '')+'" placeholder="Weight kg" oninput="updateEx('+d.id+','+e.id+',\'weight\',this.value)" /></span>';
     html += '<span class="ec5"><input class="fi-ex" value="'+escHtml(e.rest)+'" placeholder="90s" oninput="updateEx('+d.id+','+e.id+',\'rest\',this.value)" /></span>';
     html += '<span class="ec6"><input class="fi-ex num-in" value="'+escHtml(e.rpe)+'" placeholder="8" style="color:var(--y)" oninput="updateEx('+d.id+','+e.id+',\'rpe\',this.value)" /></span>';
     html += '<span class="ec7" style="display:flex;flex-direction:column;gap:3px">';

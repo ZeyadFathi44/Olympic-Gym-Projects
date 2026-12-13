@@ -220,6 +220,7 @@ async function exportDocx() {
         exRows.push(new TR({ children:[
           C([
             AP([ AR((num+'. ') + (e.name || '\u2014'), { size:19, color:'DDDDDD' }) ]),
+            e.weight ? P([ R('Weight: ' + e.weight + ' kg', { size:16, color:'CCCC00', bold:true }) ], { before:25 }) : null,
             e.note ? P([ R(e.note, { size:16, color:'555555', italics:true }) ], { before:30 }) : null,
             e.muscle ? P([ R(e.muscle, { size:15, color:Y }) ], { before:20 }) : null,
             ytRow,
